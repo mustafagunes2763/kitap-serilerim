@@ -506,6 +506,11 @@ li.bk.flash{animation:flashrow 1s ease-out}
 #view.enter .card{animation:fadeUp .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*45ms + .05s)}
 .card .art{animation:drift 24s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-2.5s)}
 }
+.gcv{grid-template-rows:auto 1fr auto auto}
+.gp{position:relative;z-index:1;font-size:10.5px;opacity:.62;margin-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hpg{display:block;font-size:13px;color:rgba(255,255,255,.72);margin-top:2px;font-variant-numeric:tabular-nums}
+.hpg:empty{display:none}
+.hnum .done{display:block;width:max-content;margin-top:6px}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Ayrıntılar"><div class="panel" id="panel"></div></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Geri al</button></div>
@@ -514,344 +519,344 @@ li.bk.flash{animation:flashrow 1s ease-out}
 {
 const SER=[
 {id:'bk',name:'İthaki Bilimkurgu Klasikleri',sh:'Bilimkurgu Klasikleri',c:'#2457e6',by:'İthaki Yayınları',pub:'İthaki Yayınları',d:`
-1|Dune|Frank Herbert|4.29|9.2
-2|Kıyamete Bir Milyar Yıl|Arkadi ve Boris Strugatski|3.84|6.8
-3|Maymunlar Gezegeni|Pierre Boulle|4.00|
-4|Cesur Yeni Dünya|Aldous Huxley|3.98|7.9
-5|Çocukluğun Sonu|Arthur C. Clarke|4.12|8.4
-6|Doktor Moreau'nun Adası|H. G. Wells|3.73|8.0
-7|Dune Mesihi|Frank Herbert|3.90|8.6
-8|Işık Tanrısı|Roger Zelazny|4.05|
-9|Yıkıma Giden Adam|Alfred Bester|3.96|
-10|Yıldız Gemisi Askerleri|Robert A. Heinlein|4.00|
-11|Sürgün Gezegeni|Ursula K. Le Guin|3.72|
-12|Pazartesi Cumartesiden Başlar|Arkadi ve Boris Strugatski|4.13|6.4
-13|Arcturus'a Yolculuk|David Lindsay|3.53|
-14|Zaman Makinesi|H. G. Wells|3.89|7.8
-15|2001: Bir Uzay Destanı|Arthur C. Clarke|4.18|8.5
-16|Dune Çocukları|Frank Herbert|3.95|8.7
-17|Ben, Robot|Isaac Asimov|4.21|8.4|benrobot
-18|Kaplan! Kaplan!|Alfred Bester|4.05|
-19|Bitmeyen Savaş|Joe Haldeman|4.14|
-20|Ay Zalim Bir Sevgilidir|Robert A. Heinlein|4.15|
-21|Su Adamı|Aleksandr Belyaev|4.13|
-22|Görünmez Adam|H. G. Wells|3.63|7.7
-23|Tanrı Olmak Zor İş|Arkadi ve Boris Strugatski|4.11|7.2
-24|Frankenstein|Mary Shelley|3.92|
-25|Anlatış|Ursula K. Le Guin|3.99|
-26|Dune Tanrı İmparatoru|Frank Herbert|3.88|8.3
-27|Resimli Adam|Ray Bradbury|4.13|8.2
-28|Yenilmez|Stanisław Lem|4.15|
-29|Dünyalar Savaşı|H. G. Wells|3.83|7.5
-30|Yüzyılın En İyi Bilimkurgu Öyküleri|Orson Scott Card (derleyen)|4.21|
-31|Uzayda Piknik|Arkadi ve Boris Strugatski|4.11|7.3
-32|Fahrenheit 451|Ray Bradbury|3.97|8.0
-33|Uzaktan Kumandalı Kız|James Tiptree Jr.|3.56|
-34|Yakma Zevki|Ray Bradbury|3.92|8.1
-35|İşte İnsan|Michael Moorcock|3.75|
-36|Bir Mars Destanı|Stanley G. Weinbaum|3.76|
-37|Bu Ölümsüz|Roger Zelazny|3.89|
-38|Mars Yıllıkları|Ray Bradbury|4.16|8.1
-39|Kadınlar Ülkesi|Charlotte Perkins Gilman|3.47|
-40|Yaban Diyarlarda Yabancı|Robert A. Heinlein|3.92|
-41|Tanrıların Tohumu|H. G. Wells|3.42|
-42|Andromeda Nebulası|İvan Yefremov|3.44|
-43|Yakın|Octavia E. Butler|4.31|
-44|Kumsalda|Nevil Shute|3.99|
-45|Kızıl Mars|Kim Stanley Robinson|3.85|
-46|Postacı|David Brin|3.89|
-47|Biz|Yevgeni Zamyatin|3.87|7.8
-48|Phlebas'ı Hatırla|Iain M. Banks|3.84|
-49|Leibowitz İçin Bir İlahi|Walter M. Miller Jr.|3.99|
-50|İşkencecinin Gölgesi|Gene Wolfe|3.84|
-51|Dünya'ya Düşen Adam|Walter Tevis|4.04|
-52|Uzlaştırıcının Pençesi|Gene Wolfe|4.00|
-53|Kallokain|Karin Boye|3.73|
-54|Kent|Clifford D. Simak||
-55|Tanrı'nın Gözündeki Zerre|Larry Niven, Jerry Pournelle|4.07|
-56|Ben, Efsane|Richard Matheson|4.04|
-57|Dune Sapkınları|Frank Herbert|3.84|8.2
-58|Yokuştaki Salyangoz|Arkadi ve Boris Strugatski||
-59|Dune Rahibeler Meclisi|Frank Herbert|3.85|8.2
-60|1984|George Orwell|4.21|8.8
-61|Hayvan Çiftliği|George Orwell|4.03|8.8
-62|Makine Yazı|John Crowley|3.99|
-63|Hava Adamı Ariel|Aleksandr Belyaev|3.62|
-64|Houston, Houston Duyuyor musun?|James Tiptree Jr.|3.95|
-65|İşte Tanrılar|Isaac Asimov|4.08|
-66|Maymun ve Öz|Aldous Huxley|3.72|
-67|Liktorun Kılıcı|Gene Wolfe|4.23|
-68|Yer Açın! Yer Açın!|Harry Harrison|3.71|
-69|Alaycı Kuş|Walter Tevis|4.16|
-70|R.U.R. – Rossum'un Uluslararası Robotları|Karel Čapek|3.84|
-71|Mevki Uygarlığı|Robert Sheckley|3.98|
-72|Geri Giden Saat|Edward Page Mitchell|3.40|
-73|Uzak Yarın|Leigh Brackett|3.68|
-74|Semenderlerle Savaş|Karel Čapek|4.17|
-75|Lilith'in Dölü|Octavia E. Butler|4.37|
-76|Kara Bulut|Fred Hoyle|3.90|
-77|Özerkin Hisarı|Gene Wolfe|4.26|
-78|Koyunlar Yukarı Bakar|John Brunner|3.92|
-79|Bir Kadın Astronotun Anıları|Naomi Mitchison|3.58|
-80|Cennetin Çeşmeleri|Arthur C. Clarke|3.95|
-81|Düşyılanı|Vonda N. McIntyre||
-82|Stepford Kadınları|Ira Levin|3.89|
-83|Callahan Günlükleri|Spider Robinson|4.29|
-84|Güneşin Altın Elmaları|Ray Bradbury|4.05|
-85|Neuromancer|William Gibson|3.89|
-86|Tohumdan Hasada|Octavia E. Butler|4.39|
-87|Mümkünatı Yok|Sinclair Lewis|3.81|
-88|İnsanlığın Çocukları|P. D. James|3.66|
-89|Yol İşaretleri|Roger Zelazny|3.82|
-90|Dinozor Öyküleri|Ray Bradbury|3.80|
-91|Şimdi ve Daima|Ray Bradbury|3.66|
-92|İnsandan Öte|Theodore Sturgeon|3.93|
-93|Ölüme Yazgılı Şehir|Arkadi ve Boris Strugatski|4.16|
-94|2010: İkinci Uzay Destanı|Arthur C. Clarke|3.96|
-95|Ara İstasyon|Clifford D. Simak|4.03|
-96|Zaman İçinde Bir Yer|Richard Matheson|3.84|
-97|İçeriden Ölmek|Robert Silverberg|3.81|
-98|Yanan Krom|William Gibson|4.05|
-99|Zanzibar İstifi|John Brunner|3.93|
-100|Tehlikeli Görüler|Harlan Ellison (derleyen)|4.13|
-101|Melankolinin İlacı|Ray Bradbury|4.15|
-102|Hyperion|Dan Simmons|4.28|
-103|Mor Bulut|M. P. Shiel||
-104|Yüksek Şatodaki Adam|Philip K. Dick|3.59|
-105|Rama'yla Buluşma|Arthur C. Clarke|4.12|8.3
-106|Oyunların Oyuncusu|Iain M. Banks|4.28|
-107|Kar Fırtınası|Neal Stephenson|4.01|
-108|Metropolis|Thea von Harbou||
-109|Kıyamet Kitabı|Connie Willis|4.03|
-110|Hyperion'ın Düşüşü|Dan Simmons|4.25|
-111|Zamanın Şafağı|René Barjavel||
-112|Beden Kemiricilerin İstilası|Jack Finney||
-113|Yeşil Mars|Kim Stanley Robinson|3.96|
-114|Mavi Mars|Kim Stanley Robinson|3.95|
-115|Nemesis|Isaac Asimov||
-116|Kim Var Orada?|John W. Campbell Jr.|3.77|
-117|Aytozu Faciası|Arthur C. Clarke||
-118|Yeni Güneşin Dünyası|Gene Wolfe|4.07|
-119|Androidler Elektrikli Koyun Düşler mi?|Philip K. Dick|4.09|`},
+1|Dune|Frank Herbert|4.29|9.2||||712
+2|Kıyamete Bir Milyar Yıl|Arkadi ve Boris Strugatski|3.84|6.8||||152
+3|Maymunlar Gezegeni|Pierre Boulle|4.00|||||208
+4|Cesur Yeni Dünya|Aldous Huxley|3.98|7.9||||272
+5|Çocukluğun Sonu|Arthur C. Clarke|4.12|8.4||||256
+6|Doktor Moreau'nun Adası|H. G. Wells|3.73|8.0||||200
+7|Dune Mesihi|Frank Herbert|3.90|8.6||||296
+8|Işık Tanrısı|Roger Zelazny|4.05|||||344
+9|Yıkıma Giden Adam|Alfred Bester|3.96|||||264
+10|Yıldız Gemisi Askerleri|Robert A. Heinlein|4.00|||||308
+11|Sürgün Gezegeni|Ursula K. Le Guin|3.72|||||144
+12|Pazartesi Cumartesiden Başlar|Arkadi ve Boris Strugatski|4.13|6.4||||288
+13|Arcturus'a Yolculuk|David Lindsay|3.53|||||376
+14|Zaman Makinesi|H. G. Wells|3.89|7.8||||144
+15|2001: Bir Uzay Destanı|Arthur C. Clarke|4.18|8.5||||304
+16|Dune Çocukları|Frank Herbert|3.95|8.7||||553
+17|Ben, Robot|Isaac Asimov|4.21|8.4|benrobot|||240
+18|Kaplan! Kaplan!|Alfred Bester|4.05|||||304
+19|Bitmeyen Savaş|Joe Haldeman|4.14|||||296
+20|Ay Zalim Bir Sevgilidir|Robert A. Heinlein|4.15|||||464
+21|Su Adamı|Aleksandr Belyaev|4.13|||||248
+22|Görünmez Adam|H. G. Wells|3.63|7.7||||232
+23|Tanrı Olmak Zor İş|Arkadi ve Boris Strugatski|4.11|7.2||||232
+24|Frankenstein|Mary Shelley|3.92|||||256
+25|Anlatış|Ursula K. Le Guin|3.99|||||288
+26|Dune Tanrı İmparatoru|Frank Herbert|3.88|8.3||||512
+27|Resimli Adam|Ray Bradbury|4.13|8.2||||264
+28|Yenilmez|Stanisław Lem|4.15|||||240
+29|Dünyalar Savaşı|H. G. Wells|3.83|7.5||||256
+30|Yüzyılın En İyi Bilimkurgu Öyküleri|Orson Scott Card (derleyen)|4.21|||||712
+31|Uzayda Piknik|Arkadi ve Boris Strugatski|4.11|7.3||||200
+32|Fahrenheit 451|Ray Bradbury|3.97|8.0||||208
+33|Uzaktan Kumandalı Kız|James Tiptree Jr.|3.56|||||72
+34|Yakma Zevki|Ray Bradbury|3.92|8.1||||408
+35|İşte İnsan|Michael Moorcock|3.75|||||176
+36|Bir Mars Destanı|Stanley G. Weinbaum|3.76|||||232
+37|Bu Ölümsüz|Roger Zelazny|3.89|||||208
+38|Mars Yıllıkları|Ray Bradbury|4.16|8.1||||312
+39|Kadınlar Ülkesi|Charlotte Perkins Gilman|3.47|||||216
+40|Yaban Diyarlarda Yabancı|Robert A. Heinlein|3.92|||||712
+41|Tanrıların Tohumu|H. G. Wells|3.42|||||272
+42|Andromeda Nebulası|İvan Yefremov|3.44|||||400
+43|Yakın|Octavia E. Butler|4.31|||||384
+44|Kumsalda|Nevil Shute|3.99|||||296
+45|Kızıl Mars|Kim Stanley Robinson|3.85|||||696
+46|Postacı|David Brin|3.89|||||360
+47|Biz|Yevgeni Zamyatin|3.87|7.8||||248
+48|Phlebas'ı Hatırla|Iain M. Banks|3.84|||||600
+49|Leibowitz İçin Bir İlahi|Walter M. Miller Jr.|3.99|||||400
+50|İşkencecinin Gölgesi|Gene Wolfe|3.84|||||328
+51|Dünya'ya Düşen Adam|Walter Tevis|4.04|||||232
+52|Uzlaştırıcının Pençesi|Gene Wolfe|4.00|||||304
+53|Kallokain|Karin Boye|3.73|||||200
+54|Kent|Clifford D. Simak|4.07|||||320
+55|Tanrı'nın Gözündeki Zerre|Larry Niven, Jerry Pournelle|4.07|||||688
+56|Ben, Efsane|Richard Matheson|4.04|||||208
+57|Dune Sapkınları|Frank Herbert|3.84|8.2||||632
+58|Yokuştaki Salyangoz|Arkadi ve Boris Strugatski|3.87|||||264
+59|Dune Rahibeler Meclisi|Frank Herbert|3.85|8.2||||544
+60|1984|George Orwell|4.21|8.8||||328
+61|Hayvan Çiftliği|George Orwell|4.03|8.8||||131
+62|Makine Yazı|John Crowley|3.99|||||272
+63|Hava Adamı Ariel|Aleksandr Belyaev|3.62|||||240
+64|Houston, Houston Duyuyor musun?|James Tiptree Jr.|3.95|||||72
+65|İşte Tanrılar|Isaac Asimov|4.08|||||360
+66|Maymun ve Öz|Aldous Huxley|3.72|||||168
+67|Liktorun Kılıcı|Gene Wolfe|4.23|||||304
+68|Yer Açın! Yer Açın!|Harry Harrison|3.71|||||256
+69|Alaycı Kuş|Walter Tevis|4.16|||||280
+70|R.U.R. – Rossum'un Uluslararası Robotları|Karel Čapek|3.84|||||128
+71|Mevki Uygarlığı|Robert Sheckley|3.98|||||176
+72|Geri Giden Saat|Edward Page Mitchell|3.40|||||144
+73|Uzak Yarın|Leigh Brackett|3.68|||||304
+74|Semenderlerle Savaş|Karel Čapek|4.17|||||288
+75|Lilith'in Dölü|Octavia E. Butler|4.37|||||896
+76|Kara Bulut|Fred Hoyle|3.90|||||272
+77|Özerkin Hisarı|Gene Wolfe|4.26|||||336
+78|Koyunlar Yukarı Bakar|John Brunner|3.92|||||552
+79|Bir Kadın Astronotun Anıları|Naomi Mitchison|3.58|||||192
+80|Cennetin Çeşmeleri|Arthur C. Clarke|3.95|||||336
+81|Düşyılanı|Vonda N. McIntyre|3.88|||||360
+82|Stepford Kadınları|Ira Levin|3.89|||||144
+83|Callahan Günlükleri|Spider Robinson|4.29|||||536
+84|Güneşin Altın Elmaları|Ray Bradbury|4.05|||||392
+85|Neuromancer|William Gibson|3.89|||||336
+86|Tohumdan Hasada|Octavia E. Butler|4.39|||||984
+87|Mümkünatı Yok|Sinclair Lewis|3.81|||||448
+88|İnsanlığın Çocukları|P. D. James|3.66|||||320
+89|Yol İşaretleri|Roger Zelazny|3.82|||||208
+90|Dinozor Öyküleri|Ray Bradbury|3.80|||||96
+91|Şimdi ve Daima|Ray Bradbury|3.66|||||216
+92|İnsandan Öte|Theodore Sturgeon|3.93|||||264
+93|Ölüme Yazgılı Şehir|Arkadi ve Boris Strugatski|4.16|||||472
+94|2010: İkinci Uzay Destanı|Arthur C. Clarke|3.96|||||320
+95|Ara İstasyon|Clifford D. Simak|4.03|||||248
+96|Zaman İçinde Bir Yer|Richard Matheson|3.84|||||328
+97|İçeriden Ölmek|Robert Silverberg|3.81|||||260
+98|Yanan Krom|William Gibson|4.05|||||232
+99|Zanzibar İstifi|John Brunner|3.93|||||752
+100|Tehlikeli Görüler|Harlan Ellison (derleyen)|4.13|||||720
+101|Melankolinin İlacı|Ray Bradbury|4.15|||||384
+102|Hyperion|Dan Simmons|4.28|||||600
+103|Mor Bulut|M. P. Shiel|3.38|||||344
+104|Yüksek Şatodaki Adam|Philip K. Dick|3.59|||||312
+105|Rama'yla Buluşma|Arthur C. Clarke|4.12|8.3||||280
+106|Oyunların Oyuncusu|Iain M. Banks|4.28|||||392
+107|Kar Fırtınası|Neal Stephenson|4.01|||||584
+108|Metropolis|Thea von Harbou|3.50|||||248
+109|Kıyamet Kitabı|Connie Willis|4.03|||||592
+110|Hyperion'ın Düşüşü|Dan Simmons|4.25|||||648
+111|Zamanın Şafağı|René Barjavel|4.02|||||336
+112|Beden Kemiricilerin İstilası|Jack Finney|3.90|||||216
+113|Yeşil Mars|Kim Stanley Robinson|3.96|||||776
+114|Mavi Mars|Kim Stanley Robinson|3.95|||||856
+115|Nemesis|Isaac Asimov|3.82|||||440
+116|Kim Var Orada?|John W. Campbell Jr.|3.77|||||176
+117|Aytozu Faciası|Arthur C. Clarke|3.89|||||288
+118|Yeni Güneşin Dünyası|Gene Wolfe|4.07|||||408
+119|Androidler Elektrikli Koyun Düşler mi?|Philip K. Dick|4.09|||||232`},
 {id:'kk',name:'İthaki Karanlık Kitaplık',sh:'Karanlık Kitaplık',c:'#c0262d',by:'İthaki Yayınları · korku ve gotik',pub:'İthaki Yayınları',d:`
-1|Uğursuz Bir Şey Geliyor Bu Yana|Ray Bradbury|3.88|7.1
-2|Uykulu Kuytu Söylencesi|Washington Irving|3.76|
-3|Melezler|Stephen Graham Jones|3.89|
-4|Drakula|Bram Stoker|4.03|
-5|Yüce Tanrı Pan|Arthur Machen|3.66|
-6|Nantucketlı Arthur Gordon Pym'in Öyküsü|Edgar Allan Poe|3.49|
-7|Deliliğin Dağlarında|H. P. Lovecraft|3.77|7.0
-8|Cthulhu'nun Çağrısı|H. P. Lovecraft|4.02|7.7
-9|Yürek Burgusu|Henry James|3.37|
-10|İtfaiyeci|Joe Hill|3.92|
-11|Dokudünya|Clive Barker|4.13|
-12|Mathilda|Mary Shelley|3.50|
-13|Yasa Kitabı ve Yalanlar Kitabı|Aleister Crowley|2.68|
-14|Üç Sahtekâr|Arthur Machen|3.83|
-15|Dr. Jekyll ile Bay Hyde|Robert Louis Stevenson|3.83|8.1
-16|Vampir|John William Polidori|3.33|
-17|Şeytan|Joe Hill|4.07|
-18|Hareket İblisi|Stefan Grabiński|3.72|
-19|Golem|Gustav Meyrink|3.82|
-20|Cehennemlik Yürek|Clive Barker|4.08|
-21|Carmilla|J. Sheridan Le Fanu|3.86|
-22|Sonbahar Ülkesi|Ray Bradbury|4.09|
-23|Sarı Duvar Kağıdı|Charlotte Perkins Gilman|4.06|
-24|Cadılar Bayramı Ağacı|Ray Bradbury|3.76|
-25|Tekinsiz Öyküler|Arthur Conan Doyle|3.95|
-26|Kara Örümcek|Jeremias Gotthelf|3.47|
-27|Karanlıkta Fısıldayan|H. P. Lovecraft|3.88|
-28|Innsmouth'un Üzerindeki Gölge|H. P. Lovecraft|4.09|7.8
-29|Körler Ülkesi ve Diğer Karanlık Öyküler|H. G. Wells|3.91|
-30|Karanlık Yazılar|Mary Shelley|3.29|
-31|Hayalet Öyküleri|M. R. James|4.05|
-32|Kumadam|E. T. A. Hoffmann|3.56|
-33|Cehennem Evi|Richard Matheson|3.67|
-34|Tuhaf Hava|Joe Hill|3.86|
-35|Viy|Nikolay Gogol|3.93|
-36|Sapık|Robert Bloch|4.13|
-37|Boynuzlar|Joe Hill|3.93|
-38|Tut Ki Bir Rüya Gördün|Charles Beaumont|3.92|
-39|Dünya Savaşı Z|Max Brooks|4.02|
-40|Operadaki Hayalet|Gaston Leroux|3.96|
-41|Halka|Koji Suzuki|3.76|
-42|Cehennem Atlası|Nathan Ballingrud|4.05|
-43|Paris'te Bir Kurtadam|Guy Endore|3.62|
-44|Lanetli Otel|Wilkie Collins|3.42|
-45|Topraktan Dönenler|Ray Bradbury|3.73|
-46|Karanlıkta Anlatılacak Korkunç Öyküler|Alvin Schwartz|4.06|
-47|Karanlıkta Anlatılacak Bambaşka Korkunç Öyküler|Alvin Schwartz|4.10|
-48|Tüylerinizi Ürpertecek Yepyeni Öyküler|Alvin Schwartz|4.14|
-49|Maymun Pençesi ve Diğer Öyküler|W. W. Jacobs|3.43|
-50|Bir Oğlanın Yaşamı|Robert McCammon|4.41|
-51|Söğütler|Algernon Blackwood|4.03|
-52|Diğer Taraf|Alfred Kubin|3.70|
-53|Yabancılarla Bir Yaz|Taiçi Yamada|3.62|
-54|Avucumda Soğuk Elin|Robert Aickman|3.94|
-55|Otranto Şatosu|Horace Walpole|3.19|
-56|Vathek|William Beckford||
-57|Sınırdaki Ev|William Hope Hodgson|3.57|
-58|Kara Hasat|Norman Partridge|3.58|
-59|Walpurgis Gecesi|Gustav Meyrink|3.73|
-60|Yeşil Surat|Gustav Meyrink|3.81|
-61|Buzun ve Tuzun Rotası|José Luis Zárate|3.52|
-62|Şeytan Çıkaran|William Peter Blatty|4.21|
-63|Drakula'nın Konuğu ve Diğer Tuhaf Öyküler|Bram Stoker|3.48|
-64|Güdü|Max Brooks|3.89|
-65|Wendigo|Algernon Blackwood|3.76|
-66|Kalp Şeklindeki Kutu|Joe Hill||
-67|Kanından Biraz|Theodore Sturgeon|3.78|
-68|Usher Evi'nin Çöküşü|Edgar Allan Poe|4.17|
-69|Charles Dexter Ward Vakası|H. P. Lovecraft|4.10|
-70|Kuşlar|Daphne du Maurier|4.06|
-71|Elementaller|Michael McDowell|3.97|
-72|İyi Yerliler|Stephen Graham Jones|3.68|
-73|Kuğu Şarkısı|Robert McCammon|4.30|
-74|Wylding Malikânesi|Elizabeth Hand|3.75|
-75|Komşu Kızı|Jack Ketchum||
-76|Güller Tepesinde|Stefan Grabiński||
-77|Horla ve Diğer Karanlık Öyküler|Guy de Maupassant||`},
+1|Uğursuz Bir Şey Geliyor Bu Yana|Ray Bradbury|3.88|7.1||||328
+2|Uykulu Kuytu Söylencesi|Washington Irving|3.76|||||120
+3|Melezler|Stephen Graham Jones|3.89|||||272
+4|Drakula|Bram Stoker|4.03|||||424
+5|Yüce Tanrı Pan|Arthur Machen|3.66|||||80
+6|Nantucketlı Arthur Gordon Pym'in Öyküsü|Edgar Allan Poe|3.49|||||192
+7|Deliliğin Dağlarında|H. P. Lovecraft|3.77|7.0||||136
+8|Cthulhu'nun Çağrısı|H. P. Lovecraft|4.02|7.7||||232
+9|Yürek Burgusu|Henry James|3.37|||||144
+10|İtfaiyeci|Joe Hill|3.92|||||704
+11|Dokudünya|Clive Barker|4.13|||||656
+12|Mathilda|Mary Shelley|3.50|||||128
+13|Yasa Kitabı ve Yalanlar Kitabı|Aleister Crowley|2.68|||||264
+14|Üç Sahtekâr|Arthur Machen|3.83|||||200
+15|Dr. Jekyll ile Bay Hyde|Robert Louis Stevenson|3.83|8.1||||88
+16|Vampir|John William Polidori|3.33|||||64
+17|Şeytan|Joe Hill|4.07|||||640
+18|Hareket İblisi|Stefan Grabiński|3.72|||||216
+19|Golem|Gustav Meyrink|3.82|||||256
+20|Cehennemlik Yürek|Clive Barker|4.08|||||136
+21|Carmilla|J. Sheridan Le Fanu|3.86|||||112
+22|Sonbahar Ülkesi|Ray Bradbury|4.09|||||288
+23|Sarı Duvar Kağıdı|Charlotte Perkins Gilman|4.06|||||72
+24|Cadılar Bayramı Ağacı|Ray Bradbury|3.76|||||136
+25|Tekinsiz Öyküler|Arthur Conan Doyle|3.95|||||248
+26|Kara Örümcek|Jeremias Gotthelf|3.47|||||104
+27|Karanlıkta Fısıldayan|H. P. Lovecraft|3.88|||||88
+28|Innsmouth'un Üzerindeki Gölge|H. P. Lovecraft|4.09|7.8||||88
+29|Körler Ülkesi ve Diğer Karanlık Öyküler|H. G. Wells|3.91|||||264
+30|Karanlık Yazılar|Mary Shelley|3.29|||||128
+31|Hayalet Öyküleri|M. R. James|4.05|||||176
+32|Kumadam|E. T. A. Hoffmann|3.56|||||80
+33|Cehennem Evi|Richard Matheson|3.67|||||264
+34|Tuhaf Hava|Joe Hill|3.86|||||448
+35|Viy|Nikolay Gogol|3.93|||||120
+36|Sapık|Robert Bloch|4.13|||||168
+37|Boynuzlar|Joe Hill|3.93|||||440
+38|Tut Ki Bir Rüya Gördün|Charles Beaumont|3.92|||||352
+39|Dünya Savaşı Z|Max Brooks|4.02|||||400
+40|Operadaki Hayalet|Gaston Leroux|3.96|||||360
+41|Halka|Koji Suzuki|3.76|||||280
+42|Cehennem Atlası|Nathan Ballingrud|4.05|||||280
+43|Paris'te Bir Kurtadam|Guy Endore|3.62|||||296
+44|Lanetli Otel|Wilkie Collins|3.42|||||216
+45|Topraktan Dönenler|Ray Bradbury|3.73|||||144
+46|Karanlıkta Anlatılacak Korkunç Öyküler|Alvin Schwartz|4.06|||||88
+47|Karanlıkta Anlatılacak Bambaşka Korkunç Öyküler|Alvin Schwartz|4.10|||||80
+48|Tüylerinizi Ürpertecek Yepyeni Öyküler|Alvin Schwartz|4.14|||||88
+49|Maymun Pençesi ve Diğer Öyküler|W. W. Jacobs|3.43|||||96
+50|Bir Oğlanın Yaşamı|Robert McCammon|4.41|||||616
+51|Söğütler|Algernon Blackwood|4.03|||||80
+52|Diğer Taraf|Alfred Kubin|3.70|||||272
+53|Yabancılarla Bir Yaz|Taiçi Yamada|3.62|||||160
+54|Avucumda Soğuk Elin|Robert Aickman|3.94|||||288
+55|Otranto Şatosu|Horace Walpole|3.19|||||120
+56|Vathek|William Beckford|3.22|||||112
+57|Sınırdaki Ev|William Hope Hodgson|3.57|||||184
+58|Kara Hasat|Norman Partridge|3.58|||||120
+59|Walpurgis Gecesi|Gustav Meyrink|3.73|||||176
+60|Yeşil Surat|Gustav Meyrink|3.81|||||248
+61|Buzun ve Tuzun Rotası|José Luis Zárate|3.52|||||152
+62|Şeytan Çıkaran|William Peter Blatty|4.21|||||376
+63|Drakula'nın Konuğu ve Diğer Tuhaf Öyküler|Bram Stoker|3.48|||||176
+64|Güdü|Max Brooks|3.89|||||320
+65|Wendigo|Algernon Blackwood|3.76|||||80
+66|Kalp Şeklindeki Kutu|Joe Hill|3.83|||||304
+67|Kanından Biraz|Theodore Sturgeon|3.78|||||128
+68|Usher Evi'nin Çöküşü|Edgar Allan Poe|4.17|||||200
+69|Charles Dexter Ward Vakası|H. P. Lovecraft|4.10|||||192
+70|Kuşlar|Daphne du Maurier|4.06|||||256
+71|Elementaller|Michael McDowell|3.97|||||264
+72|İyi Yerliler|Stephen Graham Jones|3.68|||||304
+73|Kuğu Şarkısı|Robert McCammon|4.30|||||832
+74|Wylding Malikânesi|Elizabeth Hand|3.75|||||168
+75|Komşu Kızı|Jack Ketchum|3.91|||||272
+76|Güller Tepesinde|Stefan Grabiński|3.90|||||88
+77|Horla ve Diğer Karanlık Öyküler|Guy de Maupassant|3.87|||||288`},
 {id:'vakif',name:'Asimov · Vakıf serisi',sh:'Vakıf',c:'#0f8a8c',by:'Isaac Asimov · yayın sırasıyla',d:`
-1|Vakıf|Isaac Asimov|4.17|8.7
-2|Vakıf ve İmparatorluk|Isaac Asimov|4.22|8.8
-3|İkinci Vakıf|Isaac Asimov|4.28|9.0
-4|Vakıf'ın Sınırı|Isaac Asimov|4.19|9.1
-5|Vakıf ve Dünya|Isaac Asimov|4.07|9.0
-6|Vakıf Kurulurken|Isaac Asimov|4.17|9.1
-7|Vakıf İleri|Isaac Asimov|4.16|9.0`},
+1|Vakıf|Isaac Asimov|4.17|8.7||||304
+2|Vakıf ve İmparatorluk|Isaac Asimov|4.22|8.8||||284
+3|İkinci Vakıf|Isaac Asimov|4.28|9.0||||264
+4|Vakıf'ın Sınırı|Isaac Asimov|4.19|9.1||||496
+5|Vakıf ve Dünya|Isaac Asimov|4.07|9.0||||546
+6|Vakıf Kurulurken|Isaac Asimov|4.17|9.1||||560
+7|Vakıf İleri|Isaac Asimov|4.16|9.0||||488`},
 {id:'robot',name:'Asimov · Robot serisi',sh:'Robot',c:'#cf5f1a',by:'Isaac Asimov · Ben, Robot öykü kitabıyla birlikte',d:`
-0|Ben, Robot|Isaac Asimov|4.21|8.4|benrobot
-1|Çelik Mağaralar|Isaac Asimov|4.19|8.5
-2|Çıplak Güneş|Isaac Asimov|4.20|8.6
-3|Şafağın Robotları|Isaac Asimov|4.20|9.0
-4|Robotlar ve İmparatorluk|Isaac Asimov|4.24|9.0`},
+0|Ben, Robot|Isaac Asimov|4.21|8.4|benrobot|||240
+1|Çelik Mağaralar|Isaac Asimov|4.19|8.5||||264
+2|Çıplak Güneş|Isaac Asimov|4.20|8.6||||256
+3|Şafağın Robotları|Isaac Asimov|4.20|9.0||||520
+4|Robotlar ve İmparatorluk|Isaac Asimov|4.24|9.0||||560`},
 {id:'gi',name:'Asimov · Galaktik İmparatorluk',sh:'Galaktik İmparatorluk',c:'#7b45e0',by:'Isaac Asimov',d:`
-1|Toz Gibi Yıldızlar|Isaac Asimov|3.73|8.4
-2|Uzay Akımları|Isaac Asimov|3.85|8.3
-3|Gökteki Çakıl Taşı|Isaac Asimov|3.90|8.6`},
+1|Toz Gibi Yıldızlar|Isaac Asimov|3.73|8.4||||272
+2|Uzay Akımları|Isaac Asimov|3.85|8.3||||272
+3|Gökteki Çakıl Taşı|Isaac Asimov|3.90|8.6||||280`},
 {id:'zc',name:'Zaman Çarkı',sh:'Zaman Çarkı',c:'#a8741a',by:'Robert Jordan · son üç kitap Brandon Sanderson ile',d:`
-0|Yeni Bahar|Robert Jordan|4.07|8.9
-1|Dünyanın Gözü|Robert Jordan|4.19|9.0
-2|Büyük Av|Robert Jordan|4.27|9.0
-3|Yenidendoğan Ejder|Robert Jordan|4.28|9.0
-4|Gölge Yükseliyor|Robert Jordan|4.29|9.1
-5|Göğün Ateşleri|Robert Jordan|4.20|9.1
-6|Kaos Lordu|Robert Jordan|4.20|9.2
-7|Kılıçtan Taç|Robert Jordan|4.07|8.8
-8|Hançer Yolu|Robert Jordan|3.93|8.5
-9|Kışın Yüreği|Robert Jordan|3.97|8.7
-10|Alacakaranlık Kavşağı|Robert Jordan|3.76|7.9
-11|Düş Hançeri|Robert Jordan|4.21|9.2
-12|Fırtına Toplanıyor|Robert Jordan, Brandon Sanderson|4.44|9.5
-13|Geceyarısı Kuleleri|Robert Jordan, Brandon Sanderson|4.49|9.4
-14|Işığın Anısı|Robert Jordan, Brandon Sanderson|4.59|9.6`},
+0|Yeni Bahar|Robert Jordan|4.07|8.9||||304
+1|Dünyanın Gözü|Robert Jordan|4.19|9.0||||712
+2|Büyük Av|Robert Jordan|4.27|9.0||||656
+3|Yenidendoğan Ejder|Robert Jordan|4.28|9.0||||592
+4|Gölge Yükseliyor|Robert Jordan|4.29|9.1||||896
+5|Göğün Ateşleri|Robert Jordan|4.20|9.1||||824
+6|Kaos Lordu|Robert Jordan|4.20|9.2||||936
+7|Kılıçtan Taç|Robert Jordan|4.07|8.8||||704
+8|Hançer Yolu|Robert Jordan|3.93|8.5||||544
+9|Kışın Yüreği|Robert Jordan|3.97|8.7||||560
+10|Alacakaranlık Kavşağı|Robert Jordan|3.76|7.9||||624
+11|Düş Hançeri|Robert Jordan|4.21|9.2||||696
+12|Fırtına Toplanıyor|Robert Jordan, Brandon Sanderson|4.44|9.5||||752
+13|Geceyarısı Kuleleri|Robert Jordan, Brandon Sanderson|4.49|9.4||||864
+14|Işığın Anısı|Robert Jordan, Brandon Sanderson|4.59|9.6||||912`},
 {id:'tk',name:'Tolkien',sh:'Tolkien',c:'#3d7a3a',by:'J. R. R. Tolkien · Orta Dünya ve diğer öyküleri',d:`
-1|Hobbit|J. R. R. Tolkien|4.30|9.0
-2|Yüzüklerin Efendisi – Yüzük Kardeşliği|J. R. R. Tolkien|4.41|9.4
-3|Yüzüklerin Efendisi – İki Kule|J. R. R. Tolkien|4.51|9.5
-4|Yüzüklerin Efendisi – Kralın Dönüşü|J. R. R. Tolkien|4.59|9.6
-5|Silmarillion|J. R. R. Tolkien|4.05|9.3
-6|Húrin'in Çocukları|J. R. R. Tolkien|4.07|8.9
-7|Beren ile Lúthien|J. R. R. Tolkien|4.06|8.1
-8|Gondolin'in Düşüşü|J. R. R. Tolkien|4.09|8.8
-9|Bitmemiş Öyküler|J. R. R. Tolkien|4.03|9.0
-10|Númenor'un Düşüşü|J. R. R. Tolkien|4.30|9.0
-11|Roverandom|J. R. R. Tolkien|3.88|8.1
-12|Ham'li Çiftçi Giles|J. R. R. Tolkien|3.90|8.1
-13|Büyük Wootton Demircisi|J. R. R. Tolkien|3.90|7.8
-14|Kullervo'nun Hikâyesi|J. R. R. Tolkien|3.44|6.8
-15|Sigurd ile Gudrun Efsanesi|J. R. R. Tolkien|3.87|`},
+1|Hobbit|J. R. R. Tolkien|4.30|9.0||||368
+2|Yüzüklerin Efendisi – Yüzük Kardeşliği|J. R. R. Tolkien|4.41|9.4||||520
+3|Yüzüklerin Efendisi – İki Kule|J. R. R. Tolkien|4.51|9.5||||432
+4|Yüzüklerin Efendisi – Kralın Dönüşü|J. R. R. Tolkien|4.59|9.6||||428
+5|Silmarillion|J. R. R. Tolkien|4.05|9.3||||696
+6|Húrin'in Çocukları|J. R. R. Tolkien|4.07|8.9||||256
+7|Beren ile Lúthien|J. R. R. Tolkien|4.06|8.1||||281
+8|Gondolin'in Düşüşü|J. R. R. Tolkien|4.09|8.8||||392
+9|Bitmemiş Öyküler|J. R. R. Tolkien|4.03|9.0||||776
+10|Númenor'un Düşüşü|J. R. R. Tolkien|4.30|9.0||||418
+11|Roverandom|J. R. R. Tolkien|3.88|8.1||||154
+12|Ham'li Çiftçi Giles|J. R. R. Tolkien|3.90|8.1||||200
+13|Büyük Wootton Demircisi|J. R. R. Tolkien|3.90|7.8||||216
+14|Kullervo'nun Hikâyesi|J. R. R. Tolkien|3.44|6.8||||168
+15|Sigurd ile Gudrun Efsanesi|J. R. R. Tolkien|3.87|||||328`},
 {id:'sm',name:'Sandman',sh:'Sandman',c:'#5c5486',by:'Neil Gaiman · çizgi roman',pub:'İthaki Yayınları',d:`
-0|Uvertür|Neil Gaiman|4.05|8.6
-1|Prelüdler & Noktürnler|Neil Gaiman|4.25|9.0
-2|Bebek Evi|Neil Gaiman|4.42|8.7
-3|Düş Ülke|Neil Gaiman|4.24|8.2
-4|Sisler Mevsimi|Neil Gaiman|4.52|9.1
-5|Sen Oyunu|Neil Gaiman|4.40|8.3
-6|Fabllar ve Yansımalar|Neil Gaiman|4.41|
-7|Kısa Hayatlar|Neil Gaiman|4.54|9.1
-8|Dünyaların Sonu|Neil Gaiman|4.43|8.7
-9|Merhametliler|Neil Gaiman|4.58|9.2
-10|Matem|Neil Gaiman|4.51|9.3
-11|Sonsuz Geceler|Neil Gaiman|4.32|8.2
+0|Uvertür|Neil Gaiman|4.05|8.6||||232
+1|Prelüdler & Noktürnler|Neil Gaiman|4.25|9.0||||240
+2|Bebek Evi|Neil Gaiman|4.42|8.7||||236
+3|Düş Ülke|Neil Gaiman|4.24|8.2||||168
+4|Sisler Mevsimi|Neil Gaiman|4.52|9.1||||224
+5|Sen Oyunu|Neil Gaiman|4.40|8.3||||192
+6|Fabllar ve Yansımalar|Neil Gaiman|4.41|||||264
+7|Kısa Hayatlar|Neil Gaiman|4.54|9.1||||256
+8|Dünyaların Sonu|Neil Gaiman|4.43|8.7||||168
+9|Merhametliler|Neil Gaiman|4.58|9.2||||352
+10|Matem|Neil Gaiman|4.51|9.3||||192
+11|Sonsuz Geceler|Neil Gaiman|4.32|8.2||||160
 `},
 {id:'sk',name:'Stephen King',sh:'Stephen King',c:'#4d6382',by:'Romanlar ve öykü kitapları · ilk yayın sırasıyla',ry:1,d:`
-1|Göz|Stephen King|3.99|7.8||Altın Kitaplar|1974
-2|Korku Ağı|Stephen King|4.10|8.3||Altın Kitaplar|1975
-3|Medyum|Stephen King|4.28|8.5||Altın Kitaplar|1977
-4|Hayaletin Garip Huyları|Stephen King|4.04|||Altın Kitaplar|1978
-5|Mahşer|Stephen King|4.35|8.7||Altın Kitaplar|1978
-6|Çağrı|Stephen King|3.97|8.3||Altın Kitaplar|1979
-7|Uzun Yürüyüş|Richard Bachman (Stephen King)|3.97|||Altın Kitaplar|1979
-8|Tepki|Stephen King|3.92|8.1||Altın Kitaplar|1980
-9|Kujo|Stephen King|3.81|8.1||Altın Kitaplar|1981
-10|Ateş Yolu|Richard Bachman (Stephen King)|3.57|||Altın Kitaplar|1981
-11|Azrail Koşuyor|Richard Bachman (Stephen King)|3.87|||Altın Kitaplar|1982
-12|Kara Kule 1: Silahşor|Stephen King|3.90|7.8||Altın Kitaplar|1982
-13|Kuşku Mevsimi ve Esaretin Bedeli|Stephen King|4.36|||Altın Kitaplar|1982
-14|Christine|Stephen King|3.87|8.5||Altın Kitaplar|1983
-15|Hayvan Mezarlığı|Stephen King|4.09|8.3||Altın Kitaplar|1983
-16|Kurtadamın Döngüsü|Stephen King|3.67|||Altıkırkbeş|1983
-17|Tılsım|Stephen King, Peter Straub|4.10|||Sayfa6|1984
-18|Falcı|Richard Bachman (Stephen King)|3.78|7.8||Sayfa6|1984
-19|Sis|Stephen King|3.97|7.8||Altın Kitaplar|1985
-20|O|Stephen King|4.23|8.9||Altın Kitaplar|1986
-21|Kara Kule 2: Üç'ün Çekilişi|Stephen King|4.24|8.6||Altın Kitaplar|1987
-22|Ejderhanın Gözleri|Stephen King|3.94|8.2||Sayfa6|1987
-23|Sadist|Stephen King|4.22|8.5||Altın Kitaplar|1987
-24|Şeffaf|Stephen King|3.61|||Altın Kitaplar|1987
-25|Hayatı Emen Karanlık|Stephen King|3.81|8.3||Altın Kitaplar|1989
-26|Gece Yarısını Dört Geçe|Stephen King|3.95|||Altın Kitaplar|1990
-27|Kara Kule 3: Çorak Topraklar|Stephen King|4.25|8.5||Altın Kitaplar|1991
-28|Ruhlar Dükkanı|Stephen King|3.99|8.4||Altın Kitaplar|1991
-29|Oyun|Stephen King|3.59|7.4||Altın Kitaplar|1992
-30|Dolores Claiborne|Stephen King|3.95|8.7||Sayfa6|1992
-31|Rüyalar ve Karabasanlar|Stephen King|3.95|8.3||Sayfa6|1993
-32|Uykusuzluk|Stephen King|3.83|7.9||Altın Kitaplar|1994
-33|Çılgınlığın Ötesi|Stephen King|3.76|8.8||Altın Kitaplar|1995
-34|Yeşil Yol|Stephen King|4.49|9.2||Altın Kitaplar|1996
-35|Yaratık|Stephen King|3.86|||Sayfa6|1996
-36|Düzenleyiciler|Richard Bachman (Stephen King)|3.71|||Sayfa6|1996
-37|Kara Kule 4: Büyücü ve Cam Küre|Stephen King|4.27|8.4||Altın Kitaplar|1997
-38|Kemik Torbası|Stephen King|3.92|8.0||Altın Kitaplar|1998
-39|Tom Gordon'a Aşık Olan Kız|Stephen King|3.64|||Sayfa6|1999
-40|Maça Kızı|Stephen King|3.87|8.2||Altın Kitaplar|1999
-41|Rüya Avcısı|Stephen King|3.66|7.8||Altın Kitaplar|2001
-42|Kara Ev|Stephen King, Peter Straub|4.06|||Altın Kitaplar|2001
-43|Buick 8|Stephen King|3.49|||Altın Kitaplar|2002
-44|Karanlık Öyküler|Stephen King|3.97|||Altın Kitaplar|2002
-45|Kara Kule 5: Calla'nın Kurtları|Stephen King|4.20|8.7||Altın Kitaplar|2003
-46|Kara Kule 6: Susannah'nın Şarkısı|Stephen King|4.00|8.5||Altın Kitaplar|2004
-47|Kara Kule 7: Kule|Stephen King|4.29|9.0||Altın Kitaplar|2004
-48|Colorado Kid|Stephen King|3.38|7.9||Sayfa6|2005
-49|Cep|Stephen King|3.65|7.6||Altın Kitaplar|2006
-50|Bir Aşk Hikayesi|Stephen King|3.70|||Altın Kitaplar|2006
-51|Yüzyılın Suçlusu Blaze|Richard Bachman (Stephen King)||8.7||Sayfa6|2007
-52|Duma Adası|Stephen King|3.99|9.0||Altın Kitaplar|2008
-53|Karanlık Çökünce|Stephen King|3.88|||Altın Kitaplar|2008
-54|Kubbe'nin Altında|Stephen King|3.93|8.5||Altın Kitaplar|2009
-55|Zifiri Karanlık Yıldızsız Gece|Stephen King|4.09|||Altın Kitaplar|2010
-56|22/11/63|Stephen King|4.35|9.2||Altın Kitaplar|2011
-57|Kara Kule 4,5: Anahtar Deliğinden Esen Rüzgar|Stephen King|4.13|8.5||Altın Kitaplar|2012
-58|Eğlence Parkı|Stephen King|3.92|8.2||İnkılap|2013
-59|Doktor Uyku|Stephen King|4.13|8.6||Altın Kitaplar|2013
-60|Bay Mercedes|Stephen King|4.04|8.3||Altın Kitaplar|2014
-61|Diriliş|Stephen King|3.81|||Altın Kitaplar|2014
-62|Kim Bulduysa Onundur|Stephen King|4.07|8.5||Altın Kitaplar|2015
-63|Kabuslar Pazarı|Stephen King|3.91|||Altın Kitaplar|2015
-64|Son Nöbet|Stephen King|4.10|8.6||Altın Kitaplar|2016
-65|Gwendy'nin Düğme Kutusu|Stephen King, Richard Chizmar|3.91|7.2|||2017
-66|Uyuyan Güzeller|Stephen King, Owen King|3.73|||Altın Kitaplar|2017
-67|Yabancı|Stephen King|4.01|8.2||Altın Kitaplar|2018
-68|Yükseliş|Stephen King|3.62|7.9||İnka|2018
-69|Enstitü|Stephen King|4.19|8.6||Altın Kitaplar|2019
-70|Kan Varsa|Stephen King|3.96|7.3||Altın Kitaplar|2020
-71|Later|Stephen King|3.95||||2021
-72|Billy Summers|Stephen King|4.17|8.2||Altın Kitaplar|2021
-73|Peri Masalı|Stephen King|4.08|8.5||Altın Kitaplar|2022
-74|Holly|Stephen King|4.06|8.3||Altın Kitaplar|2023
-75|Karanlığı Seversin|Stephen King|4.16|||Altın Kitaplar|2024
-76|Never Flinch|Stephen King|3.79||||2025
+1|Göz|Stephen King|3.99|7.8||Altın Kitaplar|1974|206
+2|Korku Ağı|Stephen King|4.10|8.3||Altın Kitaplar|1975|592
+3|Medyum|Stephen King|4.28|8.5||Altın Kitaplar|1977|400
+4|Hayaletin Garip Huyları|Stephen King|4.04|||Altın Kitaplar|1978|416
+5|Mahşer|Stephen King|4.35|8.7||Altın Kitaplar|1978|1216
+6|Çağrı|Stephen King|3.97|8.3||Altın Kitaplar|1979|384
+7|Uzun Yürüyüş|Richard Bachman (Stephen King)|3.97|||Altın Kitaplar|1979|328
+8|Tepki|Stephen King|3.92|8.1||Altın Kitaplar|1980|400
+9|Kujo|Stephen King|3.81|8.1||Altın Kitaplar|1981|288
+10|Ateş Yolu|Richard Bachman (Stephen King)|3.57|||Altın Kitaplar|1981|270
+11|Azrail Koşuyor|Richard Bachman (Stephen King)|3.87|||Altın Kitaplar|1982|280
+12|Kara Kule 1: Silahşor|Stephen King|3.90|7.8||Altın Kitaplar|1982|271
+13|Kuşku Mevsimi ve Esaretin Bedeli|Stephen King|4.36|||Altın Kitaplar|1982|424
+14|Christine|Stephen King|3.87|8.5||Altın Kitaplar|1983|432
+15|Hayvan Mezarlığı|Stephen King|4.09|8.3||Altın Kitaplar|1983|375
+16|Kurtadamın Döngüsü|Stephen King|3.67|||Altıkırkbeş|1983|128
+17|Tılsım|Stephen King, Peter Straub|4.10|||Sayfa6|1984|696
+18|Falcı|Richard Bachman (Stephen King)|3.78|7.8||Sayfa6|1984|328
+19|Sis|Stephen King|3.97|7.8||Altın Kitaplar|1985|640
+20|O|Stephen King|4.23|8.9||Altın Kitaplar|1986|1216
+21|Kara Kule 2: Üç'ün Çekilişi|Stephen King|4.24|8.6||Altın Kitaplar|1987|479
+22|Ejderhanın Gözleri|Stephen King|3.94|8.2||Sayfa6|1987|255
+23|Sadist|Stephen King|4.22|8.5||Altın Kitaplar|1987|344
+24|Şeffaf|Stephen King|3.61|||Altın Kitaplar|1987|824
+25|Hayatı Emen Karanlık|Stephen King|3.81|8.3||Altın Kitaplar|1989|464
+26|Gece Yarısını Dört Geçe|Stephen King|3.95|||Altın Kitaplar|1990|704
+27|Kara Kule 3: Çorak Topraklar|Stephen King|4.25|8.5||Altın Kitaplar|1991|543
+28|Ruhlar Dükkanı|Stephen King|3.99|8.4||Altın Kitaplar|1991|567
+29|Oyun|Stephen King|3.59|7.4||Altın Kitaplar|1992|400
+30|Dolores Claiborne|Stephen King|3.95|8.7||Sayfa6|1992|256
+31|Rüyalar ve Karabasanlar|Stephen King|3.95|8.3||Sayfa6|1993|639
+32|Uykusuzluk|Stephen King|3.83|7.9||Altın Kitaplar|1994|784
+33|Çılgınlığın Ötesi|Stephen King|3.76|8.8||Altın Kitaplar|1995|512
+34|Yeşil Yol|Stephen King|4.49|9.2||Altın Kitaplar|1996|400
+35|Yaratık|Stephen King|3.86|||Sayfa6|1996|432
+36|Düzenleyiciler|Richard Bachman (Stephen King)|3.71|||Sayfa6|1996|304
+37|Kara Kule 4: Büyücü ve Cam Küre|Stephen King|4.27|8.4||Altın Kitaplar|1997|800
+38|Kemik Torbası|Stephen King|3.92|8.0||Altın Kitaplar|1998|592
+39|Tom Gordon'a Aşık Olan Kız|Stephen King|3.64|||Sayfa6|1999|192
+40|Maça Kızı|Stephen King|3.87|8.2||Altın Kitaplar|1999|525
+41|Rüya Avcısı|Stephen King|3.66|7.8||Altın Kitaplar|2001|542
+42|Kara Ev|Stephen King, Peter Straub|4.06|||Altın Kitaplar|2001|640
+43|Buick 8|Stephen King|3.49|||Altın Kitaplar|2002|463
+44|Karanlık Öyküler|Stephen King|3.97|||Altın Kitaplar|2002|463
+45|Kara Kule 5: Calla'nın Kurtları|Stephen King|4.20|8.7||Altın Kitaplar|2003|760
+46|Kara Kule 6: Susannah'nın Şarkısı|Stephen King|4.00|8.5||Altın Kitaplar|2004|448
+47|Kara Kule 7: Kule|Stephen King|4.29|9.0||Altın Kitaplar|2004|880
+48|Colorado Kid|Stephen King|3.38|7.9||Sayfa6|2005|144
+49|Cep|Stephen King|3.65|7.6||Altın Kitaplar|2006|400
+50|Bir Aşk Hikayesi|Stephen King|3.70|||Altın Kitaplar|2006|576
+51|Yüzyılın Suçlusu Blaze|Richard Bachman (Stephen King)|3.77|8.7||Sayfa6|2007|286
+52|Duma Adası|Stephen King|3.99|9.0||Altın Kitaplar|2008|672
+53|Karanlık Çökünce|Stephen King|3.88|||Altın Kitaplar|2008|416
+54|Kubbe'nin Altında|Stephen King|3.93|8.5||Altın Kitaplar|2009|1024
+55|Zifiri Karanlık Yıldızsız Gece|Stephen King|4.09|||Altın Kitaplar|2010|480
+56|22/11/63|Stephen King|4.35|9.2||Altın Kitaplar|2011|816
+57|Kara Kule 4,5: Anahtar Deliğinden Esen Rüzgar|Stephen King|4.13|8.5||Altın Kitaplar|2012|328
+58|Eğlence Parkı|Stephen King|3.92|8.2||İnkılap|2013|292
+59|Doktor Uyku|Stephen King|4.13|8.6||Altın Kitaplar|2013|544
+60|Bay Mercedes|Stephen King|4.04|8.3||Altın Kitaplar|2014|432
+61|Diriliş|Stephen King|3.81|||Altın Kitaplar|2014|392
+62|Kim Bulduysa Onundur|Stephen King|4.07|8.5||Altın Kitaplar|2015|432
+63|Kabuslar Pazarı|Stephen King|3.91|||Altın Kitaplar|2015|568
+64|Son Nöbet|Stephen King|4.10|8.6||Altın Kitaplar|2016|376
+65|Gwendy'nin Düğme Kutusu|Stephen King, Richard Chizmar|3.91|7.2||İnkılap|2017|128
+66|Uyuyan Güzeller|Stephen King, Owen King|3.73|||Altın Kitaplar|2017|752
+67|Yabancı|Stephen King|4.01|8.2||Altın Kitaplar|2018|544
+68|Yükseliş|Stephen King|3.62|7.9||İnka|2018|128
+69|Enstitü|Stephen King|4.19|8.6||Altın Kitaplar|2019|616
+70|Kan Varsa|Stephen King|3.96|7.3||Altın Kitaplar|2020|432
+71|Sonrasında (Later)|Stephen King|3.95|||Altın Kitaplar|2021|272
+72|Billy Summers|Stephen King|4.17|8.2||Altın Kitaplar|2021|528
+73|Peri Masalı|Stephen King|4.08|8.5||Altın Kitaplar|2022|704
+74|Holly|Stephen King|4.06|8.3||Altın Kitaplar|2023|512
+75|Karanlığı Seversin|Stephen King|4.16|||Altın Kitaplar|2024|600
+76|Never Flinch|Stephen King|3.79||||2025|448o
 `}
 ];
 
@@ -1004,7 +1009,8 @@ const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','A
 const fdate=s=>{if(!s)return'';const p=String(s).split('-');return (+p[2])+' '+(AY[(+p[1])-1]||'')+' '+p[0]};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const low=s=>String(s||'').toLocaleLowerCase('tr');
-for(const s of SER){Object.assign(s,TH[s.id]);s.books=s.d.trim().split('\n').map(l=>{const p=l.split('|');return{key:p[5]||s.id+'-'+p[0],s:s.id,n:+p[0],t:p[1],a:p[2],g:num(p[3]),k:num(p[4]),pub:p[6]||s.pub||'',y:p[7]?+p[7]:null}})}
+const pgn=x=>{const v=parseInt(x,10);return v>0&&v<100000?v:null};
+for(const s of SER){Object.assign(s,TH[s.id]);s.books=s.d.trim().split('\n').map(l=>{const p=l.split('|');return{key:p[5]||s.id+'-'+p[0],s:s.id,n:+p[0],t:p[1],a:p[2],g:num(p[3]),k:num(p[4]),pub:p[6]||s.pub||'',y:p[7]?+p[7]:null,pg:pgn(p[8]),po:/o$/.test(p[8]||'')}})}
 /* ekran uyarlamaları */
 const MV={};if(typeof MOV==='object')for(const k in MOV)MV[k]=MOV[k].map(l=>{const p=l.split('|');return{y:p[0],k:p[1],t:p[2],n:p[3]||'',up:p[4]||''}});
 const dd=s=>{const p=String(s).split('-');return new Date(+p[0],+p[1]-1,+p[2])};
@@ -1135,13 +1141,17 @@ function setSt(key,o){const c=o?clean(o):{};delete c.u;if(Object.keys(c).length)
 function series(){
  const xs=Object.entries(cs).map(([id,v])=>{const c=col(v.c);return{id:'x-'+id,cid:id,name:v.name||'Yeni seri',sh:v.name||'Yeni seri',c,h1:'#16171c',h2:c,ha:'#ffffff',by:'Senin eklediğin seri',custom:true,books:[]}});
  return SER.concat(xs).map(s=>{
-  const add=Object.entries(cb).filter(([,v])=>v&&v.s===s.id).map(([id,v])=>({key:'c-'+id,cid:id,s:s.id,n:num(v.n)??0,t:v.t||'Adsız kitap',a:v.a||'',g:num(v.g),k:num(v.k),custom:true}));
+  const add=Object.entries(cb).filter(([,v])=>v&&v.s===s.id).map(([id,v])=>({key:'c-'+id,cid:id,s:s.id,n:num(v.n)??0,t:v.t||'Adsız kitap',a:v.a||'',g:num(v.g),k:num(v.k),pg:pgn(v.p),custom:true}));
   return {...s,list:s.books.concat(add).sort((x,y)=>x.n-y.n)};
  });
 }
 const isR=b=>!!(st[b.key]&&st[b.key].r);
 const G=b=>{const o=st[b.key];return o&&o.g!=null?o.g:b.g};
 const K=b=>{const o=st[b.key];return o&&o.k!=null?o.k:b.k};
+const PG=b=>{const o=st[b.key];return o&&o.p?o.p:b.pg};
+const PO=b=>!(st[b.key]&&st[b.key].p)&&!!b.po;
+const fp=n=>Number(n).toLocaleString('tr-TR');
+const ps=b=>{const p=PG(b);return p?fp(p)+' s.':''};
 function find(key,sid){let any=null;for(const s of series())for(const b of s.list)if(b.key===key){if(!sid||s.id===sid)return[b,s];any=any||[b,s]}return any}
 
 const tick='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1174,18 +1184,19 @@ const shortA=a=>{a=String(a||'');const p=a.split(/[,(]/)[0].trim().split(' ');re
 function gcell(b,s){
  const r=isR(b),g=G(b),k=K(b),ms=mvState(b);
  const mi=ms?`<span class="mv${ms.all?' on':ms.soon?' soon':''}" role="img" aria-label="${ms.all?'uyarlamasını izledin':'film ya da dizi uyarlaması var'}">${clap}</span>`:'';
- return `<li class="bk gc${r?' r':''}" data-k="${esc(b.key)}" data-s="${esc(s.id)}" data-h="${th(s)}" style="${bvars(b,s)}"><button class="gcv" data-open="${esc(b.key)}" data-os="${esc(s.id)}" aria-label="${b.n}. ${esc(b.t)}, ${esc(b.a)}"><span class="gn ft">${b.n}</span><span class="gt ft">${esc(b.t)}</span><span class="ga">${esc(shortA(b.a))}</span></button><button class="gck" data-ck="${esc(b.key)}" data-cs="${esc(s.id)}" aria-pressed="${r}" aria-label="${b.n}. ${esc(b.t)}: okundu">${tick}</button><span class="gm"><span><small>GR</small> ${fg(g)}</span><span><small>1K</small> ${fk(k)}</span>${mi}</span></li>`;
+ return `<li class="bk gc${r?' r':''}" data-k="${esc(b.key)}" data-s="${esc(s.id)}" data-h="${th(s)}" style="${bvars(b,s)}"><button class="gcv" data-open="${esc(b.key)}" data-os="${esc(s.id)}" aria-label="${b.n}. ${esc(b.t)}, ${esc(b.a)}${PG(b)?', '+fp(PG(b))+' sayfa':''}"><span class="gn ft">${b.n}</span><span class="gt ft">${esc(b.t)}</span><span class="ga">${esc(shortA(b.a))}</span>${PG(b)?`<span class="gp">${fp(PG(b))} sayfa</span>`:''}</button><button class="gck" data-ck="${esc(b.key)}" data-cs="${esc(s.id)}" aria-pressed="${r}" aria-label="${b.n}. ${esc(b.t)}: okundu">${tick}</button><span class="gm"><span><small>GR</small> ${fg(g)}</span><span><small>1K</small> ${fk(k)}</span>${mi}</span></li>`;
 }
 function row(b,s,tag){
  const r=isR(b),o=st[b.key]||{};
  const ex=(r&&o.d?' · bitti '+esc(fdate(o.d)):'')+(o.o&&!r?' · <em>okunuyor</em>':'')+(o.l&&!r?' · listede':'')+(o.h?' · elimde':'')+(o.m?' · puanın '+esc(o.m):'');
  const g=G(b),k=K(b),ms=mvState(b);
- const al=s.ry?[b.a==='Stephen King'?'':/Bachman/.test(b.a)?'Bachman adıyla':b.a,b.y||'',b.pub||''].filter(Boolean).join(' · '):b.a;
+ const al=(s.ry?[b.a==='Stephen King'?'':/Bachman/.test(b.a)?'Bachman adıyla':b.a,b.y||'',b.pub||'',ps(b)]:[b.a,ps(b)]).filter(Boolean).join(' · ');
  const mi=ms?`<span class="mv${ms.all?' on':ms.soon?' soon':''}" role="img" aria-label="${ms.all?'uyarlamasını izledin':'film ya da dizi uyarlaması var'}">${clap}</span>`:'';
  return `<li class="bk${r?' r':''}" data-k="${esc(b.key)}" data-s="${esc(s.id)}" data-h="${th(s)}"${tag?' data-tag="1"':''} style="${bvars(b,s)}"><button class="cv" data-ck="${esc(b.key)}" data-cs="${esc(s.id)}" aria-pressed="${r}" aria-label="${b.n}. ${esc(b.t)}: okundu"><span class="ft">${b.n}</span><span class="bd">${tick}</span></button><button class="info" data-open="${esc(b.key)}" data-os="${esc(s.id)}">${tag?`<span class="tag">${esc(s.sh)}</span>`:''}<span class="t">${esc(b.t)}${mi}</span><span class="a">${esc(al)}${ex}</span></button><button class="sc" data-open="${esc(b.key)}" data-os="${esc(s.id)}" aria-label="Puanlar"><span${g!=null&&g>=4.25?' class="hi"':''}><small>GR</small>${fg(g)}</span><span${k!=null&&k>=9.2?' class="hi"':''}><small>1K</small>${fk(k)}</span></button></li>`;
 }
-const spines=s=>`<span class="spines" style="--sc:${s.ha||s.c}">${s.list.map((b,i)=>`<i data-sk="${esc(b.key)}" class="${isR(b)?'r':''}" style="height:${60+((i*37+b.n*11+7)%40)}%;--i:${i}"></i>`).join('')}</span>`;
-const cnt=s=>{const r=s.list.filter(isR).length,n=s.list.length;return{r,n,p:n?Math.round(r*100/n):0,nx:s.list.find(b=>!isR(b))}};
+const spines=s=>`<span class="spines" style="--sc:${s.ha||s.c}">${s.list.map((b,i)=>`<i data-sk="${esc(b.key)}" class="${isR(b)?'r':''}" style="height:${60+((i*37+b.n*11+7)%40)}%;--i:${i}${PG(b)?`;flex-basis:${Math.round(5+Math.min(PG(b),1400)/48)}px`:''}"></i>`).join('')}</span>`;
+const cnt=s=>{let r=0,pr=0,pn=0;for(const b of s.list){const p=PG(b)||0;pn+=p;if(isR(b)){r++;pr+=p}}const n=s.list.length;return{r,n,pr,pn,p:n?Math.round(r*100/n):0,nx:s.list.find(b=>!isR(b))}};
+const pgl=c=>c.pn?`${fp(c.pr)} / ${fp(c.pn)} sayfa`:'';
 
 /* üst bölüm */
 function hero(ss,s){
@@ -1202,7 +1213,7 @@ function hero(ss,s){
  const c=cnt(s);
  h.dataset.h=th(s);h.className='hero';h.setAttribute('style',`--h1:${s.h1};--h2:${s.h2};--ha:${s.ha}`);
  TW=true;const a=art(s,'h');TW=false;
- h.innerHTML=a+`<div class="wrap hin"><button class="back" data-go="ozet" aria-label="Özete dön"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Özet</button><p class="hk">${esc(s.by)} · ${s.list.length} kitap</p><h1 class="ht ft">${esc(s.sh)}</h1><div class="hrow"><span class="ring"><svg width="66" height="66" viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="28" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/><circle data-ring="${esc(s.id)}" cx="33" cy="33" r="28" fill="none" stroke="var(--ha)" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="${(175.9*(1-c.p/100)).toFixed(1)}"/></svg><span data-pcts="${esc(s.id)}">%${c.p}</span></span><span class="hnum"><b data-cnt="${esc(s.id)}">${c.r} / ${c.n}</b><span>kitap okundu</span><br><span class="done" data-done="${esc(s.id)}"${c.n&&c.r===c.n?'':' hidden'}>Seri tamamlandı</span></span></div>${spines(s)}</div>`;
+ h.innerHTML=a+`<div class="wrap hin"><button class="back" data-go="ozet" aria-label="Özete dön"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Özet</button><p class="hk">${esc(s.by)} · ${s.list.length} kitap</p><h1 class="ht ft">${esc(s.sh)}</h1><div class="hrow"><span class="ring"><svg width="66" height="66" viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="28" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/><circle data-ring="${esc(s.id)}" cx="33" cy="33" r="28" fill="none" stroke="var(--ha)" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="${(175.9*(1-c.p/100)).toFixed(1)}"/></svg><span data-pcts="${esc(s.id)}">%${c.p}</span></span><span class="hnum"><b data-cnt="${esc(s.id)}">${c.r} / ${c.n}</b><span>kitap okundu</span><span class="hpg" data-pgs="${esc(s.id)}">${pgl(c)}</span><span class="done" data-done="${esc(s.id)}"${c.n&&c.r===c.n?'':' hidden'}>Seri tamamlandı</span></span></div>${spines(s)}</div>`;
 }
 /* Özet halkası: her seri kendi renginde, okunanlar kadar dolu */
 function donut(ss){
@@ -1226,6 +1237,7 @@ function sorted(L){
  if(SO==='g')r.sort((x,y)=>v(G(y))-v(G(x))||x.n-y.n);
  else if(SO==='k')r.sort((x,y)=>v(K(y))-v(K(x))||x.n-y.n);
  else if(SO==='t')r.sort((x,y)=>x.t.localeCompare(y.t,'tr'));
+ else if(SO==='p')r.sort((x,y)=>(PG(x)??1e9)-(PG(y)??1e9)||x.n-y.n);
  return r;
 }
 function card(s,i){
@@ -1233,17 +1245,17 @@ function card(s,i){
  return `<button class="card" data-go="${esc(s.id)}" data-h="${th(s)}" style="--h1:${s.h1};--h2:${s.h2};--ha:${s.ha};--i:${i||0}">${artImg(s)}<span class="cin"><span class="ck2">${esc(s.by)}</span><span class="ft ct">${esc(s.sh)}</span><span class="hbar"><i data-pct="${esc(s.id)}" style="width:${c.p}%"></i></span><span class="cl"><b data-cnt="${esc(s.id)}">${c.r} / ${c.n}</b> · <span data-next="${esc(s.id)}">${c.nx?'sıradaki: '+c.nx.n+'. '+esc(c.nx.t):c.n?'seri bitti':'henüz kitap yok'}</span></span></span></button>`;
 }
 function stats(ss){
- const y=new Date().getFullYear()+'',seen=new Set(),mo=Array(12).fill(0),ms=[];let yr=0,rdg=0,own=0,all=0,ls=0,wc=0,wq=0;
+ const y=new Date().getFullYear()+'',seen=new Set(),mo=Array(12).fill(0),ms=[];let yr=0,rdg=0,own=0,all=0,ls=0,wc=0,wq=0,pa=0,py=0;
  for(const s of ss)for(const b of s.list){if(seen.has(b.key))continue;seen.add(b.key);const o=st[b.key];if(!o)continue;
-  if(o.r)all++;
-  if(o.r&&o.d&&String(o.d).slice(0,4)===y){yr++;mo[(+String(o.d).slice(5,7)||1)-1]++}
+  if(o.r){all++;pa+=PG(b)||0}
+  if(o.r&&o.d&&String(o.d).slice(0,4)===y){yr++;py+=PG(b)||0;mo[(+String(o.d).slice(5,7)||1)-1]++}
   if(o.o&&!o.r)rdg++;if(o.l&&!o.r)ls++;if(o.h)own++;if(o.m)ms.push(+o.m);if(o.w)wc+=o.w.length;
   if(o.r){const L=mvs(b),w=wset(b);if(L.some((m,i)=>outNow(m)&&!w.has(i)))wq++}}
  const mx=Math.max(1,...mo),cm=new Date().getMonth(),au={},as=new Set();
  for(const s of ss)for(const b of s.list)if(isR(b)&&!as.has(b.key)){as.add(b.key);au[b.a]=(au[b.a]||0)+1}
  const top=Object.entries(au).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],'tr')).slice(0,5),tm=top.length?top[0][1]:1;
  const avg=ms.length?(ms.reduce((a,b)=>a+b,0)/ms.length).toFixed(1).replace('.',','):'—';
- return `<div class="figs"><div><b>${all}</b><span>toplam okuduğun</span></div><div><b>${yr}</b><span>bu yıl bitirdiğin (tarihli)</span></div><div><b>${rdg}</b><span>şu an okuduğun</span></div><div><b>${ls}</b><span>okuma listende</span></div><div><b>${own}</b><span>kitaplığında olan</span></div><div><b>${avg}</b><span>verdiğin puanların ortalaması</span></div><div><b>${wc}</b><span>izlediğin uyarlama</span></div><div><b>${wq}</b><span>okuyup henüz izlemediğin</span></div></div>${top.length?`<h3 class="sub">En çok okuduğun yazarlar</h3><div class="months">${top.map(([a,v])=>`<div class="mr au"><span>${esc(a)}</span><span class="mb"><i style="width:${v/tm*100}%"></i></span><b>${v}</b></div>`).join('')}</div>`:''}${yr?`<h3 class="sub">${y} yılında aylara göre (tarih girdiklerin)</h3><div class="months">${mo.map((v,i)=>`<div class="mr${i>cm?' fut':''}"><span>${AY[i]}</span><span class="mb"><i style="width:${v/mx*100}%"></i></span><b>${v||''}</b></div>`).join('')}</div>`:''}`;
+ return `<div class="figs"><div><b>${all}</b><span>toplam okuduğun</span></div><div><b>${yr}</b><span>bu yıl bitirdiğin (tarihli)</span></div><div><b>${fp(pa)}</b><span>okuduğun sayfa</span></div>${py?`<div><b>${fp(py)}</b><span>bu yıl okuduğun sayfa</span></div>`:''}<div><b>${rdg}</b><span>şu an okuduğun</span></div><div><b>${ls}</b><span>okuma listende</span></div><div><b>${own}</b><span>kitaplığında olan</span></div><div><b>${avg}</b><span>verdiğin puanların ortalaması</span></div><div><b>${wc}</b><span>izlediğin uyarlama</span></div><div><b>${wq}</b><span>okuyup henüz izlemediğin</span></div></div>${top.length?`<h3 class="sub">En çok okuduğun yazarlar</h3><div class="months">${top.map(([a,v])=>`<div class="mr au"><span>${esc(a)}</span><span class="mb"><i style="width:${v/tm*100}%"></i></span><b>${v}</b></div>`).join('')}</div>`:''}${yr?`<h3 class="sub">${y} yılında aylara göre (tarih girdiklerin)</h3><div class="months">${mo.map((v,i)=>`<div class="mr${i>cm?' fut':''}"><span>${AY[i]}</span><span class="mb"><i style="width:${v/mx*100}%"></i></span><b>${v||''}</b></div>`).join('')}</div>`:''}`;
 }
 function vHome(ss){
  const seen=new Set(),rec=[],now=[],when=o=>o.t||(o.d?Date.parse(o.d):0)||0;
@@ -1280,7 +1292,7 @@ function vSeries(s){
  const fb=(v,t)=>`<button data-f="${v}" aria-pressed="${F===v}">${t}</button>`;
  return `<div class="tips">${c.nx?`<button class="tip" data-open="${esc(c.nx.key)}" data-os="${esc(s.id)}" data-nextbtn="${esc(s.id)}"><span>Sıradaki</span><b data-next="${esc(s.id)}">${c.nx.n+'. '+esc(c.nx.t)}</b></button>`:''}${best?`<button class="tip" data-open="${esc(best.key)}" data-os="${esc(s.id)}"><span>Okumadıkların içinde Goodreads puanı en yüksek</span><b>${esc(best.t)} · ${fg(G(best))}</b></button>`:''}${un.length>1?`<button class="tip" data-pick="${esc(s.id)}"><span>Karar veremedin mi?</span><b>Bu seriden rastgele seç</b></button>`:''}</div>
 <div class="ctl"><div class="seg" role="group" aria-label="Süz">${fb('all','Tümü')}${fb('un','Okunmadı')}${fb('rd','Okundu')}${fb('own','Elimde')}${hasMv||F==='mv'?fb('mv','Ekranda'):''}</div>
-<div class="vtog"><div class="seg" role="group" aria-label="Görünüm"><button data-vw="l" aria-pressed="${VW!=='g'}" aria-label="Liste görünümü"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button data-vw="g" aria-pressed="${VW==='g'}" aria-label="Raf görünümü"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="4" width="4.5" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.8" y="4" width="4.5" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16" y="5" width="4.5" height="15" rx="1" transform="rotate(-8 18 12)" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div><select id="sort" aria-label="Sırala"><option value="n"${SO==='n'?' selected':''}>Seri sırası</option><option value="g"${SO==='g'?' selected':''}>Goodreads puanı</option><option value="k"${SO==='k'?' selected':''}>1000Kitap puanı</option><option value="t"${SO==='t'?' selected':''}>Kitap adı</option></select></div></div>
+<div class="vtog"><div class="seg" role="group" aria-label="Görünüm"><button data-vw="l" aria-pressed="${VW!=='g'}" aria-label="Liste görünümü"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button data-vw="g" aria-pressed="${VW==='g'}" aria-label="Raf görünümü"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="4" width="4.5" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.8" y="4" width="4.5" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16" y="5" width="4.5" height="15" rx="1" transform="rotate(-8 18 12)" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div><select id="sort" aria-label="Sırala"><option value="n"${SO==='n'?' selected':''}>Seri sırası</option><option value="g"${SO==='g'?' selected':''}>Goodreads puanı</option><option value="k"${SO==='k'?' selected':''}>1000Kitap puanı</option><option value="t"${SO==='t'?' selected':''}>Kitap adı</option><option value="p"${SO==='p'?' selected':''}>Sayfa (kısadan uzuna)</option></select></div></div>
 ${rows.length?(VW==='g'?`<ol class="list shelf">${rows.map(b=>gcell(b,s)).join('')}</ol>`:`<ol class="list">${rows.map(b=>row(b,s)).join('')}</ol>`):`<p class="empty">${F==='rd'?'Bu seride henüz okundu işaretli kitap yok.':F==='un'?'Bu serinin hepsini bitirmişsin.':F==='own'?'Bu seriden kitaplığında olduğunu işaretlediğin kitap yok. Kitaba dokunup “Kitaplığımda var” diyebilirsin.':F==='mv'?'Bu seride film ya da dizi uyarlaması olan kitap yok.':'Bu seride henüz kitap yok. Aşağıdan ekleyebilirsin.'}</p>`}
 <div class="acts"><button class="btn" data-add="${esc(s.id)}">Bu seriye kitap ekle</button>${s.custom?`<button class="btn ghost" data-delser="${esc(s.cid)}">Seriyi sil</button>`:''}</div>`;
 }
@@ -1319,6 +1331,7 @@ function patch(){
   for(const e of $$(`[data-pcts="${s.id}"]`)){e.dataset.cu='';setT(e,'%'+c.p)}
   for(const e of $$(`[data-ring="${s.id}"]`))e.setAttribute('stroke-dashoffset',(175.9*(1-c.p/100)).toFixed(1));
   for(const e of $$(`[data-done="${s.id}"]`))e.hidden=!(c.n&&c.r===c.n);
+  for(const e of $$(`[data-pgs="${s.id}"]`))e.textContent=pgl(c);
   for(const e of $$(`[data-next="${s.id}"]`))e.textContent=(e.tagName==='B'?'':'sıradaki: ')+(c.nx?c.nx.n+'. '+c.nx.t:'seri bitti');
   for(const e of $$(`[data-nextbtn="${s.id}"]`))if(c.nx)e.dataset.open=c.nx.key;
  }
@@ -1406,7 +1419,7 @@ function openBook(key,sid){
  const f=find(key,sid);if(!f)return;const[b,s]=f,o=st[key]||{},wasOpen=isOpen(),same=sheetKey===key&&wasOpen;sheetKey=key;
  const gq=encodeURIComponent(b.t+' '+b.a),kq=encodeURIComponent(b.t);
  const ix=s.list.findIndex(x=>x.key===key&&x.s===b.s);
- const head=`<div class="shh" data-h="${th(s)}" style="${bvars(b,s)}"><span class="cv"><span class="ft">${b.n}</span></span><div><p class="kick">${esc(s.sh)} · ${b.n}. kitap</p><h3 class="ft">${esc(b.t)}</h3><p class="by">${esc(b.a)}</p>${b.y||b.pub?`<p class="pub">${[b.y?'İlk yayın '+b.y:'',b.pub].filter(Boolean).map(esc).join(' · ')}</p>`:''}</div><button class="x" data-close aria-label="Kapat">×</button></div>`;
+ const head=`<div class="shh" data-h="${th(s)}" style="${bvars(b,s)}"><span class="cv"><span class="ft">${b.n}</span></span><div><p class="kick">${esc(s.sh)} · ${b.n}. kitap</p><h3 class="ft">${esc(b.t)}</h3><p class="by">${esc(b.a)}</p>${b.y||b.pub||PG(b)?`<p class="pub">${[b.y?'İlk yayın '+b.y:'',b.pub,PG(b)?fp(PG(b))+' sayfa'+(PO(b)?' (özgün baskı, Türkçesi yok)':''):''].filter(Boolean).map(esc).join(' · ')}</p>`:''}</div><button class="x" data-close aria-label="Kapat">×</button></div>`;
  if(wasOpen&&!same)$('#panel').scrollTop=0;
  const ML=mvs(b),wv=wset(b);
  const film=ML.length?`<section class="film strip" style="${vars(s)}" aria-label="Film ve dizi uyarlamaları"><h4>${clap}Ekranda</h4><ul>${ML.map((m,i)=>{const d=m.up?daysTo(m.up):0;return `<li><span class="fy">${esc(m.y)}</span><span class="fi"><a href="https://www.imdb.com/find/?q=${encodeURIComponent(m.t+' '+m.y)}" target="_blank" rel="noopener">${esc(m.t)}</a><small>${esc(m.k)}${m.n?' · '+esc(m.n):''}</small></span>${d>0?`<span class="fsoon">${d===1?'yarın':d+' gün kaldı'}</span>`:`<button class="fw" data-w="${i}" aria-pressed="${wv.has(i)}">İzledim</button>`}</li>`}).join('')}</ul></section>`:'';
@@ -1414,10 +1427,10 @@ function openBook(key,sid){
 <div class="tg3"><button class="tgl" id="so" aria-pressed="${!!o.o}">Şu an okuyorum</button><button class="tgl" id="sl" aria-pressed="${!!o.l}">Okuma listemde</button><button class="tgl" id="sh" aria-pressed="${!!o.h}">Kitaplığımda var</button></div>
 <div class="fld"><span id="sdl">Bitirme tarihi · istersen boş bırak</span><div class="dr"><input type="date" id="sd" aria-labelledby="sdl" value="${esc(o.d||'')}"${o.r?'':' disabled'}><button class="tgl" id="st"${o.r?'':' disabled'}>Bugün</button></div></div>
 ${film}
-<label>Benim puanım<select id="sm"><option value="">—</option>${[10,9,8,7,6,5,4,3,2,1].map(v=>`<option${+o.m===v?' selected':''}>${v}</option>`).join('')}</select></label>
-<div class="grid2"><label>Goodreads (5 üzerinden)<input id="sg" inputmode="decimal" autocomplete="off" placeholder="${b.g!=null?fg(b.g):'yok'}" value="${o.g!=null?fg(o.g):''}"></label>
+<div class="grid2"><label>Benim puanım<select id="sm"><option value="">—</option>${[10,9,8,7,6,5,4,3,2,1].map(v=>`<option${+o.m===v?' selected':''}>${v}</option>`).join('')}</select></label><label>Sayfa sayısı<input id="sp" inputmode="numeric" autocomplete="off" placeholder="${b.pg?b.pg:'yok'}" value="${o.p||''}"></label>
+<label>Goodreads (5 üzerinden)<input id="sg" inputmode="decimal" autocomplete="off" placeholder="${b.g!=null?fg(b.g):'yok'}" value="${o.g!=null?fg(o.g):''}"></label>
 <label>1000Kitap (10 üzerinden)<input id="sk" inputmode="decimal" autocomplete="off" placeholder="${b.k!=null?fk(b.k):'yok'}" value="${o.k!=null?fk(o.k):''}"></label></div>
-<p class="hint">Puan kutusu boşsa kayıtlı puan (soluk yazan) kullanılır; kendi değerini yazarsan o geçerli olur.</p>
+<p class="hint">Kutu boşsa kayıtlı değer (soluk yazan) kullanılır. Sayfa sayıları Türkçe baskılardan; senin baskın farklıysa kendi sayını yaz.</p>
 <label>Not<textarea id="sn" rows="3" placeholder="Kendine kısa bir not">${esc(o.no||'')}</textarea></label>
 <div class="links"><a href="https://www.goodreads.com/search?q=${gq}" target="_blank" rel="noopener">Goodreads'te aç</a><a href="https://1000kitap.com/ara?q=${kq}&amp;bolum=kitaplar" target="_blank" rel="noopener">1000Kitap'ta aç</a></div>
 ${b.custom?`<div class="acts"><button class="btn ghost" id="sx">Bu kitabı sil</button></div>`:''}
@@ -1437,6 +1450,7 @@ ${b.custom?`<div class="acts"><button class="btn ghost" id="sx">Bu kitabı sil</
  $('#sm').addEventListener('change',e=>upd(n=>{n.m=e.target.value?+e.target.value:null}));
  $('#sg').addEventListener('change',e=>{let v=num(e.target.value);if(v!=null&&(v<0||v>5))v=null;upd(n=>{n.g=v});e.target.value=v!=null?fg(v):''});
  $('#sk').addEventListener('change',e=>{let v=num(e.target.value);if(v!=null&&(v<0||v>10))v=null;upd(n=>{n.k=v});e.target.value=v!=null?fk(v):''});
+ $('#sp').addEventListener('change',e=>{const v=pgn(String(e.target.value).replace(/\D/g,''));upd(n=>{n.p=v});e.target.value=v||'';const pb=$('#panel .shh .pub');if(pb)pb.textContent=[b.y?'İlk yayın '+b.y:'',b.pub,PG(b)?fp(PG(b))+' sayfa'+(PO(b)?' (özgün baskı, Türkçesi yok)':''):''].filter(Boolean).join(' · ')});
  $('#sn').addEventListener('input',e=>{clearTimeout(nt);const v=e.target.value;nt=setTimeout(()=>upd(n=>{n.no=v.trim()}),600)});
  const sx=$('#sx');
  if(sx)sx.addEventListener('click',()=>{if(sx.dataset.sure){delete cb[b.cid];put('custom',b.cid,null);setSt(key,null);close(()=>{render();toast(`“${b.t}” silindi`)})}else{sx.dataset.sure='1';sx.textContent='Emin misin? Sil';sx.className='btn warn'}});
@@ -1478,14 +1492,14 @@ function openAdd(sid){
 <label>Seri<select id="as">${ss.map(x=>`<option value="${esc(x.id)}"${x.id===s.id?' selected':''}>${esc(x.sh)}</option>`).join('')}</select></label>
 <label>Kitap adı<input id="at" autocomplete="off"></label>
 <div class="grid2"><label>Sıra no<input id="an" type="number" inputmode="numeric" value="${nxt(s)}"></label><label>Yazar<input id="aa" autocomplete="off" value="${esc(s.list.length?s.list[s.list.length-1].a:'')}"></label>
-<label>Goodreads<input id="ag" inputmode="decimal" autocomplete="off"></label><label>1000Kitap<input id="ak" inputmode="decimal" autocomplete="off"></label></div>
+<label>Goodreads<input id="ag" inputmode="decimal" autocomplete="off"></label><label>1000Kitap<input id="ak" inputmode="decimal" autocomplete="off"></label><label>Sayfa sayısı<input id="ap" inputmode="numeric" autocomplete="off"></label></div>
 <p class="err" id="ae"></p><button class="bigb on" id="ad">Ekle</button>`,s.c);
  $('#as').addEventListener('change',e=>{const x=series().find(y=>y.id===e.target.value);if(x){$('#an').value=nxt(x);$('#panel').style.setProperty('--c',x.c)}});
  $('#ad').addEventListener('click',()=>{
   const t=$('#at').value.trim();if(!t){$('#ae').textContent='Kitap adını yaz.';$('#at').focus();return}
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const g=num($('#ag').value),k=num($('#ak').value);
-  const v=clean({s:$('#as').value,n:num($('#an').value)??0,t,a:$('#aa').value.trim(),g:g!=null&&g>=0&&g<=5?g:null,k:k!=null&&k>=0&&k<=10?k:null});
+  const v=clean({s:$('#as').value,n:num($('#an').value)??0,t,a:$('#aa').value.trim(),g:g!=null&&g>=0&&g<=5?g:null,k:k!=null&&k>=0&&k<=10?k:null,p:pgn(String($('#ap').value).replace(/\D/g,''))});
   cb[id]=v;put('custom',id,v);
   close(()=>{if((cur()||'ozet')!==v.s)nav(v.s);else render();toast(`“${t}” eklendi`)});
  });
