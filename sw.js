@@ -1,5 +1,5 @@
 /* Kitap serilerim: internetsiz çalışmak için dosyaları telefonda saklar */
-const C='kitaplarim-v5';
+const C='kitaplarim-v6';
 const FONTS='https://fonts.googleapis.com/css2?family=Audiowide&family=Cinzel:wght@700&family=Exo+2:wght@700&family=IM+Fell+English+SC&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,700&family=Orbitron:wght@700&family=Pirata+One&family=Space+Grotesk:wght@700&family=Special+Elite&family=Uncial+Antiqua&display=swap';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./favicon-32.png','./icon-180.png'];
 

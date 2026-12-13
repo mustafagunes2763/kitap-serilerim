@@ -10,6 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<meta name="color-scheme" content="light dark">
 <title>Kitap serilerim</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -248,6 +249,8 @@ h3.sub{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600;mar
 </style>
 <footer class="foot"><div class="wrap">
  <p id="sync">Kayıtlar hazırlanıyor…</p>
+ <div class="mo"><span>Hareketler</span><div class="seg" role="group" aria-label="Hareketler"><button data-mo="auto">Otomatik</button><button data-mo="live">Canlı</button><button data-mo="lite">Sade</button></div></div>
+ <p class="hint" id="mohint"></p>
  <p>Seri listeleri Aralık 2026 itibarıyla: Bilimkurgu Klasikleri 119, Karanlık Kitaplık 77 kitap. Tolkien rafında Orta Dünya kitapları okuma sırasıyla, ardından diğer öyküleri var. Sandman İthaki'nin on bir cildi ve başta Uvertür'le. Stephen King rafında romanları ve öykü kitapları ilk yayın sırasıyla; her kitabın yanında Türkçe baskısının yayınevi var, Türkçe adı bulunamayan iki kitap özgün adıyla duruyor. Adının yanında klaket olan kitapların film ya da dizi uyarlaması var: kitaba dokununca liste açılır, izlediklerini işaretleyebilirsin. Renkli yazan puanlar öne çıkanlar: Goodreads'te 4,25 ve üstü, 1000Kitap'ta 9,2 ve üstü. Goodreads puanları Goodreads liste ve seri sayfalarından, 1000Kitap puanları 1000Kitap kitap ve yazar sayfalarından Eylül–Aralık 2026 arasında alındı; zamanla biraz oynayabilir. 1000Kitap puanı bulunamayan kitaplarda “—” var: kitaba dokunup kendin girebilir ya da sitesinde açabilirsin.</p>
  <div class="acts"><button class="btn" id="b3">Eşitlemeyi ayarla</button><button class="btn ghost" id="b1">Yedeği kopyala</button><button class="btn ghost" id="b2">Yedekten yükle</button></div>
 </div></footer>
@@ -376,10 +379,16 @@ h3.sub{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600;mar
 .lamp{animation:lamp 6s linear infinite}
 .lgt{opacity:0;animation:flash 11s linear infinite}
 .hero.top::before,.hero.top::after{content:"";position:absolute;pointer-events:none;z-index:0}
-.hero.top::after{inset:-50%;background:radial-gradient(closest-side at 32% 40%,rgba(110,140,255,.22),transparent 70%),radial-gradient(closest-side at 68% 62%,rgba(255,110,160,.14),transparent 70%),radial-gradient(closest-side at 55% 30%,rgba(90,220,200,.12),transparent 70%);animation:aur 18s ease-in-out infinite alternate}
+.hero.top::after{inset:-25%;background:radial-gradient(closest-side at 32% 40%,rgba(110,140,255,.22),transparent 70%),radial-gradient(closest-side at 68% 62%,rgba(255,110,160,.14),transparent 70%),radial-gradient(closest-side at 55% 30%,rgba(90,220,200,.12),transparent 70%);animation:aur 18s ease-in-out infinite alternate}
 .hero.top::before{inset:0 0 -240px 0;background-image:radial-gradient(1.3px 1.3px at 20px 30px,rgba(255,255,255,.55),transparent),radial-gradient(1px 1px at 90px 80px,rgba(255,255,255,.4),transparent),radial-gradient(1.5px 1.5px at 150px 18px,rgba(255,255,255,.45),transparent),radial-gradient(1px 1px at 60px 104px,rgba(255,255,255,.35),transparent);background-size:180px 120px;animation:dust 38s linear infinite}
 .hero.enter:not([data-h=home]) .art{animation:drift 28s ease-in-out infinite alternate,artIn .8s ease-out both}
 .card .art{transform-origin:72% 50%;animation:drift 24s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-2.5s)}
+/* boşta ve sade mod: süs döngüleri durur, etkileşim animasyonları sürer */
+html.calm .hero .art *,html.calm .hero.top::before,html.calm .hero.top::after,html.calm .card .art,html.calm .strip::before,html.calm .strip::after,html.calm .cine::before,html.calm .cine::after,html.calm .cd b{animation-play-state:paused!important}
+html.calm .hero:not([data-h=home]) .art{animation-play-state:paused,running,running!important}
+html.lite .hero .art,html.lite .hero .art *,html.lite .hero.top::before,html.lite .hero.top::after,html.lite .card .art,html.lite .strip::before,html.lite .strip::after,html.lite .cine::before,html.lite .cine::after,html.lite .cd b{animation:none!important}
+.mo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 4px}
+.mo>span{color:var(--ink);font-weight:600}
 html.offline .hero .hk::after{content:" · Çevrimdışı";color:#ffcf66;font-weight:600}
 @keyframes ringIn{from{stroke-dashoffset:175.9}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -1007,6 +1016,21 @@ function mvState(b){const L=mvs(b);if(!L.length)return null;const w=wset(b),rel=
 const clap='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 10h16v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z" fill="currentColor"/><path d="M3.3 8.6l15.9-4.3.9 3.2-15.9 4.3z" fill="currentColor"/></svg>';
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 {const fl=document.getElementById('fontcss');if(fl){const on=()=>{fl.media='all'};if(fl.sheet)on();else fl.addEventListener('load',on)}}
+/* hareket ayarı: otomatik / canlı / sade. Otomatik: zayıf cihazda, veri tasarrufunda ya da pil azken sade */
+let MO='auto',BAT=false;try{MO=localStorage.getItem('kitapserileri-mo')||'auto'}catch(e){}
+const lowEnd=()=>{const c=navigator.connection;return !!((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(c&&c.saveData))};
+function applyMo(){
+ const lite=MO==='lite'||(MO==='auto'&&(lowEnd()||BAT));document.documentElement.classList.toggle('lite',lite);
+ for(const b of document.querySelectorAll('[data-mo]'))b.setAttribute('aria-pressed',b.dataset.mo===MO);
+ const hn=document.getElementById('mohint');if(hn)hn.textContent=MO==='live'?'Süs animasyonları hep açık; biraz daha çok pil harcar.':MO==='lite'?'Süs animasyonları kapalı; işaretleme ve geçiş hareketleri sürüyor.':lite?'Bu cihazda şu an sade çalışıyor'+(BAT?' (pil azaldı)':'')+'; boştayken hareketler zaten duruyor.':'Telefonun gücüne göre ayarlanır; birkaç saniye dokunmazsan süs animasyonları durup pil harcamaz.';
+}
+applyMo();
+try{navigator.getBattery&&navigator.getBattery().then(b=>{const f=()=>{BAT=!b.charging&&b.level<=.2;applyMo()};f();b.addEventListener('levelchange',f);b.addEventListener('chargingchange',f)}).catch(()=>{})}catch(e){}
+/* boşta: dokunulmazsa sürekli dönen süs animasyonları dursun, ekran kartı ve pil dinlensin */
+let calmT=null,lastW=0;
+const wake=()=>{const n=Date.now();if(n-lastW<400)return;lastW=n;document.documentElement.classList.remove('calm');clearTimeout(calmT);calmT=setTimeout(()=>document.documentElement.classList.add('calm'),MO==='live'?60000:8000)};
+for(const ev of ['pointerdown','scroll','keydown','wheel','touchstart'])addEventListener(ev,wake,{passive:true,capture:true});
+wake();
 const netMark=()=>document.documentElement.classList.toggle('offline',!navigator.onLine);netMark();
 addEventListener('offline',()=>{netMark();toast('Çevrimdışısın · uygulama çalışmaya devam ediyor, işaretlerin bu cihazda saklanıyor')});
 addEventListener('online',()=>{netMark();toast('Yeniden çevrimiçisin')});
@@ -1503,12 +1527,13 @@ function openInst(){
 
 /* tıklamalar */
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-ck],[data-open],[data-go],[data-f],[data-vw],[data-add],[data-addser],[data-delser],[data-pick],[data-inst]');if(!t||t.closest('#panel'))return;
+ const t=e.target.closest('[data-ck],[data-open],[data-go],[data-f],[data-vw],[data-mo],[data-add],[data-addser],[data-delser],[data-pick],[data-inst]');if(!t||t.closest('#panel'))return;
  const d=t.dataset;
  if(d.ck)toggle(d.ck,d.cs);
  else if(d.open){const li=t.closest('li.bk'),cv=li&&li.querySelector('.cv,.gcv');flyFrom=cv&&!RM.matches?[cv,cv.getBoundingClientRect()]:null;openBook(d.open,d.os)}
  else if(d.go)nav(d.go);
  else if(d.f){F=d.f;cache();view(series())}
+ else if(d.mo){MO=d.mo;try{localStorage.setItem('kitapserileri-mo',MO)}catch(e){}applyMo();lastW=0;wake()}
  else if(d.vw){if(VW!==d.vw){VW=d.vw;try{localStorage.setItem('kitapserileri-vw',VW)}catch(e){}view(series());$$('#view li.bk').slice(0,15).forEach((li,i)=>li.style.setProperty('--i',i));const v=$('#view');v.classList.add('enter');clearTimeout(et);et=setTimeout(()=>v.classList.remove('enter'),1200)}}
  else if(d.pick!==undefined)pick(d.pick);
  else if(d.inst)openInst();
