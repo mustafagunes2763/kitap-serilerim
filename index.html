@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15171c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kitaplarım">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Kitap serilerim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Cinzel:wght@700&family=Exo+2:wght@700&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,700&family=Orbitron:wght@700&family=Pirata+One&family=Space+Grotesk:wght@700&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#16171a,#ececee);--mute:light-dark(#62656c,#a0a3ab);--line:light-dark(#e6e6ea,#2a2b31);--soft:light-dark(#f3f3f6,#1b1c21);--c:#2457e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+[data-h=bk] .ft{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;letter-spacing:-.02em}
+[data-h=kk] .ft{font-family:'Pirata One',Georgia,serif;font-weight:400}
+[data-h=vakif] .ft{font-family:'Exo 2',Inter,sans-serif;font-weight:700}
+[data-h=robot] .ft{font-family:Orbitron,Inter,sans-serif;font-weight:700}
+[data-h=gi] .ft{font-family:Audiowide,Inter,sans-serif;font-weight:400}
+[data-h=zc] .ft{font-family:Cinzel,Georgia,serif;font-weight:700}
+[data-h=tk] .ft{font-family:'Uncial Antiqua',Georgia,serif;font-weight:400}
+[data-h=x] .ft{font-family:Literata,Georgia,serif;font-weight:700}
+@keyframes tw{50%{opacity:.12}}
+.tw{animation:tw 3.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;color:#f4f4f6;background:linear-gradient(160deg,var(--h1,#15171c),var(--h2,#15171c))}
+.hero .art,.card .art{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero:not([data-h=home])::before,.card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--h1) 0%,color-mix(in srgb,var(--h1) 82%,transparent) 38%,color-mix(in srgb,var(--h1) 35%,transparent) 70%,transparent 92%)}
+.hin,.cin{text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.45)}
+.hin{position:relative;z-index:2;padding-block:24px 20px}
+.hk{margin:0;font-size:14px;color:rgba(255,255,255,.78)}
+.now{margin:10px 0 0;font-size:15px;color:rgba(255,255,255,.85)}
+.now b{color:#fff;font-weight:600}
+.ht{font-size:clamp(36px,8.5vw,58px);line-height:1.02;margin:6px 0 14px;max-width:11em}
+.hero[data-h=kk] .ht{font-size:clamp(44px,11vw,68px)}
+.hero[data-h=robot] .ht,.hero[data-h=gi] .ht{font-size:clamp(30px,7.5vw,50px)}
+.hc{margin:0 0 8px;font-size:15px;color:rgba(255,255,255,.82)}
+.hc b{font-size:22px;color:#fff;font-weight:600}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:40px;margin:-6px 0 6px -10px;padding:0 12px 0 6px;border:0;border-radius:20px;background:rgba(255,255,255,.12);color:#fff;font-size:15px;font-weight:500}
+.hrow{display:flex;align-items:center;gap:14px;margin-top:4px}
+.ring{position:relative;flex:none;width:66px;height:66px}
+.ring svg{display:block;transform:rotate(-90deg)}
+.ring circle{transition:stroke-dashoffset .5s ease}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:600}
+.hnum b{display:block;font-size:26px;line-height:1.1;color:#fff;font-weight:600}
+.hnum span{font-size:14px;color:rgba(255,255,255,.8)}
+.hnum .done{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:12px;background:var(--ha);color:#111;font-size:13px;font-weight:600;text-shadow:none}
+.hnum .done[hidden]{display:none}
+.hbar{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;max-width:420px}
+.hbar i{display:block;height:100%;border-radius:4px;background:var(--ha)}
+.spines{display:flex;align-items:flex-end;gap:1px;height:34px;border-bottom:4px solid rgba(255,255,255,.22);margin-top:16px}
+.spines i{flex:0 1 18px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.17) 45%,rgba(255,255,255,.05))}
+.spines i.r{background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 62%,#000),var(--sc) 42%,color-mix(in srgb,var(--sc) 78%,#000))}
+.top .row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.top h1{font-size:clamp(32px,7vw,48px)}
+.tot{text-align:right;margin:0}
+.big{display:block;font-family:Literata,Georgia,serif;font-weight:700;font-size:clamp(30px,7vw,46px);line-height:1}
+.lbl{display:block;font-size:14px;color:#b6b9c3}
+.hm{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top .hin{padding-block:22px 22px}
+.top h1{margin-top:4px}
+.hs{margin:8px 0 0;font-size:16px;color:rgba(255,255,255,.8)}
+.hs b{font-size:24px;color:#fff;font-weight:600}
+.hq{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:14px;color:rgba(255,255,255,.7)}
+.hq b{color:#fff;font-weight:600}
+.tring{position:relative;flex:none;width:104px;height:104px}
+.tring svg{display:block}
+.tring span{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:600;color:#fff}
+.chip.oz[aria-current=page]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.shelves{margin-top:16px;display:grid;gap:8px}
+.shelf{display:grid;gap:2px;background:none;border:0;padding:0;text-align:left;color:inherit;width:100%}
+.shelf .lab{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#c7cad3}
+.shelf .lab b{font-weight:500;color:#f2f2f4}
+.shelf .spines{height:26px;margin-top:0}
+</style>
+<header class="hero" id="hero"></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{position:relative;display:flex;gap:8px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:500;white-space:nowrap}
+.chip[aria-current=page]{background:var(--cc);border-color:var(--cc);color:#fff}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.chip[aria-current=page] .dot{background:#fff!important}
+</style>
+<nav class="tabs" aria-label="Seriler"><div class="wrap" id="tabs"></div></nav>
+
+<style>
+main{padding-block:18px 32px;overflow-anchor:auto}
+.search{position:relative;margin-bottom:18px}
+.search input{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--soft);padding:0 14px 0 42px;font-size:16px}
+.search svg{position:absolute;left:14px;top:14px;color:var(--mute)}
+.by{color:var(--mute);margin:6px 0 0;font-size:15px}
+h2.h{font-size:clamp(24px,5vw,32px);margin:30px 0 8px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:0 0 6px}
+.tip{display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));background:color-mix(in srgb,var(--c) 7%,var(--bg));min-height:44px}
+.tip span{font-size:13px;color:var(--mute)}
+.tip b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 6px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;max-width:100%;overflow-x:auto}
+.seg button{flex:none;border:0;background:none;min-height:40px;padding:0 11px;border-radius:9px;font-size:15px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.ctl select{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.list{list-style:none;margin:0;padding:0}
+.bk{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cv{position:relative;width:44px;height:62px;border:0;padding:0;border-radius:3px 7px 7px 3px;display:grid;place-items:center;font-size:17px;line-height:1;color:color-mix(in srgb,var(--c) 78%,var(--ink));background:linear-gradient(160deg,color-mix(in srgb,var(--c) 17%,var(--bg)),color-mix(in srgb,var(--c) 7%,var(--bg)));box-shadow:inset 4px 0 0 color-mix(in srgb,var(--c) 28%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,var(--line))}
+.cv .bd{position:absolute;right:-7px;bottom:-7px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid color-mix(in srgb,var(--c) 60%,var(--line));display:grid;place-items:center}
+.cv .bd svg{opacity:0}
+.bk.r .cv{color:#fff;background:linear-gradient(160deg,var(--c),var(--h2));box-shadow:inset 4px 0 0 rgba(0,0,0,.3),0 3px 8px rgba(0,0,0,.18)}
+.bk.r .cv .bd{background:var(--c);border-color:var(--bg)}
+.bk.r .cv .bd svg{opacity:1}
+.cv.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.86)}60%{transform:scale(1.07)}100%{transform:none}}
+.info{background:none;border:0;padding:4px 0;text-align:left;display:grid;gap:1px;width:100%}
+.info .t{font-weight:600;line-height:1.3}
+.info .a{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .a em{font-style:normal;color:var(--c);font-weight:600}
+.bk.r .info .t{color:var(--mute)}
+.sc{background:none;border:0;padding:4px 0;display:grid;gap:2px;justify-items:end;font-size:15px;font-variant-numeric:tabular-nums;min-height:44px;align-content:center}
+.sc small{font-size:13px;color:var(--mute);margin-right:3px}
+.sc .hi{color:var(--c);font-weight:700}
+.tag{display:block;font-size:13px;color:var(--c);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--c);background:var(--c);color:#fff;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.warn{background:#c0262d;border-color:#c0262d;color:#fff}
+.empty{color:var(--mute);padding:14px 0;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{position:relative;overflow:hidden;min-height:178px;border:0;border-radius:16px;padding:0;text-align:left;color:#f4f4f6;background:linear-gradient(160deg,var(--h1),var(--h2))}
+.cin{position:relative;z-index:2;display:grid;gap:6px;padding:16px;min-height:178px;align-content:end}
+.cin .ck2{font-size:13px;color:rgba(255,255,255,.75)}
+.cin .ct{font-size:30px;line-height:1.05;max-width:9em}
+.card[data-h=kk] .ct{font-size:36px}
+.cin .hbar{max-width:none}
+.cin .cl{font-size:14px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cin .cl b{color:#fff}
+.addc{min-height:120px;border-radius:16px;border:2px dashed var(--line);background:none;color:var(--mute);font-weight:600}
+.pick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--soft)}
+.pick p{margin:0;font-size:15px;color:var(--mute);max-width:46ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.figs div{padding:12px 14px;border-radius:12px;background:var(--soft)}
+.figs b{display:block;font-family:Literata,Georgia,serif;font-size:34px;line-height:1.1}
+.figs span{font-size:14px;color:var(--mute)}
+.months{display:grid;gap:4px;margin-top:14px}
+.mr{display:grid;grid-template-columns:3em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.mr .mb{height:14px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mr .mb i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.mr b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.mr.fut{opacity:.45}
+.mr.au{grid-template-columns:minmax(0,10em) minmax(0,1fr) 2em}
+.mr.au span:first-child{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h3.sub{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600;margin:20px 0 6px}
+.inst{margin-top:28px}
+.steps{margin:14px 0 0;padding-left:22px}
+.steps li{margin-bottom:10px}
+.cp{display:flex;gap:8px;margin-top:14px}
+.cp input{flex:1}
+</style>
+<main class="wrap" id="main">
+ <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Tüm serilerde kitap ya da yazar ara" autocomplete="off" aria-label="Ara"></div>
+ <div id="view"></div>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--mute);font-size:14px}
+.foot p{margin:0 0 8px;max-width:70ch}
+#sync{font-weight:600;color:var(--ink)}
+#sync.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f9d55;margin-right:8px;vertical-align:1px}
+</style>
+<footer class="foot"><div class="wrap">
+ <p id="sync">Kayıtlar hazırlanıyor…</p>
+ <p>Seri listeleri Aralık 2026 itibarıyla: Bilimkurgu Klasikleri 119, Karanlık Kitaplık 77 kitap. Tolkien rafında Orta Dünya kitapları okuma sırasıyla, ardından diğer öyküleri var. Renkli yazan puanlar öne çıkanlar: Goodreads'te 4,25 ve üstü, 1000Kitap'ta 9,2 ve üstü. Goodreads puanları Goodreads liste ve seri sayfalarından, 1000Kitap puanları 1000Kitap kitap ve yazar sayfalarından Eylül–Aralık 2026 arasında alındı; zamanla biraz oynayabilir. 1000Kitap puanı bulunamayan kitaplarda “—” var: kitaba dokunup kendin girebilir ya da sitesinde açabilirsin.</p>
+ <div class="acts"><button class="btn" id="b3">Eşitlemeyi ayarla</button><button class="btn ghost" id="b1">Yedeği kopyala</button><button class="btn ghost" id="b2">Yedekten yükle</button></div>
+</div></footer>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(0,0,0,.5)}
+.sheet.on{display:flex;align-items:flex-end;justify-content:center}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:14px max(16px,4vw) calc(22px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.sheet.on{align-items:center}.panel{border-radius:18px}}
+.grab{display:flex;justify-content:flex-end}
+.x{width:44px;height:44px;border:0;background:var(--soft);border-radius:50%;font-size:22px;line-height:1}
+.panel h3{font-size:26px;margin-top:2px}
+.shh{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center;margin:-14px calc(-1*max(16px,4vw)) 4px;padding:20px 64px 20px max(16px,4vw);color:#fff;background:linear-gradient(160deg,var(--h1),var(--h2));border-radius:18px 18px 0 0}
+.shh .cv{width:60px;height:84px;font-size:26px;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 5px 0 0 rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.2)}
+.shh .kick{color:rgba(255,255,255,.8);font-weight:500}
+.shh h3{font-size:clamp(24px,6vw,30px);margin:4px 0 2px;font-weight:inherit}
+.shh p.by{color:rgba(255,255,255,.8);margin:0}
+.shh .x{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.16);color:#fff}
+.fld{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-top:12px}
+.pn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.pn button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:500}
+.pn button:disabled{opacity:.35}
+.tg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tg3 .tgl{font-size:14px;line-height:1.2;padding:6px 8px;min-height:52px}
+.dr{display:flex;gap:8px}.dr input{flex:1}.dr .tgl{margin-top:0;padding:0 16px;flex:none}
+.kick{margin:0;font-size:14px;font-weight:600}
+.panel label{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-top:12px}
+.panel input,.panel select,.panel textarea{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--soft);padding:8px 12px;font-size:16px;color:var(--ink)}
+.panel input:disabled{opacity:.45}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.bigb{width:100%;min-height:52px;margin-top:16px;border-radius:12px;border:2px solid var(--c);background:none;color:var(--ink);font-weight:600;font-size:17px}
+.bigb.on{background:var(--c);color:#fff}
+.tgl{min-height:46px;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:500}
+.tgl:disabled{opacity:.45}
+.tgl[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg));font-weight:600}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+.err{color:#c0262d;font-size:14px;margin:8px 0 0;min-height:1em}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:var(--s)}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;width:min(92vw,520px);display:none;gap:10px;align-items:center;justify-content:space-between;background:#1c1d22;color:#f2f2f4;border-radius:14px;padding:8px 8px 8px 16px;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.toast.on{display:flex}
+.toast span{font-size:15px}
+.toast button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:#34363e;color:#fff;font-weight:600}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Ayrıntılar"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Geri al</button></div>
+
+<script>
+{
+const SER=[
+{id:'bk',name:'İthaki Bilimkurgu Klasikleri',sh:'Bilimkurgu Klasikleri',c:'#2457e6',by:'İthaki Yayınları',d:`
+1|Dune|Frank Herbert|4.29|9.2
+2|Kıyamete Bir Milyar Yıl|Arkadi ve Boris Strugatski|3.84|6.8
+3|Maymunlar Gezegeni|Pierre Boulle|4.00|
+4|Cesur Yeni Dünya|Aldous Huxley|3.98|7.9
+5|Çocukluğun Sonu|Arthur C. Clarke|4.12|8.4
+6|Doktor Moreau'nun Adası|H. G. Wells|3.73|8.0
+7|Dune Mesihi|Frank Herbert|3.90|8.6
+8|Işık Tanrısı|Roger Zelazny|4.05|
+9|Yıkıma Giden Adam|Alfred Bester|3.96|
+10|Yıldız Gemisi Askerleri|Robert A. Heinlein|4.00|
+11|Sürgün Gezegeni|Ursula K. Le Guin|3.72|
+12|Pazartesi Cumartesiden Başlar|Arkadi ve Boris Strugatski|4.13|6.4
+13|Arcturus'a Yolculuk|David Lindsay|3.53|
+14|Zaman Makinesi|H. G. Wells|3.89|7.8
+15|2001: Bir Uzay Destanı|Arthur C. Clarke|4.18|8.5
+16|Dune Çocukları|Frank Herbert|3.95|8.7
+17|Ben, Robot|Isaac Asimov|4.21|8.4|benrobot
+18|Kaplan! Kaplan!|Alfred Bester|4.05|
+19|Bitmeyen Savaş|Joe Haldeman|4.14|
+20|Ay Zalim Bir Sevgilidir|Robert A. Heinlein|4.15|
+21|Su Adamı|Aleksandr Belyaev|4.13|
+22|Görünmez Adam|H. G. Wells|3.63|7.7
+23|Tanrı Olmak Zor İş|Arkadi ve Boris Strugatski|4.11|7.2
+24|Frankenstein|Mary Shelley|3.92|
+25|Anlatış|Ursula K. Le Guin|3.99|
+26|Dune Tanrı İmparatoru|Frank Herbert|3.88|8.3
+27|Resimli Adam|Ray Bradbury|4.13|8.2
+28|Yenilmez|Stanisław Lem|4.15|
+29|Dünyalar Savaşı|H. G. Wells|3.83|7.5
+30|Yüzyılın En İyi Bilimkurgu Öyküleri|Orson Scott Card (derleyen)|4.21|
+31|Uzayda Piknik|Arkadi ve Boris Strugatski|4.11|7.3
+32|Fahrenheit 451|Ray Bradbury|3.97|8.0
+33|Uzaktan Kumandalı Kız|James Tiptree Jr.|3.56|
+34|Yakma Zevki|Ray Bradbury|3.92|8.1
+35|İşte İnsan|Michael Moorcock|3.75|
+36|Bir Mars Destanı|Stanley G. Weinbaum|3.76|
+37|Bu Ölümsüz|Roger Zelazny|3.89|
+38|Mars Yıllıkları|Ray Bradbury|4.16|8.1
+39|Kadınlar Ülkesi|Charlotte Perkins Gilman|3.47|
+40|Yaban Diyarlarda Yabancı|Robert A. Heinlein|3.92|
+41|Tanrıların Tohumu|H. G. Wells|3.42|
+42|Andromeda Nebulası|İvan Yefremov|3.44|
+43|Yakın|Octavia E. Butler|4.31|
+44|Kumsalda|Nevil Shute|3.99|
+45|Kızıl Mars|Kim Stanley Robinson|3.85|
+46|Postacı|David Brin|3.89|
+47|Biz|Yevgeni Zamyatin|3.87|7.8
+48|Phlebas'ı Hatırla|Iain M. Banks|3.84|
+49|Leibowitz İçin Bir İlahi|Walter M. Miller Jr.|3.99|
+50|İşkencecinin Gölgesi|Gene Wolfe|3.84|
+51|Dünya'ya Düşen Adam|Walter Tevis|4.04|
+52|Uzlaştırıcının Pençesi|Gene Wolfe|4.00|
+53|Kallokain|Karin Boye|3.73|
+54|Kent|Clifford D. Simak||
+55|Tanrı'nın Gözündeki Zerre|Larry Niven, Jerry Pournelle|4.07|
+56|Ben, Efsane|Richard Matheson|4.04|
+57|Dune Sapkınları|Frank Herbert|3.84|8.2
+58|Yokuştaki Salyangoz|Arkadi ve Boris Strugatski||
+59|Dune Rahibeler Meclisi|Frank Herbert|3.85|8.2
+60|1984|George Orwell|4.21|8.8
+61|Hayvan Çiftliği|George Orwell|4.03|8.8
+62|Makine Yazı|John Crowley|3.99|
+63|Hava Adamı Ariel|Aleksandr Belyaev|3.62|
+64|Houston, Houston Duyuyor musun?|James Tiptree Jr.|3.95|
+65|İşte Tanrılar|Isaac Asimov|4.08|
+66|Maymun ve Öz|Aldous Huxley|3.72|
+67|Liktorun Kılıcı|Gene Wolfe|4.23|
+68|Yer Açın! Yer Açın!|Harry Harrison|3.71|
+69|Alaycı Kuş|Walter Tevis|4.16|
+70|R.U.R. – Rossum'un Uluslararası Robotları|Karel Čapek|3.84|
+71|Mevki Uygarlığı|Robert Sheckley|3.98|
+72|Geri Giden Saat|Edward Page Mitchell|3.40|
+73|Uzak Yarın|Leigh Brackett|3.68|
+74|Semenderlerle Savaş|Karel Čapek|4.17|
+75|Lilith'in Dölü|Octavia E. Butler|4.37|
+76|Kara Bulut|Fred Hoyle|3.90|
+77|Özerkin Hisarı|Gene Wolfe|4.26|
+78|Koyunlar Yukarı Bakar|John Brunner|3.92|
+79|Bir Kadın Astronotun Anıları|Naomi Mitchison|3.58|
+80|Cennetin Çeşmeleri|Arthur C. Clarke|3.95|
+81|Düşyılanı|Vonda N. McIntyre||
+82|Stepford Kadınları|Ira Levin|3.89|
+83|Callahan Günlükleri|Spider Robinson|4.29|
+84|Güneşin Altın Elmaları|Ray Bradbury|4.05|
+85|Neuromancer|William Gibson|3.89|
+86|Tohumdan Hasada|Octavia E. Butler|4.39|
+87|Mümkünatı Yok|Sinclair Lewis|3.81|
+88|İnsanlığın Çocukları|P. D. James|3.66|
+89|Yol İşaretleri|Roger Zelazny|3.82|
+90|Dinozor Öyküleri|Ray Bradbury|3.80|
+91|Şimdi ve Daima|Ray Bradbury|3.66|
+92|İnsandan Öte|Theodore Sturgeon|3.93|
+93|Ölüme Yazgılı Şehir|Arkadi ve Boris Strugatski|4.16|
+94|2010: İkinci Uzay Destanı|Arthur C. Clarke|3.96|
+95|Ara İstasyon|Clifford D. Simak|4.03|
+96|Zaman İçinde Bir Yer|Richard Matheson|3.84|
+97|İçeriden Ölmek|Robert Silverberg|3.81|
+98|Yanan Krom|William Gibson|4.05|
+99|Zanzibar İstifi|John Brunner|3.93|
+100|Tehlikeli Görüler|Harlan Ellison (derleyen)|4.13|
+101|Melankolinin İlacı|Ray Bradbury|4.15|
+102|Hyperion|Dan Simmons|4.28|
+103|Mor Bulut|M. P. Shiel||
+104|Yüksek Şatodaki Adam|Philip K. Dick|3.59|
+105|Rama'yla Buluşma|Arthur C. Clarke|4.12|8.3
+106|Oyunların Oyuncusu|Iain M. Banks|4.28|
+107|Kar Fırtınası|Neal Stephenson|4.01|
+108|Metropolis|Thea von Harbou||
+109|Kıyamet Kitabı|Connie Willis|4.03|
+110|Hyperion'ın Düşüşü|Dan Simmons|4.25|
+111|Zamanın Şafağı|René Barjavel||
+112|Beden Kemiricilerin İstilası|Jack Finney||
+113|Yeşil Mars|Kim Stanley Robinson|3.96|
+114|Mavi Mars|Kim Stanley Robinson|3.95|
+115|Nemesis|Isaac Asimov||
+116|Kim Var Orada?|John W. Campbell Jr.|3.77|
+117|Aytozu Faciası|Arthur C. Clarke||
+118|Yeni Güneşin Dünyası|Gene Wolfe|4.07|
+119|Androidler Elektrikli Koyun Düşler mi?|Philip K. Dick|4.09|`},
+{id:'kk',name:'İthaki Karanlık Kitaplık',sh:'Karanlık Kitaplık',c:'#c0262d',by:'İthaki Yayınları · korku ve gotik',d:`
+1|Uğursuz Bir Şey Geliyor Bu Yana|Ray Bradbury|3.88|7.1
+2|Uykulu Kuytu Söylencesi|Washington Irving|3.76|
+3|Melezler|Stephen Graham Jones|3.89|
+4|Drakula|Bram Stoker|4.03|
+5|Yüce Tanrı Pan|Arthur Machen|3.66|
+6|Nantucketlı Arthur Gordon Pym'in Öyküsü|Edgar Allan Poe|3.49|
+7|Deliliğin Dağlarında|H. P. Lovecraft|3.77|7.0
+8|Cthulhu'nun Çağrısı|H. P. Lovecraft|4.02|7.7
+9|Yürek Burgusu|Henry James|3.37|
+10|İtfaiyeci|Joe Hill|3.92|
+11|Dokudünya|Clive Barker|4.13|
+12|Mathilda|Mary Shelley|3.50|
+13|Yasa Kitabı ve Yalanlar Kitabı|Aleister Crowley|2.68|
+14|Üç Sahtekâr|Arthur Machen|3.83|
+15|Dr. Jekyll ile Bay Hyde|Robert Louis Stevenson|3.83|8.1
+16|Vampir|John William Polidori|3.33|
+17|Şeytan|Joe Hill|4.07|
+18|Hareket İblisi|Stefan Grabiński|3.72|
+19|Golem|Gustav Meyrink|3.82|
+20|Cehennemlik Yürek|Clive Barker|4.08|
+21|Carmilla|J. Sheridan Le Fanu|3.86|
+22|Sonbahar Ülkesi|Ray Bradbury|4.09|
+23|Sarı Duvar Kağıdı|Charlotte Perkins Gilman|4.06|
+24|Cadılar Bayramı Ağacı|Ray Bradbury|3.76|
+25|Tekinsiz Öyküler|Arthur Conan Doyle|3.95|
+26|Kara Örümcek|Jeremias Gotthelf|3.47|
+27|Karanlıkta Fısıldayan|H. P. Lovecraft|3.88|
+28|Innsmouth'un Üzerindeki Gölge|H. P. Lovecraft|4.09|7.8
+29|Körler Ülkesi ve Diğer Karanlık Öyküler|H. G. Wells|3.91|
+30|Karanlık Yazılar|Mary Shelley|3.29|
+31|Hayalet Öyküleri|M. R. James|4.05|
+32|Kumadam|E. T. A. Hoffmann|3.56|
+33|Cehennem Evi|Richard Matheson|3.67|
+34|Tuhaf Hava|Joe Hill|3.86|
+35|Viy|Nikolay Gogol|3.93|
+36|Sapık|Robert Bloch|4.13|
+37|Boynuzlar|Joe Hill|3.93|
+38|Tut Ki Bir Rüya Gördün|Charles Beaumont|3.92|
+39|Dünya Savaşı Z|Max Brooks|4.02|
+40|Operadaki Hayalet|Gaston Leroux|3.96|
+41|Halka|Koji Suzuki|3.76|
+42|Cehennem Atlası|Nathan Ballingrud|4.05|
+43|Paris'te Bir Kurtadam|Guy Endore|3.62|
+44|Lanetli Otel|Wilkie Collins|3.42|
+45|Topraktan Dönenler|Ray Bradbury|3.73|
+46|Karanlıkta Anlatılacak Korkunç Öyküler|Alvin Schwartz|4.06|
+47|Karanlıkta Anlatılacak Bambaşka Korkunç Öyküler|Alvin Schwartz|4.10|
+48|Tüylerinizi Ürpertecek Yepyeni Öyküler|Alvin Schwartz|4.14|
+49|Maymun Pençesi ve Diğer Öyküler|W. W. Jacobs|3.43|
+50|Bir Oğlanın Yaşamı|Robert McCammon|4.41|
+51|Söğütler|Algernon Blackwood|4.03|
+52|Diğer Taraf|Alfred Kubin|3.70|
+53|Yabancılarla Bir Yaz|Taiçi Yamada|3.62|
+54|Avucumda Soğuk Elin|Robert Aickman|3.94|
+55|Otranto Şatosu|Horace Walpole|3.19|
+56|Vathek|William Beckford||
+57|Sınırdaki Ev|William Hope Hodgson|3.57|
+58|Kara Hasat|Norman Partridge|3.58|
+59|Walpurgis Gecesi|Gustav Meyrink|3.73|
+60|Yeşil Surat|Gustav Meyrink|3.81|
+61|Buzun ve Tuzun Rotası|José Luis Zárate|3.52|
+62|Şeytan Çıkaran|William Peter Blatty|4.21|
+63|Drakula'nın Konuğu ve Diğer Tuhaf Öyküler|Bram Stoker|3.48|
+64|Güdü|Max Brooks|3.89|
+65|Wendigo|Algernon Blackwood|3.76|
+66|Kalp Şeklindeki Kutu|Joe Hill||
+67|Kanından Biraz|Theodore Sturgeon|3.78|
+68|Usher Evi'nin Çöküşü|Edgar Allan Poe|4.17|
+69|Charles Dexter Ward Vakası|H. P. Lovecraft|4.10|
+70|Kuşlar|Daphne du Maurier|4.06|
+71|Elementaller|Michael McDowell|3.97|
+72|İyi Yerliler|Stephen Graham Jones|3.68|
+73|Kuğu Şarkısı|Robert McCammon|4.30|
+74|Wylding Malikânesi|Elizabeth Hand|3.75|
+75|Komşu Kızı|Jack Ketchum||
+76|Güller Tepesinde|Stefan Grabiński||
+77|Horla ve Diğer Karanlık Öyküler|Guy de Maupassant||`},
+{id:'vakif',name:'Asimov · Vakıf serisi',sh:'Vakıf',c:'#0f8a8c',by:'Isaac Asimov · yayın sırasıyla',d:`
+1|Vakıf|Isaac Asimov|4.17|8.7
+2|Vakıf ve İmparatorluk|Isaac Asimov|4.22|8.8
+3|İkinci Vakıf|Isaac Asimov|4.28|9.0
+4|Vakıf'ın Sınırı|Isaac Asimov|4.19|9.1
+5|Vakıf ve Dünya|Isaac Asimov|4.07|9.0
+6|Vakıf Kurulurken|Isaac Asimov|4.17|9.1
+7|Vakıf İleri|Isaac Asimov|4.16|9.0`},
+{id:'robot',name:'Asimov · Robot serisi',sh:'Robot',c:'#cf5f1a',by:'Isaac Asimov · Ben, Robot öykü kitabıyla birlikte',d:`
+0|Ben, Robot|Isaac Asimov|4.21|8.4|benrobot
+1|Çelik Mağaralar|Isaac Asimov|4.19|8.5
+2|Çıplak Güneş|Isaac Asimov|4.20|8.6
+3|Şafağın Robotları|Isaac Asimov|4.20|9.0
+4|Robotlar ve İmparatorluk|Isaac Asimov|4.24|9.0`},
+{id:'gi',name:'Asimov · Galaktik İmparatorluk',sh:'Galaktik İmparatorluk',c:'#7b45e0',by:'Isaac Asimov',d:`
+1|Toz Gibi Yıldızlar|Isaac Asimov|3.73|8.4
+2|Uzay Akımları|Isaac Asimov|3.85|8.3
+3|Gökteki Çakıl Taşı|Isaac Asimov|3.90|8.6`},
+{id:'zc',name:'Zaman Çarkı',sh:'Zaman Çarkı',c:'#a8741a',by:'Robert Jordan · son üç kitap Brandon Sanderson ile',d:`
+0|Yeni Bahar|Robert Jordan|4.07|8.9
+1|Dünyanın Gözü|Robert Jordan|4.19|9.0
+2|Büyük Av|Robert Jordan|4.27|9.0
+3|Yenidendoğan Ejder|Robert Jordan|4.28|9.0
+4|Gölge Yükseliyor|Robert Jordan|4.29|9.1
+5|Göğün Ateşleri|Robert Jordan|4.20|9.1
+6|Kaos Lordu|Robert Jordan|4.20|9.2
+7|Kılıçtan Taç|Robert Jordan|4.07|8.8
+8|Hançer Yolu|Robert Jordan|3.93|8.5
+9|Kışın Yüreği|Robert Jordan|3.97|8.7
+10|Alacakaranlık Kavşağı|Robert Jordan|3.76|7.9
+11|Düş Hançeri|Robert Jordan|4.21|9.2
+12|Fırtına Toplanıyor|Robert Jordan, Brandon Sanderson|4.44|9.5
+13|Geceyarısı Kuleleri|Robert Jordan, Brandon Sanderson|4.49|9.4
+14|Işığın Anısı|Robert Jordan, Brandon Sanderson|4.59|9.6`},
+{id:'tk',name:'Tolkien',sh:'Tolkien',c:'#3d7a3a',by:'J. R. R. Tolkien · Orta Dünya ve diğer öyküleri',d:`
+1|Hobbit|J. R. R. Tolkien|4.30|9.0
+2|Yüzüklerin Efendisi – Yüzük Kardeşliği|J. R. R. Tolkien|4.41|9.4
+3|Yüzüklerin Efendisi – İki Kule|J. R. R. Tolkien|4.51|9.5
+4|Yüzüklerin Efendisi – Kralın Dönüşü|J. R. R. Tolkien|4.59|9.6
+5|Silmarillion|J. R. R. Tolkien|4.05|9.3
+6|Húrin'in Çocukları|J. R. R. Tolkien|4.07|8.9
+7|Beren ile Lúthien|J. R. R. Tolkien|4.06|8.1
+8|Gondolin'in Düşüşü|J. R. R. Tolkien|4.09|8.8
+9|Bitmemiş Öyküler|J. R. R. Tolkien|4.03|9.0
+10|Númenor'un Düşüşü|J. R. R. Tolkien|4.30|9.0
+11|Roverandom|J. R. R. Tolkien|3.88|8.1
+12|Ham'li Çiftçi Giles|J. R. R. Tolkien|3.90|8.1
+13|Büyük Wootton Demircisi|J. R. R. Tolkien|3.90|7.8
+14|Kullervo'nun Hikâyesi|J. R. R. Tolkien|3.44|6.8
+15|Sigurd ile Gudrun Efsanesi|J. R. R. Tolkien|3.87|`}
+];
+
+const TH={bk:{h1:'#060d2b',h2:'#173590',ha:'#8fb6ff'},kk:{h1:'#0b0304',h2:'#3d0a0f',ha:'#ff5a4e'},vakif:{h1:'#021a1c',h2:'#0a5052',ha:'#6ff0e6'},robot:{h1:'#1a0c03',h2:'#7a3510',ha:'#ffae6b'},gi:{h1:'#0d0522',h2:'#472091',ha:'#cdb0ff'},zc:{h1:'#1c1104',h2:'#6e4a12',ha:'#ffd27a'},tk:{h1:'#07130b',h2:'#2e5228',ha:'#ecd27c'}};
+const PAL=['#2457e6','#c0262d','#0f8a8c','#cf5f1a','#7b45e0','#a8741a','#d1347f','#3f6212'];
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v===''||v==null)return null;const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:null};
+const col=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:PAL[0];
+const fg=v=>v==null?'—':v.toFixed(2).replace('.',',');
+const fk=v=>v==null?'—':v.toFixed(1).replace('.',',');
+const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const fdate=s=>{if(!s)return'';const p=String(s).split('-');return (+p[2])+' '+(AY[(+p[1])-1]||'')+' '+p[0]};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const low=s=>String(s||'').toLocaleLowerCase('tr');
+for(const s of SER){Object.assign(s,TH[s.id]);s.books=s.d.trim().split('\n').map(l=>{const p=l.split('|');return{key:p[5]||s.id+'-'+p[0],s:s.id,n:+p[0],t:p[1],a:p[2],g:num(p[3]),k:num(p[4])}})}
+
+/* çizimler: her seri için kendi sahnesi */
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+const f1=v=>v.toFixed(1);
+let TW=false;
+function stars(n,seed,mx,h){const r=rng(seed);let o='';for(let i=0;i<n;i++){const t=TW&&i%7===0;o+=`<circle${t?` class="tw" style="animation-delay:-${(i%9)*.45}s"`:''} cx="${f1(r()*400)}" cy="${f1(r()*(h||300))}" r="${(r()*(mx||1.4)+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.2).toFixed(2)}"/>`}return o}
+const ART={
+bk:p=>`<defs><radialGradient id="${p}a" cx=".35" cy=".3" r=".78"><stop offset="0" stop-color="#c4dcff"/><stop offset=".5" stop-color="#3a6ee0"/><stop offset="1" stop-color="#081444"/></radialGradient><radialGradient id="${p}b" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffc2a8"/><stop offset="1" stop-color="#9a3b2a"/></radialGradient></defs>${stars(120,11)}
+<circle cx="88" cy="58" r="9" fill="#cdd6ea" opacity=".75"/><circle cx="196" cy="252" r="8" fill="url(#${p}b)"/>
+<g transform="rotate(-16 300 150)"><path d="M138 150A162 30 0 0 1 462 150" fill="none" stroke="#d7e5ff" stroke-opacity=".4" stroke-width="12"/><circle cx="300" cy="150" r="82" fill="url(#${p}a)"/><path d="M220 118Q300 96 380 118" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="10"/><path d="M226 172Q300 190 376 170" fill="none" stroke="#06103a" stroke-opacity=".25" stroke-width="12"/><path d="M138 150A162 30 0 0 0 462 150" fill="none" stroke="#e8f0ff" stroke-opacity=".8" stroke-width="12"/><path d="M146 156A154 26 0 0 0 454 156" fill="none" stroke="#081444" stroke-opacity=".35" stroke-width="2"/></g>`,
+kk:p=>`<defs><radialGradient id="${p}m" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#fff8ec"/><stop offset=".75" stop-color="#ecd5b5"/><stop offset="1" stop-color="#d4ad84"/></radialGradient><radialGradient id="${p}g"><stop offset="0" stop-color="#ff2a2a" stop-opacity=".45"/><stop offset="1" stop-color="#ff2a2a" stop-opacity="0"/></radialGradient><linearGradient id="${p}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient></defs>${stars(45,5,1,170)}
+<circle cx="300" cy="98" r="132" fill="url(#${p}g)"/><circle cx="300" cy="98" r="58" fill="url(#${p}m)"/>
+<g fill="#b8936a" opacity=".32"><circle cx="284" cy="86" r="10"/><circle cx="318" cy="110" r="6"/><circle cx="307" cy="73" r="4"/><circle cx="290" cy="118" r="3"/></g>
+<g fill="#120607"><path d="M0 300V262Q120 246 220 258T400 250V300Z"/><path d="M232 300V206L250 190V168L258 148L266 168V190L284 204H318L332 174L346 204H352L374 220V300Z"/><path d="M300 204V186L306 176L312 186V204Z"/></g>
+<g fill="#ff5b36"><rect x="294" y="226" width="8" height="14" rx="4"/><rect x="342" y="234" width="7" height="11" rx="3.5" opacity=".7"/><rect x="255" y="214" width="5" height="9" rx="2.5" opacity=".55"/></g>
+<path d="M152 300C152 262 148 234 156 206" fill="none" stroke="#120607" stroke-width="8" stroke-linecap="round"/>
+<path d="M156 206C146 186 130 178 116 168M156 206C166 188 184 182 198 166M153 240C138 230 124 228 108 214M151 224C164 216 178 214 190 202M156 206C155 190 150 176 155 158M130 180C126 170 128 160 122 150M184 182C190 172 196 168 200 156" fill="none" stroke="#120607" stroke-width="3" stroke-linecap="round"/>
+<g fill="#120607">${[[214,58,1],[246,38,.8],[370,150,.7],[186,104,.6]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0Q6-7 12-2Q14-6 16-6Q18-6 20-2Q26-7 32 0Q24 0 20 6Q18 3 16 3Q14 3 12 6Q8 0 0 0Z"/>`).join('')}</g>
+<rect y="226" width="400" height="74" fill="url(#${p}f)"/>`,
+vakif:p=>{const r=rng(23),cx=292,cy=150;let o='';for(let a=0;a<2;a++)for(let i=0;i<180;i++){const th=i/180*9+a*Math.PI,rad=10*Math.exp(.27*i/180*9),j=(r()-.5)*rad*.32;o+=`<circle cx="${f1(cx+(rad+j)*Math.cos(th))}" cy="${f1(cy+(rad+j)*Math.sin(th)*.48)}" r="${(r()*1.4+.3).toFixed(2)}" fill="${r()<.18?'#ffe7a8':'#d9fffb'}" opacity="${(1-i/240).toFixed(2)}"/>`}
+return `<defs><radialGradient id="${p}c"><stop offset="0" stop-color="#fffbe6"/><stop offset=".25" stop-color="#9ff7ee" stop-opacity=".7"/><stop offset="1" stop-color="#0f6b6d" stop-opacity="0"/></radialGradient></defs>${stars(90,3,1)}<ellipse cx="${cx}" cy="${cy}" rx="150" ry="70" fill="url(#${p}c)" opacity=".5" transform="rotate(-14 ${cx} ${cy})"/><g transform="rotate(-14 ${cx} ${cy})">${o}</g><circle cx="${cx}" cy="${cy}" r="18" fill="url(#${p}c)"/><circle cx="${cx}" cy="${cy}" r="5" fill="#fffbe6"/><circle cx="374" cy="200" r="2.6" fill="#fff"/><circle cx="374" cy="200" r="9" fill="none" stroke="#6ff0e6" stroke-width="1.3"/>`},
+robot:p=>`<defs><linearGradient id="${p}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3ece4"/><stop offset=".55" stop-color="#c9bcb0"/><stop offset="1" stop-color="#85766a"/></linearGradient><radialGradient id="${p}e"><stop offset="0" stop-color="#fff2c4"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs>
+<g fill="none" stroke="#ffae6b" stroke-opacity=".3" stroke-width="1.6"><path d="M0 50H90V100H172"/><path d="M0 140H60V190H196"/><path d="M40 300V244H128V208"/><path d="M150 0V40H222"/><path d="M392 0V46H378"/><path d="M372 252H400"/><path d="M0 236H24V270"/></g>
+<g fill="#ffae6b" fill-opacity=".55"><circle cx="172" cy="100" r="3.5"/><circle cx="196" cy="190" r="3.5"/><circle cx="128" cy="208" r="3.5"/><circle cx="222" cy="40" r="3.5"/><circle cx="378" cy="46" r="3.5"/></g>
+<path d="M226 300V266Q226 236 260 232H340Q374 236 374 266V300Z" fill="url(#${p}m)"/><path d="M344 232Q374 236 374 266V300H352V262Q352 240 344 232Z" fill="#000" opacity=".15"/>
+<rect x="284" y="200" width="32" height="36" fill="#7a6b5f"/>
+<line x1="300" y1="80" x2="300" y2="54" stroke="#c9bcb0" stroke-width="4"/><circle cx="300" cy="49" r="7" fill="#ff8a3d"/>
+<rect x="228" y="120" width="12" height="38" rx="6" fill="#a89a8e"/><rect x="360" y="120" width="12" height="38" rx="6" fill="#a89a8e"/>
+<rect x="236" y="78" width="128" height="128" rx="30" fill="url(#${p}m)"/><path d="M328 78H334Q364 78 364 108V176Q364 206 334 206H328Q352 192 352 162V122Q352 92 328 78Z" fill="#000" opacity=".13"/>
+<rect x="252" y="108" width="96" height="40" rx="20" fill="#1a0c04"/><circle cx="279" cy="128" r="24" fill="url(#${p}e)"/><circle cx="321" cy="128" r="24" fill="url(#${p}e)"/><circle cx="279" cy="128" r="7" fill="#ffe3a0"/><circle cx="321" cy="128" r="7" fill="#ffe3a0"/>
+<g stroke="#6e5f53" stroke-width="3" stroke-linecap="round"><line x1="276" y1="172" x2="276" y2="186"/><line x1="292" y1="172" x2="292" y2="186"/><line x1="308" y1="172" x2="308" y2="186"/><line x1="324" y1="172" x2="324" y2="186"/></g>`,
+gi:p=>`<defs>${[['a','#ff6fb5'],['b','#8a5cff'],['c','#5ab8ff']].map(([k,c])=>`<radialGradient id="${p}${k}"><stop offset="0" stop-color="${c}" stop-opacity=".7"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}<radialGradient id="${p}e" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#cfeeff"/><stop offset=".6" stop-color="#3f7fc9"/><stop offset="1" stop-color="#112a55"/></radialGradient></defs>
+<ellipse cx="292" cy="108" rx="160" ry="92" fill="url(#${p}a)"/><ellipse cx="236" cy="192" rx="140" ry="80" fill="url(#${p}b)"/><ellipse cx="352" cy="204" rx="110" ry="72" fill="url(#${p}c)"/>${stars(130,17,1.3)}
+<circle cx="318" cy="168" r="24" fill="url(#${p}e)"/><path d="M302 160Q312 152 322 160T340 166" fill="none" stroke="#7fd08a" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/><circle cx="318" cy="168" r="30" fill="none" stroke="#cfeeff" stroke-opacity=".35" stroke-width="3"/>
+<g fill="#fff"><path d="M250 66l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/><path d="M374 94l1.5 6 6 1.5-6 1.5-1.5 6-1.5-6-6-1.5 6-1.5z"/><path d="M206 124l1.2 4.8 4.8 1.2-4.8 1.2-1.2 4.8-1.2-4.8-4.8-1.2 4.8-1.2z"/></g>`,
+zc:p=>`<defs><radialGradient id="${p}s"><stop offset="0" stop-color="#fff1c2"/><stop offset=".6" stop-color="#ffc35c"/><stop offset="1" stop-color="#e88a2a"/></radialGradient><radialGradient id="${p}h"><stop offset="0" stop-color="#ffcf70" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/></radialGradient><linearGradient id="${p}r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3010"/><stop offset="1" stop-color="#2a1a08"/></linearGradient></defs>${stars(30,9,1,120)}
+<circle cx="214" cy="150" r="140" fill="url(#${p}h)"/><circle cx="214" cy="150" r="54" fill="url(#${p}s)"/>
+<g fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".62"><path d="M0 58C80 18 160 98 240 58S360 28 400 48" stroke="#ffd27a"/><path d="M0 84C90 48 150 118 250 78S350 58 400 78" stroke="#ef6a5c"/><path d="M0 108C70 78 170 138 260 103S360 88 400 103" stroke="#8fe0d5"/><path d="M0 36C100 66 180 6 270 36S370 66 400 26" stroke="#f6f1e8"/></g>
+<path d="M300 98C288 76 312 62 298 40C320 54 306 74 320 86" fill="none" stroke="#efe2cf" stroke-opacity=".5" stroke-width="11" stroke-linecap="round"/>
+<path d="M118 300L250 140L282 100H318L354 150L440 300Z" fill="url(#${p}r)"/><path d="M318 100L354 150L440 300H310L326 208Z" fill="#140b02" opacity=".7"/><path d="M282 100L272 114L288 110L300 120L310 108L318 100Z" fill="#8a5d20"/>
+<path d="M0 300V252Q80 228 170 248T330 254T400 242V300Z" fill="#120a02"/>`,
+tk:p=>`<defs><linearGradient id="${p}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8a3f"/><stop offset="1" stop-color="#21401c"/></linearGradient><radialGradient id="${p}w"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>${stars(80,41,1.1,160)}
+<circle cx="352" cy="54" r="15" fill="#f3ecd2" opacity=".92"/><circle cx="346" cy="50" r="3" fill="#d9cfb0" opacity=".6"/>
+<path d="M110 206L168 132L196 152L236 94L262 122L280 108L322 156L352 134L400 166V230H110Z" fill="#6f8aa3" opacity=".5"/>
+<path d="M236 94L248 110L240 112L252 126L236 118Z" fill="#e9eef5" opacity=".55"/>
+<path d="M140 220L196 176L226 192L258 158L298 190L338 170L400 200V240H140Z" fill="#435c71" opacity=".8"/>
+<path d="M120 300V238Q214 198 300 206T430 228V300Z" fill="url(#${p}h)"/>
+<rect x="328" y="196" width="9" height="16" fill="#5b4330"/><path d="M332 194C326 184 338 178 330 166C344 174 334 184 340 192" fill="none" stroke="#e9e2d0" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+<circle cx="262" cy="234" r="22" fill="url(#${p}w)"/><circle cx="262" cy="234" r="7" fill="#ffd98a"/><path d="M255 234H269M262 227V241" stroke="#5b4330" stroke-width="1.6"/>
+<circle cx="302" cy="238" r="24" fill="#6b4a2a"/><circle cx="302" cy="238" r="19.5" fill="#2f7a3e"/><path d="M302 219V257M288 225V251M316 225V251" stroke="#25602f" stroke-width="1.4"/><circle cx="302" cy="238" r="3" fill="#e9c46a"/>
+<path d="M302 262C292 276 256 280 244 300" fill="none" stroke="#c8b27a" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+<rect x="364" y="200" width="8" height="40" fill="#4a3424"/><circle cx="368" cy="192" r="24" fill="#2f5a26"/><circle cx="354" cy="202" r="15" fill="#3a6b2e"/><circle cx="382" cy="200" r="14" fill="#264d20"/>
+<path d="M0 300V266Q120 244 230 262T400 258V300Z" fill="#12260f"/>`,
+x:p=>`${stars(40,31,1)}<g transform="translate(250 120)">${[[0,150,120,26,'#e9e4da'],[10,124,104,24,'#c8b8a2'],[-6,100,116,24,'#f2efe8'],[6,76,96,24,'#d6cbbb']].map(([x,y,w,h,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x+8}" y="${y+5}" width="${w-16}" height="3" fill="#000" opacity=".15"/>`).join('')}</g>`
+};
+const th=s=>ART[s.id]?s.id:'x';
+const art=(s,p)=>`<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${ART[th(s)](p)}</svg>`;
+
+/* kayıtlar: st = okuma durumu, cb = eklenen kitaplar, cs = eklenen seriler */
+const LSK='kitapserileri-v1';
+let st={},cb={},cs={},F='all',SO='n';
+try{const o=JSON.parse(localStorage.getItem(LSK)||'{}');st=o.st||{};cb=o.cb||{};cs=o.cs||{};F=o.F||'all';SO=o.SO||'n'}catch(e){}
+let sd={},cbd={},csd={};
+try{const o=JSON.parse(localStorage.getItem(LSK)||'{}');sd=o.sd||{};cbd=o.cbd||{};csd=o.csd||{}}catch(e){}
+const cache=()=>{try{localStorage.setItem(LSK,JSON.stringify({st,cb,cs,sd,cbd,csd,F,SO}))}catch(e){}};
+const DL={'':()=>sd,custom:()=>cbd,series:()=>csd};
+function put(c,id,val){
+ const dm=DL[c];
+ if(dm){if(val){val.u=Date.now();delete dm()[id]}else dm()[id]=Date.now()}
+ cache();schedule();
+}
+const clean=o=>{const r={};for(const k in o){const v=o[k];if(v!=null&&v!==''&&v!==false)r[k]=v}return r};
+function setSt(key,o){const c=o?clean(o):{};delete c.u;if(Object.keys(c).length){st[key]=c;put('',key,c)}else{delete st[key];put('',key,null)}}
+
+function series(){
+ const xs=Object.entries(cs).map(([id,v])=>{const c=col(v.c);return{id:'x-'+id,cid:id,name:v.name||'Yeni seri',sh:v.name||'Yeni seri',c,h1:'#16171c',h2:c,ha:'#ffffff',by:'Senin eklediğin seri',custom:true,books:[]}});
+ return SER.concat(xs).map(s=>{
+  const add=Object.entries(cb).filter(([,v])=>v&&v.s===s.id).map(([id,v])=>({key:'c-'+id,cid:id,s:s.id,n:num(v.n)??0,t:v.t||'Adsız kitap',a:v.a||'',g:num(v.g),k:num(v.k),custom:true}));
+  return {...s,list:s.books.concat(add).sort((x,y)=>x.n-y.n)};
+ });
+}
+const isR=b=>!!(st[b.key]&&st[b.key].r);
+const G=b=>{const o=st[b.key];return o&&o.g!=null?o.g:b.g};
+const K=b=>{const o=st[b.key];return o&&o.k!=null?o.k:b.k};
+function find(key,sid){let any=null;for(const s of series())for(const b of s.list)if(b.key===key){if(!sid||s.id===sid)return[b,s];any=any||[b,s]}return any}
+
+const tick='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const vars=s=>`--c:${s.c};--h1:${s.h1};--h2:${s.h2};--ha:${s.ha}`;
+function row(b,s,tag){
+ const r=isR(b),o=st[b.key]||{};
+ const ex=(r&&o.d?' · bitti '+esc(fdate(o.d)):'')+(o.o&&!r?' · <em>okunuyor</em>':'')+(o.l&&!r?' · listede':'')+(o.h?' · elimde':'')+(o.m?' · puanın '+esc(o.m):'');
+ const g=G(b),k=K(b);
+ return `<li class="bk${r?' r':''}" data-k="${esc(b.key)}" data-s="${esc(s.id)}" data-h="${th(s)}"${tag?' data-tag="1"':''} style="${vars(s)}"><button class="cv" data-ck="${esc(b.key)}" data-cs="${esc(s.id)}" aria-pressed="${r}" aria-label="${b.n}. ${esc(b.t)}: okundu"><span class="ft">${b.n}</span><span class="bd">${tick}</span></button><button class="info" data-open="${esc(b.key)}" data-os="${esc(s.id)}">${tag?`<span class="tag">${esc(s.sh)}</span>`:''}<span class="t">${esc(b.t)}</span><span class="a">${esc(b.a)}${ex}</span></button><button class="sc" data-open="${esc(b.key)}" data-os="${esc(s.id)}" aria-label="Puanlar"><span${g!=null&&g>=4.25?' class="hi"':''}><small>GR</small>${fg(g)}</span><span${k!=null&&k>=9.2?' class="hi"':''}><small>1K</small>${fk(k)}</span></button></li>`;
+}
+const spines=s=>`<span class="spines" style="--sc:${s.ha||s.c}">${s.list.map((b,i)=>`<i data-sk="${esc(b.key)}" class="${isR(b)?'r':''}" style="height:${60+((i*37+b.n*11+7)%40)}%"></i>`).join('')}</span>`;
+const cnt=s=>{const r=s.list.filter(isR).length,n=s.list.length;return{r,n,p:n?Math.round(r*100/n):0,nx:s.list.find(b=>!isR(b))}};
+
+/* üst bölüm */
+function hero(ss,s){
+ const h=$('#hero');
+ const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=s?s.h1:'#15171c';
+ if(!s){
+  const tot=new Set(),rd=new Set();for(const x of ss)for(const b of x.list){tot.add(b.key);if(isR(b))rd.add(b.key)}
+  h.dataset.h='home';h.className='hero top';h.removeAttribute('style');
+  const hr=new Date().getHours(),gr=hr<5?'İyi geceler':hr<11?'Günaydın':hr<17?'İyi günler':hr<22?'İyi akşamlar':'İyi geceler';
+  const dn=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
+  h.innerHTML=`<div class="wrap hin"><div class="hm"><div><p class="hk">${gr} · ${esc(dn)}</p><h1>Kitap serilerim</h1><p class="hs"><b id="big">${rd.size} / ${tot.size}</b> kitap okundu</p><p class="hq" id="hq">${quick()}</p></div><span class="tring" id="tring">${donut(ss)}</span></div></div>`;
+  return;
+ }
+ const c=cnt(s);
+ h.dataset.h=th(s);h.className='hero';h.setAttribute('style',`--h1:${s.h1};--h2:${s.h2};--ha:${s.ha}`);
+ TW=true;const a=art(s,'h');TW=false;
+ h.innerHTML=a+`<div class="wrap hin"><button class="back" data-go="ozet" aria-label="Özete dön"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Özet</button><p class="hk">${esc(s.by)} · ${s.list.length} kitap</p><h1 class="ht ft">${esc(s.sh)}</h1><div class="hrow"><span class="ring"><svg width="66" height="66" viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="28" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/><circle data-ring="${esc(s.id)}" cx="33" cy="33" r="28" fill="none" stroke="var(--ha)" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="${(175.9*(1-c.p/100)).toFixed(1)}"/></svg><span data-pcts="${esc(s.id)}">%${c.p}</span></span><span class="hnum"><b data-cnt="${esc(s.id)}">${c.r} / ${c.n}</b><span>kitap okundu</span><br><span class="done" data-done="${esc(s.id)}"${c.n&&c.r===c.n?'':' hidden'}>Seri tamamlandı</span></span></div>${spines(s)}</div>`;
+}
+/* Özet halkası: her seri kendi renginde, okunanlar kadar dolu */
+function donut(ss){
+ const seen=new Set(),L=[];
+ for(const s of ss){let n=0,r=0;for(const b of s.list){if(seen.has(b.key))continue;seen.add(b.key);n++;if(isR(b))r++}L.push([s,n,r])}
+ const N=L.reduce((a,x)=>a+x[1],0)||1,R=40,C=2*Math.PI*R;let off=0,arcs='',rd=0;
+ for(const[s,n,r]of L){const seg=C*n/N,len=C*r/N;rd+=r;if(len>0)arcs+=`<circle cx="50" cy="50" r="${R}" fill="none" stroke="${s.ha||s.c}" stroke-width="12" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`;off+=seg}
+ return `<svg viewBox="0 0 100 100" width="104" height="104" aria-hidden="true"><g transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/>${arcs}</g></svg><span>%${Math.round(rd*100/N)}</span>`;
+}
+function quick(){
+ let o1=0,o2=0,o3=0;for(const k in st){const o=st[k];if(o.o&&!o.r)o1++;if(o.l&&!o.r)o2++;if(o.h)o3++}
+ return `<span><b>${o1}</b> okunuyor</span><span><b>${o2}</b> listede</span><span><b>${o3}</b> kitaplığında</span>`;
+}
+function tabs(ss,cur){
+ const w=$('#tabs');
+ w.innerHTML=`<button class="chip oz" data-go="ozet"${cur?'':' aria-current="page"'}>Özet</button>`+ss.map(s=>`<button class="chip" data-go="${esc(s.id)}"${cur===s.id?` aria-current="page" style="--cc:${s.c}"`:''}><i class="dot" style="background:${s.c}"></i>${esc(s.sh)}</button>`).join('');
+ const a=w.querySelector('[aria-current]');
+ if(a&&(a.offsetLeft<w.scrollLeft||a.offsetLeft+a.offsetWidth>w.scrollLeft+w.clientWidth))w.scrollLeft=Math.max(0,a.offsetLeft-16);
+}
+function sorted(L){
+ const r=L.slice(),v=x=>x==null?-1:x;
+ if(SO==='g')r.sort((x,y)=>v(G(y))-v(G(x))||x.n-y.n);
+ else if(SO==='k')r.sort((x,y)=>v(K(y))-v(K(x))||x.n-y.n);
+ else if(SO==='t')r.sort((x,y)=>x.t.localeCompare(y.t,'tr'));
+ return r;
+}
+function card(s){
+ const c=cnt(s);
+ return `<button class="card" data-go="${esc(s.id)}" data-h="${th(s)}" style="--h1:${s.h1};--h2:${s.h2};--ha:${s.ha}">${art(s,'c'+s.id)}<span class="cin"><span class="ck2">${esc(s.by)}</span><span class="ft ct">${esc(s.sh)}</span><span class="hbar"><i data-pct="${esc(s.id)}" style="width:${c.p}%"></i></span><span class="cl"><b data-cnt="${esc(s.id)}">${c.r} / ${c.n}</b> · <span data-next="${esc(s.id)}">${c.nx?'sıradaki: '+c.nx.n+'. '+esc(c.nx.t):c.n?'seri bitti':'henüz kitap yok'}</span></span></span></button>`;
+}
+function stats(ss){
+ const y=new Date().getFullYear()+'',seen=new Set(),mo=Array(12).fill(0),ms=[];let yr=0,rdg=0,own=0,all=0,ls=0;
+ for(const s of ss)for(const b of s.list){if(seen.has(b.key))continue;seen.add(b.key);const o=st[b.key];if(!o)continue;
+  if(o.r)all++;
+  if(o.r&&o.d&&String(o.d).slice(0,4)===y){yr++;mo[(+String(o.d).slice(5,7)||1)-1]++}
+  if(o.o&&!o.r)rdg++;if(o.l&&!o.r)ls++;if(o.h)own++;if(o.m)ms.push(+o.m)}
+ const mx=Math.max(1,...mo),cm=new Date().getMonth(),au={},as=new Set();
+ for(const s of ss)for(const b of s.list)if(isR(b)&&!as.has(b.key)){as.add(b.key);au[b.a]=(au[b.a]||0)+1}
+ const top=Object.entries(au).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],'tr')).slice(0,5),tm=top.length?top[0][1]:1;
+ const avg=ms.length?(ms.reduce((a,b)=>a+b,0)/ms.length).toFixed(1).replace('.',','):'—';
+ return `<div class="figs"><div><b>${all}</b><span>toplam okuduğun</span></div><div><b>${yr}</b><span>bu yıl bitirdiğin (tarihli)</span></div><div><b>${rdg}</b><span>şu an okuduğun</span></div><div><b>${ls}</b><span>okuma listende</span></div><div><b>${own}</b><span>kitaplığında olan</span></div><div><b>${avg}</b><span>verdiğin puanların ortalaması</span></div></div>${top.length?`<h3 class="sub">En çok okuduğun yazarlar</h3><div class="months">${top.map(([a,v])=>`<div class="mr au"><span>${esc(a)}</span><span class="mb"><i style="width:${v/tm*100}%"></i></span><b>${v}</b></div>`).join('')}</div>`:''}${yr?`<h3 class="sub">${y} yılında aylara göre (tarih girdiklerin)</h3><div class="months">${mo.map((v,i)=>`<div class="mr${i>cm?' fut':''}"><span>${AY[i]}</span><span class="mb"><i style="width:${v/mx*100}%"></i></span><b>${v||''}</b></div>`).join('')}</div>`:''}`;
+}
+function vHome(ss){
+ const seen=new Set(),rec=[],now=[],when=o=>o.t||(o.d?Date.parse(o.d):0)||0;
+ const lst=[];
+ for(const s of ss)for(const b of s.list){if(seen.has(b.key))continue;seen.add(b.key);const o=st[b.key];if(!o)continue;if(o.r)rec.push([b,s]);if(o.o&&!o.r)now.push([b,s]);if(o.l&&!o.r)lst.push([b,s])}
+ rec.sort((x,y)=>when(st[y[0].key])-when(st[x[0].key]));lst.sort((x,y)=>st[x[0].key].l-st[y[0].key].l);
+ return `${now.length?`<h2 class="h" style="margin-top:0">Şu an okuduğun</h2><ol class="list">${now.map(([b,s])=>row(b,s,true)).join('')}</ol>`:''}
+<h2 class="h"${now.length?'':' style="margin-top:0"'}>Seriler</h2><div class="cards">${ss.map(card).join('')}<button class="addc" data-addser="1">+ Yeni seri ekle</button></div>
+${lst.length?`<h2 class="h">Okuma listen</h2><ol class="list">${lst.map(([b,s])=>row(b,s,true)).join('')}</ol>`:''}
+<div class="pick"><p>Ne okuyacağına karar veremedin mi? Okumadıklarından rastgele bir kitap seçer; kitaplığında olanlar varsa onların arasından.</p><button class="btn" data-pick="">Ne okusam?</button></div>
+<h2 class="h">Okuma özetin</h2><div id="stats">${stats(ss)}</div>
+<h2 class="h">Son işaretlediklerin</h2>${rec.length?`<ol class="list">${rec.slice(0,8).map(([b,s])=>row(b,s,true)).join('')}</ol>`:`<p class="empty">Henüz işaretli kitap yok. Bir seriye gir ve okuduğun kitabın kapağına dokun. Tarih yazılmaz; istersen kitabın ayrıntısından eklersin.</p>`}
+${standalone()?'':`<div class="pick inst"><p><b>Telefonuna uygulama olarak yükle.</b> Ana ekranından açılır, internet olmadan da çalışır.</p><button class="btn" data-inst="1">${dp?'Uygulamayı yükle':'Nasıl yüklenir?'}</button></div>`}`;
+}
+function vSeries(s){
+ const c=cnt(s),un=s.list.filter(b=>!isR(b));
+ const best=un.filter(b=>G(b)!=null).sort((x,y)=>G(y)-G(x))[0];
+ const ok=b=>F==='all'||(F==='un'?!isR(b):F==='rd'?isR(b):!!(st[b.key]&&st[b.key].h));
+ const rows=sorted(s.list.filter(ok));
+ const fb=(v,t)=>`<button data-f="${v}" aria-pressed="${F===v}">${t}</button>`;
+ return `<div class="tips">${c.nx?`<button class="tip" data-open="${esc(c.nx.key)}" data-os="${esc(s.id)}" data-nextbtn="${esc(s.id)}"><span>Sıradaki</span><b data-next="${esc(s.id)}">${c.nx.n+'. '+esc(c.nx.t)}</b></button>`:''}${best?`<button class="tip" data-open="${esc(best.key)}" data-os="${esc(s.id)}"><span>Okumadıkların içinde Goodreads puanı en yüksek</span><b>${esc(best.t)} · ${fg(G(best))}</b></button>`:''}${un.length>1?`<button class="tip" data-pick="${esc(s.id)}"><span>Karar veremedin mi?</span><b>Bu seriden rastgele seç</b></button>`:''}</div>
+<div class="ctl"><div class="seg" role="group" aria-label="Süz">${fb('all','Tümü')}${fb('un','Okunmadı')}${fb('rd','Okundu')}${fb('own','Elimde')}</div>
+<select id="sort" aria-label="Sırala"><option value="n"${SO==='n'?' selected':''}>Seri sırası</option><option value="g"${SO==='g'?' selected':''}>Goodreads puanı</option><option value="k"${SO==='k'?' selected':''}>1000Kitap puanı</option><option value="t"${SO==='t'?' selected':''}>Kitap adı</option></select></div>
+${rows.length?`<ol class="list">${rows.map(b=>row(b,s)).join('')}</ol>`:`<p class="empty">${F==='rd'?'Bu seride henüz okundu işaretli kitap yok.':F==='un'?'Bu serinin hepsini bitirmişsin.':F==='own'?'Bu seriden kitaplığında olduğunu işaretlediğin kitap yok. Kitaba dokunup “Kitaplığımda var” diyebilirsin.':'Bu seride henüz kitap yok. Aşağıdan ekleyebilirsin.'}</p>`}
+<div class="acts"><button class="btn" data-add="${esc(s.id)}">Bu seriye kitap ekle</button>${s.custom?`<button class="btn ghost" data-delser="${esc(s.cid)}">Seriyi sil</button>`:''}</div>`;
+}
+function vSearch(ss,qq){
+ const seen=new Set(),hits=[];
+ for(const s of ss)for(const b of s.list){if(seen.has(b.key))continue;if(low(b.t).includes(qq)||low(b.a).includes(qq)){seen.add(b.key);hits.push([b,s])}}
+ return `<h2 class="h" style="margin-top:0">${hits.length} sonuç</h2>${hits.length?`<ol class="list">${hits.map(([b,s])=>row(b,s,true)).join('')}</ol>`:`<p class="empty">Bu aramayla eşleşen kitap yok.</p>`}`;
+}
+function cur(){const h=decodeURIComponent(location.hash.slice(1));return h&&h!=='ozet'?h:''}
+function view(ss){
+ const s=ss.find(x=>x.id===cur()),qq=low($('#q').value.trim());
+ document.body.style.setProperty('--c',s?s.c:'#2457e6');
+ $('#view').innerHTML=qq?vSearch(ss,qq):s?vSeries(s):vHome(ss);
+}
+function render(){const ss=series(),s=ss.find(x=>x.id===cur());hero(ss,s);tabs(ss,s?s.id:'');view(ss)}
+
+/* tikten sonra yalnızca değişen yerler güncellenir: sayfa kaymaz */
+function refresh(key){
+ for(const li of $$('#view li.bk')){
+  if(li.dataset.k!==key)continue;
+  const f=find(key,li.dataset.s);if(!f)continue;
+  const t=document.createElement('template');t.innerHTML=row(f[0],f[1],li.dataset.tag==='1');const n=t.content.firstElementChild;
+  const a=document.activeElement,foc=li.contains(a)?(a.classList.contains('cv')?'.cv':a.classList.contains('sc')?'.sc':'.info'):null;
+  li.replaceWith(n);if(foc)n.querySelector(foc).focus({preventScroll:true});
+ }
+}
+function patch(){
+ const ss=series(),tot=new Set(),rd=new Set();
+ for(const s of ss){
+  const c=cnt(s);for(const b of s.list){tot.add(b.key);if(isR(b))rd.add(b.key)}
+  for(const e of $$(`[data-cnt="${s.id}"]`))e.textContent=c.r+' / '+c.n;
+  for(const e of $$(`[data-pct="${s.id}"]`))e.style.width=c.p+'%';
+  for(const e of $$(`[data-pcts="${s.id}"]`))e.textContent='%'+c.p;
+  for(const e of $$(`[data-ring="${s.id}"]`))e.setAttribute('stroke-dashoffset',(175.9*(1-c.p/100)).toFixed(1));
+  for(const e of $$(`[data-done="${s.id}"]`))e.hidden=!(c.n&&c.r===c.n);
+  for(const e of $$(`[data-next="${s.id}"]`))e.textContent=(e.tagName==='B'?'':'sıradaki: ')+(c.nx?c.nx.n+'. '+c.nx.t:'seri bitti');
+  for(const e of $$(`[data-nextbtn="${s.id}"]`))if(c.nx)e.dataset.open=c.nx.key;
+ }
+ for(const e of $$('[data-sk]'))e.classList.toggle('r',!!(st[e.dataset.sk]&&st[e.dataset.sk].r));
+ const big=$('#big');if(big)big.textContent=rd.size+' / '+tot.size;
+ const tr=$('#tring');if(tr)tr.innerHTML=donut(ss);
+ const hq=$('#hq');if(hq)hq.innerHTML=quick();
+ const sx=$('#stats');if(sx)sx.innerHTML=stats(ss);
+}
+
+/* bildirim ve geri al */
+let tt=null,undoFn=null;
+function toast(msg,fn){$('#tmsg').textContent=msg;undoFn=fn||null;$('#tundo').hidden=!fn;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
+$('#tundo').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')});
+
+function toggle(key,sid){
+ const f=find(key,sid);if(!f)return;const b=f[0];
+ const prev=st[key]?{...st[key]}:null,o={...(st[key]||{})};
+ if(o.r){o.r=false;delete o.d;delete o.t}else{o.r=true;o.t=Date.now();o.o=false;o.l=null}
+ try{navigator.vibrate&&navigator.vibrate(o.r?14:6)}catch(e){}
+ setSt(key,o);refresh(key);patch();
+ if(o.r)for(const li of $$('#view li.bk'))if(li.dataset.k===key)li.querySelector('.cv').classList.add('pop');
+ const fs=f[1],fc=series().find(x=>x.id===fs.id),done=o.r&&fc&&fc.list.every(isR);
+ toast(done?`Tebrikler, ${fs.sh} serisinin hepsini okudun!`:`“${b.t}” ${o.r?'okundu olarak işaretlendi':'okunmadı olarak işaretlendi'}`,()=>{setSt(key,prev);refresh(key);patch();if(sheetKey===key)openBook(key,sid)});
+}
+
+/* alt panel */
+let sheetKey=null,lastFocus=null;
+function unroot(){if(history.state&&history.state.root){clearTimeout(rt);history.pushState({v:'ozet'},'','#ozet')}}
+function sheet(html,c,head){if(!$('#sheet').classList.contains('on')){lastFocus=document.activeElement;try{unroot();const hs=history.state||{};history.pushState({v:hs.v,d:hs.d,sh:1},'')}catch(e){}}$('#toast').classList.remove('on');$('#panel').style.setProperty('--c',c||'#2457e6');$('#panel').innerHTML=(head||`<div class="grab"><button class="x" data-close aria-label="Kapat">×</button></div>`)+html;$('#sheet').classList.add('on');document.body.style.overflow='hidden'}
+function closeUI(){$('#sheet').classList.remove('on');document.body.style.overflow='';sheetKey=null;if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true})}
+let after=null,rt=null;
+function close(fn){
+ if(!$('#sheet').classList.contains('on')){if(fn)fn();return}
+ if(history.state&&history.state.sh){after=fn||null;history.back()}else{closeUI();if(fn)fn()}
+}
+function nav(id){
+ const c=cur()||'ozet',hs=history.state||{};
+ $('#q').value='';
+ if(id===c){view(series());return}
+ try{
+  if(id==='ozet'){if(hs.d){history.back();return}history.replaceState({v:'ozet'},'','#ozet')}
+  else if(c==='ozet'){unroot();history.pushState({v:id,d:1},'','#'+id)}
+  else history.replaceState({v:id,d:1},'','#'+id);
+ }catch(e){location.hash=id;return}
+ render();scrollTo(0,0);
+}
+addEventListener('popstate',e=>{
+ if($('#sheet').classList.contains('on')){closeUI();const f=after;after=null;if(f)f();return}
+ const s=e.state||{};
+ render();scrollTo(0,0);
+ if(s.root){
+  toast('Çıkmak için bir kez daha geri bas');clearTimeout(rt);
+  rt=setTimeout(()=>{try{if(history.state&&history.state.root)history.pushState({v:'ozet'},'','#ozet')}catch(x){}},2500);
+ }
+});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('[data-close]'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('on'))close()});
+
+let nt=null;
+function openBook(key,sid){
+ const f=find(key,sid);if(!f)return;const[b,s]=f,o=st[key]||{};sheetKey=key;
+ const gq=encodeURIComponent(b.t+' '+b.a),kq=encodeURIComponent(b.t);
+ const ix=s.list.findIndex(x=>x.key===key&&x.s===b.s);
+ const head=`<div class="shh" data-h="${th(s)}" style="${vars(s)}"><span class="cv"><span class="ft">${b.n}</span></span><div><p class="kick">${esc(s.sh)} · ${b.n}. kitap</p><h3 class="ft">${esc(b.t)}</h3><p class="by">${esc(b.a)}</p></div><button class="x" data-close aria-label="Kapat">×</button></div>`;
+ sheet(`<button class="bigb${o.r?' on':''}" id="sr">${o.r?'Okudum ✓':'Okudum olarak işaretle'}</button>
+<div class="tg3"><button class="tgl" id="so" aria-pressed="${!!o.o}">Şu an okuyorum</button><button class="tgl" id="sl" aria-pressed="${!!o.l}">Okuma listemde</button><button class="tgl" id="sh" aria-pressed="${!!o.h}">Kitaplığımda var</button></div>
+<div class="fld"><span id="sdl">Bitirme tarihi · istersen boş bırak</span><div class="dr"><input type="date" id="sd" aria-labelledby="sdl" value="${esc(o.d||'')}"${o.r?'':' disabled'}><button class="tgl" id="st"${o.r?'':' disabled'}>Bugün</button></div></div>
+<label>Benim puanım<select id="sm"><option value="">—</option>${[10,9,8,7,6,5,4,3,2,1].map(v=>`<option${+o.m===v?' selected':''}>${v}</option>`).join('')}</select></label>
+<div class="grid2"><label>Goodreads (5 üzerinden)<input id="sg" inputmode="decimal" autocomplete="off" placeholder="${b.g!=null?fg(b.g):'yok'}" value="${o.g!=null?fg(o.g):''}"></label>
+<label>1000Kitap (10 üzerinden)<input id="sk" inputmode="decimal" autocomplete="off" placeholder="${b.k!=null?fk(b.k):'yok'}" value="${o.k!=null?fk(o.k):''}"></label></div>
+<p class="hint">Puan kutusu boşsa kayıtlı puan (soluk yazan) kullanılır; kendi değerini yazarsan o geçerli olur.</p>
+<label>Not<textarea id="sn" rows="3" placeholder="Kendine kısa bir not">${esc(o.no||'')}</textarea></label>
+<div class="links"><a href="https://www.goodreads.com/search?q=${gq}" target="_blank" rel="noopener">Goodreads'te aç</a><a href="https://1000kitap.com/ara?q=${kq}&amp;bolum=kitaplar" target="_blank" rel="noopener">1000Kitap'ta aç</a></div>
+${b.custom?`<div class="acts"><button class="btn ghost" id="sx">Bu kitabı sil</button></div>`:''}
+<div class="pn"><button id="pv"${ix>0?'':' disabled'}>‹ Önceki</button><span>${ix+1} / ${s.list.length}</span><button id="nx"${ix<s.list.length-1?'':' disabled'}>Sonraki ›</button></div>`,s.c,head);
+ $('#pv').addEventListener('click',()=>{if(ix>0)openBook(s.list[ix-1].key,s.id)});
+ $('#nx').addEventListener('click',()=>{if(ix<s.list.length-1)openBook(s.list[ix+1].key,s.id)});
+ const upd=fn=>{const n={...(st[key]||{})};fn(n);setSt(key,n);refresh(key);patch()};
+ $('#sr').addEventListener('click',()=>{toggle(key,s.id);openBook(key,s.id)});
+ $('#so').addEventListener('click',e=>{upd(n=>{n.o=!n.o});e.currentTarget.setAttribute('aria-pressed',!!(st[key]&&st[key].o))});
+ $('#sh').addEventListener('click',e=>{upd(n=>{n.h=!n.h});e.currentTarget.setAttribute('aria-pressed',!!(st[key]&&st[key].h))});
+ $('#sl').addEventListener('click',e=>{upd(n=>{n.l=n.l?null:Date.now()});e.currentTarget.setAttribute('aria-pressed',!!(st[key]&&st[key].l))});
+ $('#sd').addEventListener('change',e=>upd(n=>{n.d=e.target.value||null}));
+ $('#st').addEventListener('click',()=>{const v=today();$('#sd').value=v;upd(n=>{n.d=v})});
+ $('#sm').addEventListener('change',e=>upd(n=>{n.m=e.target.value?+e.target.value:null}));
+ $('#sg').addEventListener('change',e=>{let v=num(e.target.value);if(v!=null&&(v<0||v>5))v=null;upd(n=>{n.g=v});e.target.value=v!=null?fg(v):''});
+ $('#sk').addEventListener('change',e=>{let v=num(e.target.value);if(v!=null&&(v<0||v>10))v=null;upd(n=>{n.k=v});e.target.value=v!=null?fk(v):''});
+ $('#sn').addEventListener('input',e=>{clearTimeout(nt);const v=e.target.value;nt=setTimeout(()=>upd(n=>{n.no=v.trim()}),600)});
+ const sx=$('#sx');
+ if(sx)sx.addEventListener('click',()=>{if(sx.dataset.sure){delete cb[b.cid];put('custom',b.cid,null);setSt(key,null);close(()=>{render();toast(`“${b.t}” silindi`)})}else{sx.dataset.sure='1';sx.textContent='Emin misin? Sil';sx.className='btn warn'}});
+}
+function pick(sid){
+ const seen=new Set(),pool=[];
+ for(const s of series()){if(sid&&s.id!==sid)continue;for(const b of s.list)if(!isR(b)&&!seen.has(b.key)){seen.add(b.key);pool.push([b,s])}}
+ const own=pool.filter(([b])=>st[b.key]&&st[b.key].h),P=own.length?own:pool;
+ if(!P.length){toast('Okunmamış kitap kalmadı');return}
+ const[b,s]=P[Math.floor(Math.random()*P.length)];openBook(b.key,s.id);
+}
+function openAdd(sid){
+ const ss=series(),s=ss.find(x=>x.id===sid)||ss[0];
+ const nxt=x=>x.list.length?Math.max(...x.list.map(b=>b.n))+1:1;
+ sheet(`<h3>Kitap ekle</h3><p class="by">Seriye yeni çıkan bir kitabı ekleyebilirsin; puanları biliyorsan gir.</p>
+<label>Seri<select id="as">${ss.map(x=>`<option value="${esc(x.id)}"${x.id===s.id?' selected':''}>${esc(x.sh)}</option>`).join('')}</select></label>
+<label>Kitap adı<input id="at" autocomplete="off"></label>
+<div class="grid2"><label>Sıra no<input id="an" type="number" inputmode="numeric" value="${nxt(s)}"></label><label>Yazar<input id="aa" autocomplete="off" value="${esc(s.list.length?s.list[s.list.length-1].a:'')}"></label>
+<label>Goodreads<input id="ag" inputmode="decimal" autocomplete="off"></label><label>1000Kitap<input id="ak" inputmode="decimal" autocomplete="off"></label></div>
+<p class="err" id="ae"></p><button class="bigb on" id="ad">Ekle</button>`,s.c);
+ $('#as').addEventListener('change',e=>{const x=series().find(y=>y.id===e.target.value);if(x){$('#an').value=nxt(x);$('#panel').style.setProperty('--c',x.c)}});
+ $('#ad').addEventListener('click',()=>{
+  const t=$('#at').value.trim();if(!t){$('#ae').textContent='Kitap adını yaz.';$('#at').focus();return}
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const g=num($('#ag').value),k=num($('#ak').value);
+  const v=clean({s:$('#as').value,n:num($('#an').value)??0,t,a:$('#aa').value.trim(),g:g!=null&&g>=0&&g<=5?g:null,k:k!=null&&k>=0&&k<=10?k:null});
+  cb[id]=v;put('custom',id,v);
+  close(()=>{if((cur()||'ozet')!==v.s)nav(v.s);else render();toast(`“${t}” eklendi`)});
+ });
+}
+function openAddSer(){
+ let c=PAL[Object.keys(cs).length%PAL.length];
+ sheet(`<h3>Yeni seri</h3><p class="by">Takip etmek istediğin başka bir seri için boş bir raf açar; kitaplarını sonra eklersin.</p>
+<label>Seri adı<input id="sn2" autocomplete="off"></label><p class="hint">Renk</p><div class="sw" role="group" aria-label="Renk">${PAL.map(p=>`<button data-sw="${p}" style="--s:${p}" aria-label="Renk ${p}" aria-pressed="${p===c}"></button>`).join('')}</div>
+<p class="err" id="se"></p><button class="bigb on" id="sa">Seriyi oluştur</button>`,c);
+ $('#panel .sw').addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b)return;c=b.dataset.sw;for(const x of $$('[data-sw]'))x.setAttribute('aria-pressed',x===b);$('#panel').style.setProperty('--c',c)});
+ $('#sa').addEventListener('click',()=>{const n=$('#sn2').value.trim();if(!n){$('#se').textContent='Seriye bir ad ver.';return}const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);cs[id]={name:n,c};put('series',id,cs[id]);close(()=>{nav('x-'+id);toast(`“${n}” rafı açıldı`)})});
+}
+
+$('#b3').addEventListener('click',()=>openSync());
+/* yedek */
+$('#b1').addEventListener('click',async()=>{
+ const txt=JSON.stringify({v:1,st,cb,cs});
+ try{await navigator.clipboard.writeText(txt);toast('Yedek panoya kopyalandı. Bir not uygulamasına yapıştırıp saklayabilirsin.')}
+ catch(e){sheet(`<h3>Yedek</h3><p class="by">Otomatik kopyalanamadı; aşağıdaki metnin tamamını seçip kopyala.</p><label>Yedek metni<textarea rows="8" readonly>${esc(txt)}</textarea></label>`)}
+});
+$('#b2').addEventListener('click',()=>{
+ sheet(`<h3>Yedekten yükle</h3><p class="by">Daha önce kopyaladığın yedek metnini yapıştır. Yedekteki kayıtlar şimdikilerin üzerine yazılır; yedekte olmayanlar silinmez.</p><label>Yedek metni<textarea id="bt" rows="8"></textarea></label><p class="err" id="be"></p><button class="bigb on" id="bl">Yükle</button>`);
+ $('#bl').addEventListener('click',()=>{
+  let o;try{o=JSON.parse($('#bt').value)}catch(e){$('#be').textContent='Bu metin okunamadı; yedeğin tamamını yapıştırdığından emin ol.';return}
+  if(!o||typeof o!=='object'||typeof o.st!=='object'){$('#be').textContent='Bu bir kitap serilerim yedeğine benzemiyor.';return}
+  const okId=k=>/^[\w-]{1,60}$/.test(k);
+  for(const[k,v]of Object.entries(o.st||{}))if(okId(k)&&v&&typeof v==='object')setSt(k,v);
+  for(const[k,v]of Object.entries(o.cb||{}))if(okId(k)&&v&&typeof v==='object'){cb[k]=clean(v);put('custom',k,cb[k])}
+  for(const[k,v]of Object.entries(o.cs||{}))if(okId(k)&&v&&typeof v==='object'){cs[k]=clean(v);put('series',k,cs[k])}
+  close(()=>{render();toast('Yedek yüklendi')});
+ });
+});
+
+/* telefona yükleme */
+function openInst(){
+ if(dp){dp.prompt();dp.userChoice.finally(()=>{dp=null;view(series())});return}
+ sheet(`<h3>Telefonuna yükle</h3>${standalone()?'<p class="by">Uygulama zaten yüklü; şu an uygulama olarak açık.</p>':`<p class="by">Chrome'da:</p><ol class="steps"><li>Sağ üstteki <b>⋮</b> menüsüne dokun.</li><li><b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seç.</li><li>Ana ekranındaki “Kitaplarım” simgesinden aç. İnternet olmadan da çalışır.</li></ol>`}`);
+}
+
+/* tıklamalar */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-ck],[data-open],[data-go],[data-f],[data-add],[data-addser],[data-delser],[data-pick],[data-inst]');if(!t||t.closest('#panel'))return;
+ const d=t.dataset;
+ if(d.ck)toggle(d.ck,d.cs);
+ else if(d.open)openBook(d.open,d.os);
+ else if(d.go)nav(d.go);
+ else if(d.f){F=d.f;cache();view(series())}
+ else if(d.pick!==undefined)pick(d.pick);
+ else if(d.inst)openInst();
+ else if(d.add)openAdd(d.add);
+ else if(d.addser)openAddSer();
+ else if(d.delser){
+  if(t.dataset.sure){const sid='x-'+d.delser;for(const[id,v]of Object.entries(cb))if(v&&v.s===sid){delete cb[id];put('custom',id,null);setSt('c-'+id,null)}const nm=(cs[d.delser]||{}).name||'Seri';delete cs[d.delser];put('series',d.delser,null);nav('ozet');toast(`“${nm}” silindi`)}
+  else{t.dataset.sure='1';t.textContent='Emin misin? Seri ve kitapları silinir';t.className='btn warn'}
+ }
+});
+document.addEventListener('change',e=>{if(e.target.id==='sort'){SO=e.target.value;cache();view(series())}});
+let qt=null;$('#q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>view(series()),120)});
+addEventListener('hashchange',()=>{if(!history.state||!history.state.v)render()});
+
+/* bugün otomatik yazılmış tarihleri bir kez temizle */
+const MIG='2026-12-13',MK='kitapserileri-mig1';
+function migrate(){
+ let n=0;
+ for(const k of Object.keys(st)){const o=st[k];if(o&&o.r&&o.d===MIG){const c={...o};delete c.d;c.t=c.t||Date.parse(MIG+'T12:00:00');setSt(k,c);n++}}
+ if(n){render();toast(n+' kitaba kendiliğinden yazılan bugünün tarihi kaldırıldı')}
+}
+function localMig(){try{if(!localStorage.getItem(MK)){migrate();localStorage.setItem(MK,'1')}}catch(e){}}
+
+/* eşitleme: GitHub hesabındaki gizli bir gist dosyasıyla (isteğe bağlı) */
+const GK='kitapserileri-gh',FN='kitap-serilerim.json';
+let gh=null;try{gh=JSON.parse(localStorage.getItem(GK)||'null')}catch(e){}
+const saveGh=()=>{try{gh?localStorage.setItem(GK,JSON.stringify(gh)):localStorage.removeItem(GK)}catch(e){}};
+function sync(m){
+ const el=$('#sync'),tm=gh&&gh.last?new Date(gh.last).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'';
+ el.textContent={off:'Kayıtların bu cihazda tutuluyor. Cihazlar arası eşitleme kapalı; “Eşitlemeyi ayarla” ile açabilirsin.',wait:'Eşitleniyor…',on:'GitHub ile eşitlendi'+(tm?' · '+tm:'')+'.',err:'Şu an eşitlenemedi; internet gelince yeniden denenecek. Kayıtların bu cihazda duruyor.',auth:'GitHub anahtarı geçersiz ya da süresi dolmuş; “Eşitlemeyi ayarla” ile yeniden bağlan.'}[m]||'';
+ el.className=m==='on'?'ok':'';
+}
+async function api(p,o){
+ o=o||{};
+ const r=await fetch('https://api.github.com'+p,{method:o.method||'GET',body:o.body,cache:'no-store',headers:Object.assign({Authorization:'Bearer '+gh.t,Accept:'application/vnd.github+json'},o.body?{'Content-Type':'application/json'}:{})});
+ if(!r.ok)throw new Error(String(r.status));
+ return r.json();
+}
+/* iki cihazın kayıtlarını kitap kitap birleştir: hangisi daha yeniyse o kalır */
+function mergeMap(a,ad,b,bd){
+ const m={},d={},ks=new Set([...Object.keys(a),...Object.keys(ad),...Object.keys(b),...Object.keys(bd)]);
+ for(const k of ks){
+  const ta=Math.max((a[k]&&a[k].u)||0,ad[k]||0),tb=Math.max((b[k]&&b[k].u)||0,bd[k]||0);
+  const[e,dt]=tb>ta?[b[k],bd[k]]:[a[k],ad[k]];
+  if(e&&(e.u||0)>=(dt||0))m[k]=e;else if(dt)d[k]=dt;
+ }
+ return[m,d];
+}
+const pack=o=>JSON.stringify({v:2,st:o.st||{},sd:o.sd||{},cb:o.cb||{},cbd:o.cbd||{},cs:o.cs||{},csd:o.csd||{}});
+let syncing=false,again=false,stm=null;
+function schedule(){if(gh&&gh.t){clearTimeout(stm);stm=setTimeout(syncNow,1500)}}
+async function syncNow(){
+ if(!gh||!gh.t){sync('off');return}
+ if(syncing){again=true;return}
+ syncing=true;sync('wait');
+ try{
+  if(!gh.id){
+   for(let pg=1;pg<=5&&!gh.id;pg++){const l=await api('/gists?per_page=100&page='+pg);const g=l.find(x=>x.files&&x.files[FN]);if(g)gh.id=g.id;if(l.length<100)break}
+   if(!gh.id){const g=await api('/gists',{method:'POST',body:JSON.stringify({description:'Kitap serilerim kayıtları',public:false,files:{[FN]:{content:pack({st,sd,cb,cbd,cs,csd})}}})});gh.id=g.id}
+   saveGh();
+  }
+  const g=await api('/gists/'+gh.id),f=g.files&&g.files[FN];
+  let r={};
+  if(f){let t=f.content;if(f.truncated)t=await (await fetch(f.raw_url,{cache:'no-store'})).text();try{r=JSON.parse(t||'{}')}catch(e){r={}}}
+  const s0=JSON.stringify(st),c0=JSON.stringify([cb,cs]);
+  [st,sd]=mergeMap(st,sd,r.st||{},r.sd||{});
+  [cb,cbd]=mergeMap(cb,cbd,r.cb||{},r.cbd||{});
+  [cs,csd]=mergeMap(cs,csd,r.cs||{},r.csd||{});
+  cache();
+  if(JSON.stringify([cb,cs])!==c0){if(!sheetKey)render()}
+  else if(JSON.stringify(st)!==s0){const old=JSON.parse(s0);for(const k of new Set([...Object.keys(old),...Object.keys(st)]))if(JSON.stringify(old[k])!==JSON.stringify(st[k]))refresh(k);patch()}
+  const out=pack({st,sd,cb,cbd,cs,csd});
+  if(out!==pack(r))await api('/gists/'+gh.id,{method:'PATCH',body:JSON.stringify({files:{[FN]:{content:out}}})});
+  gh.last=Date.now();saveGh();sync('on');
+ }catch(e){sync(e.message==='401'||e.message==='403'?'auth':'err')}
+ syncing=false;if(again){again=false;syncNow()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
+addEventListener('online',()=>syncNow());
+function openSync(){
+ const on=!!(gh&&gh.t);
+ sheet(`<h3>Cihazlar arası eşitleme</h3><p class="by">Tiklerin bütün telefonlarında aynı olsun diye kayıtlar GitHub hesabındaki gizli bir not dosyasında (gist) saklanır. Bir kez GitHub'dan bir anahtar alıp her cihaza yapıştırman yeterli.</p>
+${on?`<p class="hint" style="font-size:15px">Eşitleme bu cihazda açık.</p><div class="acts"><button class="btn" id="gs">Şimdi eşitle</button><button class="btn ghost" id="go">Bu cihazda kapat</button></div>`:`<ol class="steps"><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Kitap%20serilerim" target="_blank" rel="noopener">Bu bağlantıyla GitHub'da anahtar sayfasını aç</a>. Yalnızca <b>gist</b> izni seçili gelir.</li><li><b>Expiration</b> kısmında <b>No expiration</b>'ı seç, en alttaki <b>Generate token</b>'a bas.</li><li><b>ghp_</b> ile başlayan anahtarı kopyala ve aşağıya yapıştır.</li><li>Öbür telefonunda da aynı anahtarı yapıştır; iki cihazın kayıtları birleşir.</li></ol>
+<label>GitHub anahtarı<input id="gt" autocomplete="off" spellcheck="false" placeholder="ghp_…"></label><p class="err" id="ge"></p><button class="bigb on" id="gc">Bağlan ve eşitle</button>`}
+<p class="hint">Anahtar yalnızca bu cihazda saklanır ve yalnızca gist dosyalarına erişebilir.</p>`);
+ if(on){
+  $('#gs').addEventListener('click',()=>close(()=>syncNow()));
+  $('#go').addEventListener('click',()=>{gh=null;saveGh();sync('off');close()});
+ }else $('#gc').addEventListener('click',async()=>{
+  const t=$('#gt').value.trim();
+  if(!/^(ghp_|github_pat_)\w{10,}/.test(t)){$('#ge').textContent='Anahtar ghp_ ya da github_pat_ ile başlamalı.';return}
+  gh={t};saveGh();$('#gc').textContent='Bağlanıyor…';$('#gc').disabled=true;
+  await syncNow();
+  if(gh&&gh.id&&gh.last){close();toast('Eşitleme açıldı')}
+  else{const a=$('#sync').textContent;gh=null;saveGh();sync('off');$('#ge').textContent=a.includes('anahtar')?'Anahtar kabul edilmedi; doğru kopyaladığından ve gist izni olduğundan emin ol.':'Bağlanamadı; internetini kontrol edip tekrar dene.';$('#gc').textContent='Bağlan ve eşitle';$('#gc').disabled=false}
+ });
+}
+/* uygulama olarak yükleme ve çevrimdışı çalışma */
+let dp=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;const b=$('[data-inst]');if(b)b.textContent='Uygulamayı yükle'});
+addEventListener('appinstalled',()=>{dp=null;toast('Uygulama yüklendi; ana ekranından açabilirsin')});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+{const h0=cur();try{history.replaceState({root:1},'','#ozet');history.pushState({v:'ozet'},'','#ozet');if(h0)history.pushState({v:h0,d:1},'','#'+h0)}catch(e){}}
+render();
+localMig();syncNow();
+}
+</script>
+</body>
+</html>
