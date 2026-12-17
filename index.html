@@ -85,7 +85,8 @@ button{cursor:pointer}
 .ring circle{transition:stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1)}
 .hero:not([data-h=home]) .art{transform-origin:72% 50%;animation:drift 28s ease-in-out infinite alternate}
 .hero.enter .hin{animation:fadeUp .45s cubic-bezier(.2,.7,.2,1) both}
-.hero.enter .spines i{transform-origin:bottom;animation:growY .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:min(calc(var(--i)*7ms),.7s)}
+.hero.enter .spines:not(.dense) i{transform-origin:bottom;animation:growY .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:min(calc(var(--i)*7ms),.7s)}
+.hero.enter .spines.dense{transform-origin:bottom;animation:growY .6s cubic-bezier(.2,.7,.2,1) both}
 .hero.enter .tring .arc{animation:arcIn 1.1s cubic-bezier(.3,.7,.2,1) .15s both}
 .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:600}
 .hnum b{display:block;font-size:26px;line-height:1.1;color:#fff;font-weight:600}
@@ -368,7 +369,8 @@ h3.sub{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600;mar
 .flap{transform-box:fill-box;transform-origin:center;animation:flap .45s ease-in-out infinite}
 .blink{transform-box:fill-box;transform-origin:center;animation:blink 5s ease-in-out infinite}
 .led{animation:pulse 1.2s ease-in-out infinite}
-.pls{stroke-dasharray:8 92;animation:flow 3.2s linear infinite}
+.gst{animation:gust 5s ease-in-out infinite}
+@keyframes gust{0%{transform:translateX(-16px);opacity:0}45%{opacity:1}100%{transform:translateX(22px);opacity:0}}
 .neb{transform-box:fill-box;transform-origin:center;animation:glowp 9s ease-in-out infinite}
 .spk{transform-box:fill-box;transform-origin:center;animation:spk 3s ease-in-out infinite}
 .thr path{animation:thr 6s ease-in-out infinite}
@@ -388,8 +390,10 @@ h3.sub{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600;mar
 .hero.enter:not([data-h=home]) .art{animation:drift 28s ease-in-out infinite alternate,artIn .8s ease-out both}
 .card .art{transform-origin:72% 50%;animation:drift 24s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-2.5s)}
 /* boşta ve sade mod: süs döngüleri durur, etkileşim animasyonları sürer */
-html.calm .hero .art *,html.calm .hero.top::before,html.calm .hero.top::after,html.calm .card .art,html.calm .strip::before,html.calm .strip::after,html.calm .cine::before,html.calm .cine::after,html.calm .cd b{animation-play-state:paused!important}
-html.calm .hero:not([data-h=home]) .art{animation-play-state:paused,running,running!important}
+.hero.calm .art *,.hero.calm.top::before,.hero.calm.top::after,.calm .card .art,.calm .strip::before,.calm .strip::after,.calm .cine::before,.calm .cine::after,.calm .cd b{animation-play-state:paused!important}
+.hero.calm:not([data-h=home]) .art{animation-play-state:paused,running,running!important}
+/* sahne görünmüyorken ya da sayfa kayarken sahnedeki küçük hareketler dursun: her karede tüm sayfa yeniden çizilmesin */
+.hero.off .art,.hero.off .art *,.hero.off::before,.hero.off::after,.hero.scr .art *{animation-play-state:paused!important}
 html.lite .hero .art,html.lite .hero .art *,html.lite .hero.top::before,html.lite .hero.top::after,html.lite .card .art,html.lite .strip::before,html.lite .strip::after,html.lite .cine::before,html.lite .cine::after,html.lite .cd b{animation:none!important}
 .mo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 4px}
 .mo>span{color:var(--ink);font-weight:600}
@@ -1794,7 +1798,8 @@ applyMo();
 try{navigator.getBattery&&navigator.getBattery().then(b=>{const f=()=>{BAT=!b.charging&&b.level<=.2;applyMo()};f();b.addEventListener('levelchange',f);b.addEventListener('chargingchange',f)}).catch(()=>{})}catch(e){}
 /* boşta: dokunulmazsa sürekli dönen süs animasyonları dursun, ekran kartı ve pil dinlensin */
 let calmT=null,lastW=0;
-const wake=()=>{const n=Date.now();if(n-lastW<400)return;lastW=n;document.documentElement.classList.remove('calm');clearTimeout(calmT);calmT=setTimeout(()=>document.documentElement.classList.add('calm'),MO==='live'?60000:8000)};
+let CALM=false;const setCalm=v=>{CALM=v;for(const e of [$('#hero'),$('#view')])if(e)e.classList.toggle('calm',v)};
+const wake=()=>{const n=Date.now();if(n-lastW<400)return;lastW=n;if(CALM)setCalm(false);clearTimeout(calmT);calmT=setTimeout(()=>setCalm(true),MO==='live'?60000:8000)};
 for(const ev of ['pointerdown','scroll','keydown','wheel','touchstart'])addEventListener(ev,wake,{passive:true,capture:true});
 wake();
 const netMark=()=>document.documentElement.classList.toggle('offline',!navigator.onLine);netMark();
@@ -1903,7 +1908,7 @@ return `<defs><radialGradient id="${p}h" cx=".5" cy=".5" r=".5"><stop offset="0"
 <path d="M150 300V214Q214 184 270 200T400 186V300Z" fill="url(#${p}a)" opacity=".75"/>
 <g${A(' class="float" style="animation-duration:6s"')}><path d="M252 262C248 228 258 196 282 172" fill="none" stroke="url(#${p}w)" stroke-width="22" stroke-linecap="round"/><path d="M252 262C248 228 258 196 282 172" fill="none" stroke="#3a1e0c" stroke-opacity=".45" stroke-width="22" stroke-dasharray="2 7"/><circle cx="284" cy="170" r="13" fill="#2a1206"/><circle cx="284" cy="170" r="13" fill="none" stroke="#c99566" stroke-width="2.5"/><g stroke="#f1dcc2" stroke-width="1.3" stroke-linecap="round">${Array.from({length:12},(_,i)=>{const a=i/12*6.283;return `<line x1="${f1(284+Math.cos(a)*11)}" y1="${f1(170+Math.sin(a)*11)}" x2="${f1(284+Math.cos(a)*6.5)}" y2="${f1(170+Math.sin(a)*6.5)}"/>`}).join('')}</g></g>
 <path d="M120 300V240Q190 214 250 236T340 228T400 222V300Z" fill="url(#${p}b)"/>
-<g fill="none" stroke="#ffd59a" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"><path${A(' class="pls"')} d="M190 248Q240 236 290 246"/><path${A(' class="pls" style="animation-delay:-1.4s"')} d="M300 240Q350 230 396 236"/><path${A(' class="pls" style="animation-delay:-2.3s"')} d="M230 270Q290 258 350 266"/></g>
+<g fill="none" stroke="#ffd59a" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"><path${A(' class="gst"')} d="M200 247Q232 240 262 245"/><path${A(' class="gst" style="animation-delay:-1.7s"')} d="M318 238Q348 232 378 236"/><path${A(' class="gst" style="animation-delay:-3.3s"')} d="M246 268Q282 261 318 265"/></g>
 <path d="M150 300V272Q230 252 300 266T400 258V300Z" fill="url(#${p}c)"/>
 <g transform="translate(352 230)" fill="#1e0d05"><circle cx="0" cy="-15" r="2.6"/><path d="M-3-12h6l2 12h-10z"/><path d="M5-10l6 10" stroke="#1e0d05" stroke-width="1"/></g>
 <g${A(' class="drift"')}>${sp}</g>`},
@@ -1994,19 +1999,20 @@ const cnt=s=>{let r=0,pr=0,pn=0;for(const b of s.list){const p=PG(b)||0;pn+=p;if
 const pgl=c=>c.pn?`${fp(c.pr)} / ${fp(c.pn)} sayfa`:'';
 
 /* üst bölüm */
+const hk=h=>['off','scr','calm'].filter(c=>h.classList.contains(c)).map(c=>' '+c).join('');
 function hero(ss,s){
  const h=$('#hero');
  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=s?s.h1:'#15171c';
  if(!s){
   const tot=new Set(),rd=new Set();for(const x of ss)for(const b of x.list){tot.add(b.key);if(isR(b))rd.add(b.key)}
-  h.dataset.h='home';h.className='hero top';h.removeAttribute('style');
+  h.dataset.h='home';h.className='hero top'+hk(h);h.removeAttribute('style');
   const hr=new Date().getHours(),gr=hr<5?'İyi geceler':hr<11?'Günaydın':hr<17?'İyi günler':hr<22?'İyi akşamlar':'İyi geceler';
   const dn=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
   h.innerHTML=`<div class="wrap hin"><div class="hm"><div><p class="hk">${gr} · ${esc(dn)}</p><h1>Kitap serilerim</h1><p class="hs"><b id="big">${rd.size} / ${tot.size}</b> kitap okundu</p><p class="hq" id="hq">${quick()}</p></div><span class="tring" id="tring">${donut(ss)}</span></div></div>`;
   return;
  }
  const c=cnt(s);
- h.dataset.h=th(s);h.className='hero';h.setAttribute('style',`--h1:${s.h1};--h2:${s.h2};--ha:${s.ha}`);
+ h.dataset.h=th(s);h.className='hero'+hk(h);h.setAttribute('style',`--h1:${s.h1};--h2:${s.h2};--ha:${s.ha}`);
  TW=true;const a=art(s,'h');TW=false;
  h.innerHTML=a+`<div class="wrap hin"><button class="back" data-go="ozet" aria-label="Özete dön"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Özet</button><p class="hk">${esc(s.by)} · ${s.list.length} kitap</p><h1 class="ht ft">${esc(s.sh)}</h1><div class="hrow"><span class="ring"><svg width="66" height="66" viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="28" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/><circle data-ring="${esc(s.id)}" cx="33" cy="33" r="28" fill="none" stroke="var(--ha)" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="${(175.9*(1-c.p/100)).toFixed(1)}"/></svg><span data-pcts="${esc(s.id)}">%${c.p}</span></span><span class="hnum"><b data-cnt="${esc(s.id)}">${c.r} / ${c.n}</b><span>kitap okundu</span><span class="hpg" data-pgs="${esc(s.id)}">${pgl(c)}</span><span class="done" data-done="${esc(s.id)}"${c.n&&c.r===c.n?'':' hidden'}>Seri tamamlandı</span></span></div>${spines(s)}</div>`;
 }
@@ -2105,14 +2111,21 @@ function view(ss){
  document.body.style.setProperty('--c',s?s.c:'#2457e6');
  PEND=null;
  $('#view').innerHTML=qq?vSearch(ss,qq):s?vSeries(s):vHome(ss);
- if(PEND){const P=PEND;PEND=null;requestAnimationFrame(()=>setTimeout(()=>{const ol=$(`#view ol[data-pend="${P.tok}"]`);if(!ol)return;ol.insertAdjacentHTML('beforeend',P.rows.map(b=>P.gv?gcell(b,P.s):row(b,P.s)).join(''));ol.removeAttribute('data-pend')},0))}
+ if(PEND){const P=PEND;PEND=null;let i=0;
+  /* kalan satırlar 80'er 80'er eklenir: tek seferde eklemek açılış animasyonunu takıltıyordu */
+  const step=()=>{const ol=$(`#view ol[data-pend="${P.tok}"]`);if(!ol)return;ol.insertAdjacentHTML('beforeend',P.rows.slice(i,i+80).map(b=>P.gv?gcell(b,P.s):row(b,P.s)).join(''));i+=80;if(i<P.rows.length)setTimeout(step,24);else ol.removeAttribute('data-pend')};
+  requestAnimationFrame(()=>setTimeout(step,0))}
 }
 function render(){const ss=series(),s=ss.find(x=>x.id===cur());hero(ss,s);tabs(ss,s?s.id:'');view(ss)}
+/* sahne ekranda mı, sayfa kayıyor mu */
+{const H=$('#hero');let st=null;
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{for(const e of es)H.classList.toggle('off',!e.isIntersecting)}).observe(H);
+ addEventListener('scroll',()=>{if(!H.classList.contains('scr'))H.classList.add('scr');clearTimeout(st);st=setTimeout(()=>H.classList.remove('scr'),250)},{passive:true});}
 
 /* tikten sonra yalnızca değişen yerler güncellenir: sayfa kaymaz */
+const rowsOf=key=>$$(`#view li.bk[data-k="${CSS.escape(key)}"]`);
 function refresh(key){
- for(const li of $$('#view li.bk')){
-  if(li.dataset.k!==key)continue;
+ for(const li of rowsOf(key)){
   const f=find(key,li.dataset.s);if(!f)continue;
   const t=document.createElement('template');t.innerHTML=li.classList.contains('gc')?gcell(f[0],f[1]):row(f[0],f[1],li.dataset.tag==='1');const n=t.content.firstElementChild;
   const a=document.activeElement,foc=li.contains(a)?['cv','sc','gck','gcv'].map(c=>a.classList.contains(c)?'.'+c:'').find(Boolean)||'.info':null;
@@ -2123,19 +2136,22 @@ const BUMP=[{transform:'scale(1)'},{transform:'scale(1.2)',offset:.4},{transform
 const kick=(e,k,o)=>{if(!RM.matches&&e&&e.animate)e.animate(k,o)};
 const setT=(e,v)=>{if(e.textContent===v)return;e.textContent=v;kick(e,BUMP,{duration:420,easing:'cubic-bezier(.3,.7,.3,1)'})};
 function patch(){
- const ss=series(),tot=new Set(),rd=new Set();
- for(const s of ss){
-  const c=cnt(s);for(const b of s.list){tot.add(b.key);if(isR(b))rd.add(b.key)}
-  for(const e of $$(`[data-cnt="${s.id}"]`)){e.dataset.cu='';setT(e,c.r+' / '+c.n)}
-  for(const e of $$(`[data-pct="${s.id}"]`))e.style.width=c.p+'%';
-  for(const e of $$(`[data-pcts="${s.id}"]`)){e.dataset.cu='';setT(e,'%'+c.p)}
-  for(const e of $$(`[data-ring="${s.id}"]`))e.setAttribute('stroke-dashoffset',(175.9*(1-c.p/100)).toFixed(1));
-  for(const e of $$(`[data-done="${s.id}"]`))e.hidden=!(c.n&&c.r===c.n);
-  for(const e of $$(`[data-pgs="${s.id}"]`))e.textContent=pgl(c);
-  for(const e of $$(`[data-next="${s.id}"]`))e.textContent=(e.tagName==='B'?'':'sıradaki: ')+(c.nx?c.nx.n+'. '+c.nx.t:'seri bitti');
-  for(const e of $$(`[data-nextbtn="${s.id}"]`))if(c.nx)e.dataset.open=c.nx.key;
+ const ss=series(),tot=new Set(),rd=new Set(),C={};
+ for(const s of ss)for(const b of s.list){tot.add(b.key);if(isR(b))rd.add(b.key)}
+ const cc=id=>{if(!(id in C)){const s=ss.find(x=>x.id===id);C[id]=s?cnt(s):null}return C[id]};
+ /* tek DOM taraması: önce her seri için ayrı ayrı 8 sorgu yapılıyordu */
+ for(const e of $$('[data-cnt],[data-pct],[data-pcts],[data-ring],[data-done],[data-pgs],[data-next],[data-nextbtn]')){
+  const d=e.dataset;let c;
+  if(d.cnt!=null&&(c=cc(d.cnt))){d.cu='';setT(e,c.r+' / '+c.n)}
+  if(d.pct!=null&&(c=cc(d.pct)))e.style.width=c.p+'%';
+  if(d.pcts!=null&&(c=cc(d.pcts))){d.cu='';setT(e,'%'+c.p)}
+  if(d.ring!=null&&(c=cc(d.ring)))e.setAttribute('stroke-dashoffset',(175.9*(1-c.p/100)).toFixed(1));
+  if(d.done!=null&&(c=cc(d.done)))e.hidden=!(c.n&&c.r===c.n);
+  if(d.pgs!=null&&(c=cc(d.pgs)))e.textContent=pgl(c);
+  if(d.next!=null&&(c=cc(d.next)))e.textContent=(e.tagName==='B'?'':'sıradaki: ')+(c.nx?c.nx.n+'. '+c.nx.t:'seri bitti');
+  if(d.nextbtn!=null&&(c=cc(d.nextbtn))&&c.nx)d.open=c.nx.key;
  }
- for(const e of $$('[data-sk]')){const was=e.classList.contains('r'),now=!!(st[e.dataset.sk]&&st[e.dataset.sk].r);e.classList.toggle('r',now);if(now&&!was)kick(e,[{transform:'scaleY(1)'},{transform:'scaleY(1.35)',offset:.4},{transform:'scaleY(1)'}],{duration:600,easing:'ease-out'})}
+ for(const e of $$('[data-sk]')){const was=e.classList.contains('r'),now=!!(st[e.dataset.sk]&&st[e.dataset.sk].r);if(was===now)continue;e.classList.toggle('r',now);if(now)kick(e,[{transform:'scaleY(1)'},{transform:'scaleY(1.35)',offset:.4},{transform:'scaleY(1)'}],{duration:600,easing:'ease-out'})}
  const big=$('#big');if(big){big.dataset.cu='';setT(big,rd.size+' / '+tot.size)}
  const sc=$('#scr');if(sc){const r0=sc.querySelector('.reel'),sl=r0?r0.scrollLeft:0;sc.innerHTML=screen(ss);const r1=sc.querySelector('.reel');if(r1)r1.scrollLeft=sl}
  const tr=$('#tring');if(tr){const tm=document.createElement('span');tm.innerHTML=donut(ss);const na=tm.querySelectorAll('.arc'),oa=tr.querySelectorAll('.arc');if(na.length&&na.length===oa.length){na.forEach((c,i)=>{oa[i].setAttribute('stroke-dasharray',c.getAttribute('stroke-dasharray'));oa[i].setAttribute('stroke-dashoffset',c.getAttribute('stroke-dashoffset'))});const sp=tr.querySelector(':scope>span');sp.dataset.cu='';setT(sp,tm.querySelector(':scope>span').textContent)}else tr.innerHTML=tm.innerHTML}
@@ -2172,7 +2188,7 @@ function toggle(key,sid){
  if(o.r){o.r=false;delete o.d;delete o.t}else{o.r=true;o.t=Date.now();o.o=false;o.l=null}
  try{navigator.vibrate&&navigator.vibrate(o.r?14:6)}catch(e){}
  setSt(key,o);refresh(key);patch();
- for(const li of $$('#view li.bk'))if(li.dataset.k===key){const cv=li.querySelector('.cv,.gck');if(RM.matches){if(o.r)cv.classList.add('pop');continue}li.classList.add('flash');
+ for(const li of rowsOf(key)){const cv=li.querySelector('.cv,.gck');if(RM.matches){if(o.r)cv.classList.add('pop');continue}li.classList.add('flash');
   if(o.r){cv.classList.add('pop');const bu=document.createElement('span');bu.className='burst';bu.innerHTML=[0,1,2,3,4,5,6,7].map(i=>`<i style="--a:${i*45}deg"></i>`).join('');const rp=document.createElement('span');rp.className='rip';cv.append(bu,rp);setTimeout(()=>{bu.remove();rp.remove()},700)}else cv.classList.add('unpop')}
  const fs=f[1],fc=series().find(x=>x.id===fs.id),done=o.r&&fc&&fc.list.every(isR);
  if(done)confetti(fc);
