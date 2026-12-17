@@ -14,7 +14,7 @@
 <title>Kitap serilerim</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="fontcss" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Cinzel:wght@700&family=Cormorant+Garamond:wght@700&family=Exo+2:wght@700&family=IM+Fell+English+SC&family=Inter:wght@400;500;600&family=Josefin+Sans:wght@700&family=Literata:opsz,wght@7..72,700&family=Michroma&family=Orbitron:wght@700&family=Pirata+One&family=Space+Grotesk:wght@700&family=Special+Elite&family=Uncial+Antiqua&display=swap">
+<link id="fontcss" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Bangers&family=Cinzel:wght@700&family=Cormorant+Garamond:wght@700&family=Exo+2:wght@700&family=IM+Fell+English+SC&family=Inter:wght@400;500;600&family=Josefin+Sans:wght@700&family=Literata:opsz,wght@7..72,700&family=Michroma&family=Orbitron:wght@700&family=Pirata+One&family=Space+Grotesk:wght@700&family=Special+Elite&family=Uncial+Antiqua&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#16171a,#ececee);--mute:light-dark(#62656c,#a0a3ab);--line:light-dark(#e6e6ea,#2a2b31);--soft:light-dark(#f3f3f6,#1b1c21);--c:#2457e6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -36,6 +36,8 @@ button{cursor:pointer}
 [data-h=sk] .ft{font-family:'Special Elite','Courier New',monospace;font-weight:400}
 [data-h=hay] .ft{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700}
 [data-h=mk] .ft{font-family:'Josefin Sans',Inter,sans-serif;font-weight:700;letter-spacing:.01em}
+[data-h=cr] .ft{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.05em}
+[data-h=cr] .gt.ft,[data-h=cr] h3.ft{letter-spacing:.03em}
 [data-h=dune] .ft{font-family:Michroma,Inter,sans-serif;font-weight:400;letter-spacing:.04em}
 [data-h=dune] .gt.ft,[data-h=dune] h3.ft{font-size:.9em;letter-spacing:.01em}
 [data-h=x] .ft{font-family:Literata,Georgia,serif;font-weight:700}
@@ -370,6 +372,9 @@ h3.sub{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600;mar
 .blink{transform-box:fill-box;transform-origin:center;animation:blink 5s ease-in-out infinite}
 .led{animation:pulse 1.2s ease-in-out infinite}
 .gst{animation:gust 5s ease-in-out infinite}
+.rays{transform-box:fill-box;transform-origin:center;animation:spin 120s linear infinite}
+.boom{transform-box:fill-box;transform-origin:center;animation:boom 3s ease-in-out infinite}
+@keyframes boom{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.07) rotate(2deg)}}
 @keyframes gust{0%{transform:translateX(-16px);opacity:0}45%{opacity:1}100%{transform:translateX(22px);opacity:0}}
 .neb{transform-box:fill-box;transform-origin:center;animation:glowp 9s ease-in-out infinite}
 .spk{transform-box:fill-box;transform-origin:center;animation:spk 3s ease-in-out infinite}
@@ -796,6 +801,47 @@ const SER=[
 9|Merhametliler|Neil Gaiman|4.58|9.2||||352
 10|Matem|Neil Gaiman|4.51|9.3||||192
 11|Sonsuz Geceler|Neil Gaiman|4.32|8.2||||160
+`},
+{id:'cr',name:'Ünlü Çizgi Romanlar',sh:'Çizgi Roman',c:'#d23a2e',by:'Dünya klasikleri · ilk yayın sırasıyla',pub:'',d:`
+1|Corto Maltese 1: Tuzlu Denizin Şarkısı|Hugo Pratt||||Yapı Kredi Yayınları|1967|168
+2|Incal|Alejandro Jodorowsky, Moebius|4.10|||Gerekli Şeyler|1981|308
+3|Akira 1. Cilt|Katsuhiro Otomo|4.41|||Gerekli Şeyler|1982|364
+4|V for Vendetta (Kompakt Edisyon)|Alan Moore, David Lloyd|4.26|||JBC Yayıncılık|1982|368
+5|Swamp Thing Efsanesi 1. Cilt|Alan Moore|4.24|||İthaki Yayınları|1984|208
+6|Maus: Hayatta Kalanın Öyküsü|Art Spiegelman|4.58|||İletişim Yayınları|1986|303
+7|Batman: Kara Şövalye Dönüyor|Frank Miller|4.26|||JBC Yayıncılık|1986|224
+8|Watchmen|Alan Moore, Dave Gibbons|4.39|||İthaki Yayınları|1986|456
+9|Daredevil: Yeniden Doğuş|Frank Miller, David Mazzucchelli|4.35|||Arkabahçe Yayıncılık|1986|216
+10|Batman: İlk Yıl|Frank Miller, David Mazzucchelli|4.25|||JBC Yayıncılık|1987|144
+11|Batman: Öldüren Şaka|Alan Moore, Brian Bolland|4.35|||JBC Yayıncılık|1988|64
+12|Batman: Arkham Tımarhanesi|Grant Morrison, Dave McKean|4.10|||JBC Yayıncılık|1989|164
+13|The Ghost in the Shell 1. Cilt|Masamune Shirow|4.15|||Gerekli Şeyler|1989|352
+14|Cehennemden Gelen (From Hell)|Alan Moore, Eddie Campbell|4.19|||Flaneur|1989|576
+15|Bone 1: Boneville'den Çıkış|Jeff Smith|4.20|||Marmara Çizgi Yayınları|1991|144
+16|Günah Şehri 1: Buruk Veda|Frank Miller|4.17|||Arkabahçe Yayıncılık|1991|199
+17|Filistin|Joe Sacco|4.26|||İthaki Yayınları|1993|296
+18|Hellboy 1: Yıkım Dölü|Mike Mignola|4.16|||İthaki Yayınları|1994|150
+19|Marvels: Mucizeler|Kurt Busiek, Alex Ross|4.29|||Arkabahçe Yayıncılık|1994|248
+20|Kara Delik|Charles Burns|3.85|||Flaneur|1995|368
+21|Vaiz 1: Teksas Yolları|Garth Ennis, Steve Dillon|4.16|||İthaki Yayınları|1995|224
+22|Kingdom Come|Mark Waid, Alex Ross|4.26|||JBC Yayıncılık|1996|232
+23|Batman: Bitmeyen Cadılar Bayramı|Jeph Loeb, Tim Sale|4.33|||JBC Yayıncılık|1996|376
+24|Uzumaki 1. Cilt|Junji Ito|4.44|||Gerekli Şeyler|1998|208
+25|Olağanüstü Beyefendiler Cemiyeti 1|Alan Moore, Kevin O'Neill|3.95|||Yapı Kredi Yayınları|1999|192
+26|Persepolis|Marjane Satrapi|4.40|||Panama Yayıncılık|2000|352
+27|Blacksad 1: Gölgeler Arasında Bir Yerde|Juan Díaz Canales, Juanjo Guarnido|4.21|||Yapı Kredi Yayınları|2000|52
+28|Y: Son Erkek 1 – Erkeksiz|Brian K. Vaughan, Pia Guerra|4.07|||Çizgi Düşler|2002|128
+29|Batman: Hush|Jeph Loeb, Jim Lee|4.25|||JBC Yayıncılık|2002|320
+30|Blankets: Örtüler|Craig Thompson|4.06|||Baobab Yayınları|2003|592
+31|All-Star Superman|Grant Morrison, Frank Quitely|4.15|||Yapı Kredi Yayınları|2005|304
+32|Cenaze Evi Şenlik Evi|Alison Bechdel|4.07|||Bilgesu Yayıncılık|2006|232
+33|Marvel: İç Savaş|Mark Millar, Steve McNiven|4.10|||Marmara Çizgi Yayınları|2006|212
+34|Bağdat'ın Aslanları|Brian K. Vaughan, Niko Henrichon|3.89|||İthaki Yayınları|2006|136
+35|Kick-Ass|Mark Millar, John Romita Jr.|4.06|||Gerekli Şeyler|2008|200
+36|Wolverine: İhtiyar Logan|Mark Millar, Steve McNiven|4.32|||Gerekli Şeyler|2008|216
+37|Gazze'nin Dipnotları|Joe Sacco|4.36|||İthaki Yayınları|2009|424
+38|Habibi|Craig Thompson|4.03|||Flaneur|2011|672
+39|Saga 1|Brian K. Vaughan, Fiona Staples|4.15|||Marmara Çizgi Yayınları|2012|168
 `},
 {id:'sk',name:'Stephen King',sh:'Stephen King',c:'#4d6382',by:'Romanlar ve öykü kitapları · ilk yayın sırasıyla',ry:1,d:`
 1|Göz|Stephen King|3.99|7.8||Altın Kitaplar|1974|206
@@ -1758,9 +1804,32 @@ const MOV={
 'sk-67':['2020|mini dizi|The Outsider|HBO'],
 'sk-69':['2025|dizi|The Institute|MGM+'],
 'sk-70':['2022|film|Mr. Harrigan\'s Phone|kitaptaki öyküden','2025|film|The Life of Chuck|kitaptaki öyküden'],
+'cr-3':['1988|animasyon film|Akira|Katsuhiro Otomo'],
+'cr-4':['2005|film|V for Vendetta|James McTeigue'],
+'cr-7':['2012|animasyon film|Batman: The Dark Knight Returns|iki bölüm'],
+'cr-8':['2009|film|Watchmen|Zack Snyder','2019|dizi|Watchmen|tek sezon, çizgi romanın devamı'],
+'cr-9':['2025|dizi|Daredevil: Born Again|serbest uyarlama'],
+'cr-10':['2011|animasyon film|Batman: Year One'],
+'cr-11':['2016|animasyon film|Batman: The Killing Joke'],
+'cr-13':['1995|animasyon film|Ghost in the Shell|Mamoru Oshii','2017|film|Ghost in the Shell|Rupert Sanders'],
+'cr-14':['2001|film|From Hell|Hughes kardeşler'],
+'cr-16':['2005|film|Sin City|Frank Miller, Robert Rodriguez'],
+'cr-18':['2004|film|Hellboy|Guillermo del Toro','2019|film|Hellboy|Neil Marshall'],
+'cr-21':['2016|dizi|Preacher|dört sezon'],
+'cr-23':['2021|animasyon film|Batman: The Long Halloween|iki bölüm'],
+'cr-24':['2000|film|Uzumaki|Higuchinsky','2024|mini dizi|Uzumaki|animasyon'],
+'cr-25':['2003|film|The League of Extraordinary Gentlemen'],
+'cr-26':['2007|animasyon film|Persepolis|Marjane Satrapi, Vincent Paronnaud'],
+'cr-28':['2021|dizi|Y: The Last Man|tek sezon'],
+'cr-29':['2019|animasyon film|Batman: Hush'],
+'cr-31':['2011|animasyon film|All-Star Superman'],
+'cr-32':['2013|müzikal|Fun Home|Broadway'],
+'cr-33':['2016|film|Captain America: Civil War|serbest uyarlama'],
+'cr-35':['2010|film|Kick-Ass|Matthew Vaughn'],
+'cr-36':['2017|film|Logan|James Mangold; serbest uyarlama']
 };
 
-const TH={bk:{h1:'#060d2b',h2:'#173590',ha:'#8fb6ff'},kk:{h1:'#0b0304',h2:'#3d0a0f',ha:'#ff5a4e'},vakif:{h1:'#021a1c',h2:'#0a5052',ha:'#6ff0e6'},robot:{h1:'#1a0c03',h2:'#7a3510',ha:'#ffae6b'},gi:{h1:'#0d0522',h2:'#472091',ha:'#cdb0ff'},zc:{h1:'#1c1104',h2:'#6e4a12',ha:'#ffd27a'},tk:{h1:'#07130b',h2:'#2e5228',ha:'#ecd27c'},sm:{h1:'#06050f',h2:'#2b2352',ha:'#d9def5'},sk:{h1:'#07090d',h2:'#2a3444',ha:'#f2c94c'},hay:{h1:'#14060b',h2:'#5c1630',ha:'#f0cf8a'},mk:{h1:'#06141c',h2:'#14506b',ha:'#f5c35b'},dune:{h1:'#1a0b05',h2:'#8a4317',ha:'#f6b866'}};
+const TH={bk:{h1:'#060d2b',h2:'#173590',ha:'#8fb6ff'},kk:{h1:'#0b0304',h2:'#3d0a0f',ha:'#ff5a4e'},vakif:{h1:'#021a1c',h2:'#0a5052',ha:'#6ff0e6'},robot:{h1:'#1a0c03',h2:'#7a3510',ha:'#ffae6b'},gi:{h1:'#0d0522',h2:'#472091',ha:'#cdb0ff'},zc:{h1:'#1c1104',h2:'#6e4a12',ha:'#ffd27a'},tk:{h1:'#07130b',h2:'#2e5228',ha:'#ecd27c'},sm:{h1:'#06050f',h2:'#2b2352',ha:'#d9def5'},sk:{h1:'#07090d',h2:'#2a3444',ha:'#f2c94c'},hay:{h1:'#14060b',h2:'#5c1630',ha:'#f0cf8a'},mk:{h1:'#06141c',h2:'#14506b',ha:'#f5c35b'},dune:{h1:'#1a0b05',h2:'#8a4317',ha:'#f6b866'},cr:{h1:'#1a1030',h2:'#b8282f',ha:'#ffd23f'}};
 const PAL=['#2457e6','#c0262d','#0f8a8c','#cf5f1a','#7b45e0','#a8741a','#d1347f','#3f6212'];
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
@@ -1912,6 +1981,15 @@ return `<defs><radialGradient id="${p}h" cx=".5" cy=".5" r=".5"><stop offset="0"
 <path d="M150 300V272Q230 252 300 266T400 258V300Z" fill="url(#${p}c)"/>
 <g transform="translate(352 230)" fill="#1e0d05"><circle cx="0" cy="-15" r="2.6"/><path d="M-3-12h6l2 12h-10z"/><path d="M5-10l6 10" stroke="#1e0d05" stroke-width="1"/></g>
 <g${A(' class="drift"')}>${sp}</g>`},
+cr:p=>{let w='';for(let i=0;i<18;i++){const a0=i*20*Math.PI/180,a1=(i*20+10)*Math.PI/180;w+=`<path d="M334 126L${f1(334+Math.cos(a0)*330)} ${f1(126+Math.sin(a0)*330)}L${f1(334+Math.cos(a1)*330)} ${f1(126+Math.sin(a1)*330)}Z"/>`}
+const r=rng(23);let st='';for(let i=0;i<28;i++){const a=i/28*6.2832,R=i%2?26:39+r()*6;st+=`${f1(334+Math.cos(a)*R)},${f1(126+Math.sin(a)*R*.86)} `}
+return `<defs><pattern id="${p}d" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="1.5" fill="#ffd23f"/></pattern><radialGradient id="${p}f" cx=".8" cy=".42" r=".45"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="${p}m"><rect width="400" height="300" fill="url(#${p}f)"/></mask></defs>
+<g${A(' class="rays"')} fill="#ffd23f" opacity=".12">${w}</g>
+<rect width="400" height="300" fill="url(#${p}d)" mask="url(#${p}m)" opacity=".3"/>${stars(26,29,1,110)}
+<g transform="rotate(-7 336 209)" opacity=".88"><rect x="282" y="166" width="108" height="86" rx="3" fill="#2a1a3e" stroke="#ffd23f" stroke-opacity=".55" stroke-width="1.5"/><rect x="288" y="172" width="46" height="36" fill="#1b1f3b"/><circle cx="324" cy="181" r="4.5" fill="#ffd23f"/><path d="M288 208v-10h6v-6h5v9h5v-13h7v14h5v-7h6v13z" fill="#0d0f22"/><rect x="338" y="172" width="46" height="36" fill="#b8323a"/><g stroke="#fff" stroke-width="1.3" opacity=".7">${[0,1,2,3,4].map(i=>`<line x1="343" y1="${178+i*5.5}" x2="${362+i%3*7}" y2="${178+i*5.5}"/>`).join('')}</g><rect x="288" y="212" width="96" height="34" fill="#22508a"/><path d="M332 215l-10 16h9l-6 14 19-20h-9l7-10z" fill="#ffd23f" stroke="#0d0f22" stroke-width="1.3"/><g fill="#fff" opacity=".5"><circle cx="360" cy="226" r="1.8"/><circle cx="372" cy="238" r="1.4"/><circle cx="377" cy="220" r="1.2"/></g></g>
+<g stroke="#ffd23f" stroke-width="2" stroke-linecap="round" opacity=".5"><line x1="266" y1="124" x2="284" y2="119"/><line x1="262" y1="136" x2="284" y2="131"/><line x1="268" y1="148" x2="287" y2="142"/></g>
+<g${A(' class="boom"')}><polygon points="${st.trim()}" fill="#ffd23f" stroke="#c22f3a" stroke-width="2.6" stroke-linejoin="round"/><text x="334" y="134" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="22" letter-spacing="1" fill="#c22f3a" transform="rotate(-8 334 126)">GÜM!</text></g>
+<g${A(' class="float" style="animation-duration:5.5s"')}><path d="M326 10h40a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8h-20l-11 10 2-10h-11a8 8 0 0 1-8-8v-14a8 8 0 0 1 8-8z" fill="#fff" stroke="#1a1030" stroke-width="2.2"/><text x="346" y="32" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="17" fill="#1a1030">!?</text></g>`},
 x:p=>`${stars(40,31,1)}<g transform="translate(250 120)">${[[0,150,120,26,'#e9e4da'],[10,124,104,24,'#c8b8a2'],[-6,100,116,24,'#f2efe8'],[6,76,96,24,'#d6cbbb']].map(([x,y,w,h,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x+8}" y="${y+5}" width="${w-16}" height="3" fill="#000" opacity=".15"/>`).join('')}</g>`
 };
 const th=s=>ART[s.id]?s.id:'x';
@@ -1975,6 +2053,7 @@ const MOT={
  sk:[24,'<path d="M6 2L3 10M15 8l-3 8M23 4l-3 8M10 18l-2 6" stroke="#fff" stroke-width="1" stroke-linecap="round"/>'],
  hay:[24,'<rect x="7" y="4" width="10" height="2"/><rect x="7" y="18" width="10" height="2"/><path d="M9 6v12M12 6v12M15 6v12" stroke="#fff" stroke-width="1"/>'],
  mk:[26,'<path d="M3 22a10 10 0 0 1 20 0" fill="none" stroke="#fff" stroke-width="1"/><path d="M13 22V14M13 22L7.5 16.5M13 22l5.5-5.5" stroke="#fff" stroke-width=".7"/>'],
+ cr:[12,'<circle cx="6" cy="6" r="2"/>'],
  dune:[26,'<path d="M0 18q6.5-7 13 0t13 0" fill="none" stroke="#fff" stroke-width="1"/><path d="M0 24q6.5-5 13 0t13 0" fill="none" stroke="#fff" stroke-width=".6"/><circle cx="19" cy="7" r="2.6"/><circle cx="7" cy="5" r="1"/>'],
  x:[20,'<circle cx="5" cy="5" r="1.3"/><circle cx="15" cy="15" r="1.3"/>']
 };
