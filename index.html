@@ -14,7 +14,7 @@
 <title>Kitap serilerim</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="fontcss" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Cinzel:wght@700&family=Cormorant+Garamond:wght@700&family=Exo+2:wght@700&family=IM+Fell+English+SC&family=Inter:wght@400;500;600&family=Josefin+Sans:wght@700&family=Literata:opsz,wght@7..72,700&family=Orbitron:wght@700&family=Pirata+One&family=Space+Grotesk:wght@700&family=Special+Elite&family=Uncial+Antiqua&display=swap">
+<link id="fontcss" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Cinzel:wght@700&family=Cormorant+Garamond:wght@700&family=Exo+2:wght@700&family=IM+Fell+English+SC&family=Inter:wght@400;500;600&family=Josefin+Sans:wght@700&family=Literata:opsz,wght@7..72,700&family=Michroma&family=Orbitron:wght@700&family=Pirata+One&family=Space+Grotesk:wght@700&family=Special+Elite&family=Uncial+Antiqua&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#16171a,#ececee);--mute:light-dark(#62656c,#a0a3ab);--line:light-dark(#e6e6ea,#2a2b31);--soft:light-dark(#f3f3f6,#1b1c21);--c:#2457e6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -36,6 +36,8 @@ button{cursor:pointer}
 [data-h=sk] .ft{font-family:'Special Elite','Courier New',monospace;font-weight:400}
 [data-h=hay] .ft{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700}
 [data-h=mk] .ft{font-family:'Josefin Sans',Inter,sans-serif;font-weight:700;letter-spacing:.01em}
+[data-h=dune] .ft{font-family:Michroma,Inter,sans-serif;font-weight:400;letter-spacing:.04em}
+[data-h=dune] .gt.ft,[data-h=dune] h3.ft{font-size:.9em;letter-spacing:.01em}
 [data-h=x] .ft{font-family:Literata,Georgia,serif;font-weight:700}
 @keyframes tw{50%{opacity:.12}}
 .tw{animation:tw 3.4s ease-in-out infinite}
@@ -738,6 +740,13 @@ const SER=[
 1|Toz Gibi Yıldızlar|Isaac Asimov|3.73|8.4||||272
 2|Uzay Akımları|Isaac Asimov|3.85|8.3||||272
 3|Gökteki Çakıl Taşı|Isaac Asimov|3.90|8.6||||280`},
+{id:'dune',name:'Frank Herbert · Dune',sh:'Dune',c:'#a9502a',by:'Frank Herbert · Bilimkurgu Klasikleri ile bağlı',pub:'İthaki Yayınları',d:`
+1|Dune|Frank Herbert|4.29|9.2|bk-1|||712
+2|Dune Mesihi|Frank Herbert|3.90|8.6|bk-7|||296
+3|Dune Çocukları|Frank Herbert|3.95|8.7|bk-16|||553
+4|Dune Tanrı İmparatoru|Frank Herbert|3.88|8.3|bk-26|||512
+5|Dune Sapkınları|Frank Herbert|3.84|8.2|bk-57|||632
+6|Dune Rahibeler Meclisi|Frank Herbert|3.85|8.2|bk-59|||544`},
 {id:'zc',name:'Zaman Çarkı',sh:'Zaman Çarkı',c:'#a8741a',by:'Robert Jordan · son üç kitap Brandon Sanderson ile',d:`
 0|Yeni Bahar|Robert Jordan|4.07|8.9||||304
 1|Dünyanın Gözü|Robert Jordan|4.19|9.0||||712
@@ -863,752 +872,752 @@ const SER=[
 76|Never Flinch|Stephen King|3.79||||2025|448o
 `},
 {id:'hay',name:'İş Bankası · Hasan Âli Yücel Klasikleri',sh:'Hasan Âli Yücel Klasikleri',c:'#8e2649',by:'İş Bankası Kültür Yayınları · dizi sırasıyla',pub:'İş Bankası Kültür Yayınları',d:`
-1|Gurur ve Önyargı|Jane Austen|4.30|||||
-2|Geceye Övgüler|Novalis||||||
-3|Mutlu Prens – Bütün Masallar, Bütün Öyküler|Oscar Wilde||||||
-4|Seçme Masallar|Hans Christian Andersen|4.05|||||
-5|Kerem ile Aslı|Anonim||||||
-6|Yürek Burgusu|Henry James|3.37|||||
-7|Duino Ağıtları|Rainer Maria Rilke|4.39|||||
-8|Modeste Mignon|Honoré de Balzac|3.72|||||
-9|Kanlı Düğün|Federico García Lorca|3.90|||||
-10|Hüsn ü Aşk|Şeyh Galib||||||
-11|Yarat Ey Sanatçı – Şiirler, Roma Ağıtları, Akhilleus|Johann Wolfgang von Goethe|3.82|||||
-12|Gorgias|Platon|3.94|||||
-13|Dedektif Auguste Dupin Öyküleri|Edgar Allan Poe||||||
-14|Ermiş Antonius ve Şeytan|Gustave Flaubert||||||
-15|Yerleşik Düşünceler Sözlüğü|Gustave Flaubert|3.74|||||
-16|Paris Sıkıntısı|Charles Baudelaire|4.22|||||
-17|Yergiler – Saturae|Iuvenalis|3.89|||||
-18|Yunus Emre – Hayatı ve Bütün Şiirleri|Abdülbaki Gölpınarlı|4.37|||||
-19|Seçme Şiirler|Emily Dickinson|4.18|||||
-20|Kamelyalı Kadın|Alexandre Dumas Fils|4.05|||||
-21|Dörtlükler|Ömer Hayyam|4.16|||||
-22|Yaşam Bilgeliği Üzerine Aforizmalar|Arthur Schopenhauer|4.05|||||
-23|Denemeler|Montaigne||||||
-24|Devlet|Platon||||||
-25|Gargantua|Rabelais||||||
-26|Oblomov|İvan Gonçarov|4.15|||||
-27|Utopia|Thomas More|3.55|||||
-28|Tarih|Herodotos|4.01|||||
-29|Kaygı Kavramı|Søren Kierkegaard||||||
-30|Şölen – Dostluk|Platon|4.11|||||
-31|Yüzbaşının Kızı|Aleksandr Puşkin|4.22|||||
-32|Seviyordum Sizi|Aleksandr Puşkin|4.05|||||
-33|Madame Bovary|Gustave Flaubert|3.72|||||
-34|Babalar ve Oğullar|İvan Turgenyev|4.01|||||
-35|Köpeğiyle Dolaşan Kadın|Anton Çehov||||||
-36|Büyük Oyunlar – İvanov, Orman Cini, Vanya Dayı, Martı, Üç Kızkardeş, Vişne Bahçesi|Anton Çehov|4.28|||||
-37|Cimri|Molière|3.56|||||
-38|Macbeth|William Shakespeare|3.89|||||
-39|Antonius ve Kleopatra|William Shakespeare|3.71|||||
-40|Dikanka Yakınlarında Bir Çiftlikte Akşam Toplantıları|Nikolay Gogol||||||
-41|Hitopadeşa – Yararlı Eğitim|Narayana||||||
-42|Mantık al-Tayr|Feridüddin Attar||||||
-43|Hagakure: Saklı Yapraklar|Tsunetomo Yamamoto||||||
-44|Eşekarıları, Kadınlar Savaşı ve Diğer Oyunlar|Aristophanes|4.17|||||
-45|Suç ve Ceza|Fyodor Dostoyevski|4.29|||||
-46|Sis|Miguel de Unamuno|4.06|||||
-47|İki Oyun – Brand, Peer Gynt|Henrik İbsen||||||
-48|Bir Delinin Anı Defteri, Palto, Burun – Petersburg Öyküleri ve Fayton|Nikolay Gogol|4.06|||||
-49|Toplum Sözleşmesi|Jean-Jacques Rousseau||||||
-50|Milletlerin Zenginliği|Adam Smith||||||
-51|Masallar|La Fontaine|4.02|||||
-52|Guliver'in Gezileri|Jonathan Swift|3.59|||||
-53|Ursule Mirouët|Honoré de Balzac|3.68|||||
-54|Rubailer|Mevlana|3.61|||||
-55|Medea|Seneca|4.04|||||
-56|Julius Caesar|William Shakespeare|3.72|||||
-57|Bilimler ve Sanatlar Üzerine Söylev|Jean-Jacques Rousseau|3.54|||||
-58|Kadın Haklarının Gerekçelendirilmesi|Mary Wollstonecraft||||||
-59|Kısa Romanlar, Uzun Öyküler|Henry James||||||
-60|Hophopname (Seçmeler)|Mirze Elekber Sabir||||||
-61|Karamazov Kardeşler|Fyodor Dostoyevski|4.40|||||
-62|Toprak Arabacık (Mriççhakatika)|Şudraka|3.49|||||
-63|Dillerin Kökeni Üstüne Deneme|Jean-Jacques Rousseau||||||
-64|Aktörlük Üzerine Aykırı Düşünceler|Denis Diderot||||||
-65|Yaşamının Son Yıllarında Goethe ile Konuşmalar|Johann Peter Eckermann|4.26|||||
-66|Phaedra|Seneca|3.76|||||
-67|Abel Sanchez – Tula Teyze|Miguel de Unamuno|3.68|||||
-68|Pericles|William Shakespeare|3.47|||||
-69|Sanat Nedir|Lev Tolstoy|3.74|||||
-70|III. Richard|William Shakespeare|3.90|||||
-71|Divan-ı Kebir|Mevlana||||||
-72|Bir İngiliz Afyon Tiryakisinin İtirafları|Thomas De Quincey||||||
-73|Atinalı Timon|William Shakespeare|3.46|||||
-74|Akıl ve Tutku|Jane Austen|4.09|||||
-75|Illuminations|Arthur Rimbaud||||||
-76|Yüce Sultan|Miguel de Cervantes|3.06|||||
-77|Siyasal İktisadın ve Vergilendirmenin İlkeleri|David Ricardo|3.81|||||
-78|Hamlet|William Shakespeare|4.03|||||
-79|Ezilenler|Fyodor Dostoyevski|4.25|||||
-80|Binbir Hayalet|Alexandre Dumas||||||
-81|Evde Kalmış Kız|Honoré de Balzac|3.32|||||
-82|Kum Adam – Seçme Masallar|E. T. A. Hoffmann||||||
-83|Hükümdar|Niccolò Machiavelli|3.84|||||
-84|Seçme Öyküler|Mark Twain|4.07|||||
-85|Hacı Murat|Lev Tolstoy|3.85|||||
-86|İki Büyük Dünya Sistemi Hakkında Diyalog|Galileo Galilei||||||
-87|Ölüler Evinden Anılar|Fyodor Dostoyevski|4.05|||||
-88|Seçme Aforizmalar|Francis Bacon|3.52|||||
-89|Masumiyet ve Tecrübe Şarkıları|William Blake||||||
-90|Yeraltından Notlar|Fyodor Dostoyevski|4.16|||||
-91|Bizans'ın Gizli Tarihi|Prokopios|3.83|||||
-92|Othello|William Shakespeare|3.89|||||
-93|IV. Haçlı Seferi Kronikleri|Villehardouin ve Valenciennes||||||
-94|Upanişadlar|Anonim|4.26|||||
-95|Galib Divanı|Mirza Esedullah Han Galib||||||
-96|Alçakgönüllü Bir Öneri|Jonathan Swift||||||
-97|Fragmanlar|Sappho||||||
-98|Kuru Gürültü|William Shakespeare|4.06|||||
-99|Mahşerin Dört Atlısı|Vicente Blasco Ibáñez||||||
-100|Güvercinin Kanatları|Henry James||||||
-101|Gezgin Satıcı|Guy de Maupassant||||||
-102|Troialı Kadınlar|Seneca|3.98|||||
-103|Bir Havva Kızı|Honoré de Balzac|3.58|||||
-104|Kral Lear|William Shakespeare|3.91|||||
-105|Murasaki Shikibu'nun Günlüğü|Murasaki Shikibu||||||
-106|Emile|Jean-Jacques Rousseau||||||
-107|Üç Silahşör|Alexandre Dumas|4.10|||||
-108|Rudin – İlk Aşk – İlkbahar Selleri|İvan Turgenyev|3.92|||||
-109|Sivastopol|Lev Tolstoy|3.85|||||
-110|Yaşamımdan Şiir ve Hakikat|Johann Wolfgang von Goethe|3.82|||||
-111|Diriliş|Lev Tolstoy|4.17|||||
-112|Suyu Bulandıran Kız|Honoré de Balzac|4.00|||||
-113|Pazartesi Hikâyeleri|Alphonse Daudet|3.51|||||
-114|Soneler|William Shakespeare|4.25|||||
-115|Katıksız Mutluluk – Bütün Öyküler|Katherine Mansfield||||||
-116|Bütün Fragmanlar|Ephesoslu Hipponaks||||||
-117|Ecce Homo|Friedrich Nietzsche||||||
-118|Müfettiş|Nikolay Gogol|3.95|||||
-119|Siyasetname|Nizamülmülk|3.92|||||
-120|Tılsımlı Deri|Honoré de Balzac|3.67|||||
-121|Stepançikovo Köyü|Fyodor Dostoyevski|3.83|||||
-122|Thérèse ve Laurent|George Sand|3.58|||||
-123|Romeo ve Juliet|William Shakespeare|3.74|||||
-124|Tragedyanın Doğuşu|Friedrich Nietzsche|3.98|||||
-125|Aşk Sanatı|Ovidius||||||
-126|Mülkiyet Nedir?|Pierre-Joseph Proudhon||||||
-127|Pierrette|Honoré de Balzac|3.80|||||
-128|Kafkas Tutsağı|Lev Tolstoy|3.64|||||
-129|Göksel Kürelerin Devinimleri Üzerine|Nicolaus Copernicus|4.09|||||
-130|Taras Bulba ve Mirgorod Öyküleri|Nikolay Gogol|4.12|||||
-131|On İkinci Gece|William Shakespeare|3.96|||||
-132|Sapho|Alphonse Daudet|3.57|||||
-133|Öteki|Fyodor Dostoyevski|3.67|||||
-134|Putların Alacakaranlığı|Friedrich Nietzsche|3.95|||||
-135|Germinal|Émile Zola|4.21|||||
-136|Kitlelerin Ayaklanması|José Ortega y Gasset|4.03|||||
-137|Bakkhalar|Euripides|3.95|||||
-138|Yeter ki Sonu İyi Bitsin|William Shakespeare|3.59|||||
-139|Ölü Canlar|Nikolay Gogol|3.97|||||
-140|Lykurgos'un Hayatı|Plutarkhos||||||
-141|Yanlışlıklar Komedyası|William Shakespeare|3.72|||||
-142|Düello – Bütün Öyküler|Heinrich von Kleist||||||
-143|Olmedo Şövalyesi|Lope de Vega||||||
-144|Ev Sahibesi|Fyodor Dostoyevski|3.28|||||
-145|Kral John'un Yaşamı ve Ölümü|William Shakespeare|3.36|||||
-146|Louis Lambert|Honoré de Balzac|3.41|||||
-147|Gülşen-i Râz|Mahmud-ı Şebüsteri|4.18|||||
-148|Kadınlar Mektebi|Molière|3.62|||||
-149|Bütün Şiirleri – Veronalı Catullus'un Kitabı|Catullus||||||
-150|Masal Irmaklarının Okyanusu|Somadeva|4.00|||||
-151|Hafız Divanı|Hafız-ı Şirazi|4.65|||||
-152|Yakarıcılar|Euripides|3.54|||||
-153|Cardenio|William Shakespeare, John Fletcher|3.47|||||
-154|George Dandin|Molière|3.20|||||
-155|Genç Werther'in Acıları|Johann Wolfgang von Goethe|3.70|||||
-156|Böyle Söyledi Zerdüşt|Friedrich Nietzsche||||||
-157|Kısasa Kısas|William Shakespeare|3.68|||||
-158|Sistem Olarak Tarih|José Ortega y Gasset|4.09|||||
-159|Hayat Bir Rüyadır|Calderón de la Barca||||||
-160|Dionysos Dithyrambosları|Friedrich Nietzsche||||||
-161|Anna Karenina|Lev Tolstoy|4.11|||||
-162|Güzel Dost|Guy de Maupassant||||||
-163|Resos|Euripides|3.27|||||
-164|Kral Oidipus|Sophokles||||||
-165|Budala|Fyodor Dostoyevski|4.21|||||
-166|Kral VIII. Henry|William Shakespeare|3.49|||||
-167|Körler Üzerine Mektup – Sağır ve Dilsizler Üzerine Mektup|Denis Diderot||||||
-168|Akıl Çağı|Thomas Paine||||||
-169|Venedik Taciri|William Shakespeare|3.77|||||
-170|Silas Marner|George Eliot|3.70|||||
-171|Mutlak Peşinde|Honoré de Balzac|3.79|||||
-172|Bir Yaz Gecesi Rüyası|William Shakespeare|3.94|||||
-173|Marianne'ın Kalbi|Alfred de Musset|3.41|||||
-174|Ecinniler|Fyodor Dostoyevski|4.31|||||
-175|Boris Godunov|Aleksandr Puşkin||||||
-176|Hırçın Kız|William Shakespeare|3.73|||||
-177|Duman|İvan Turgenyev||||||
-178|Elektra|Sophokles|3.83|||||
-179|Northanger Manastırı|Jane Austen|3.85|||||
-180|Robinson Crusoe|Daniel Defoe|3.68|||||
-181|İki Soylu Akraba|William Shakespeare|3.43|||||
-182|Sokrates'in Savunması|Platon|4.19|||||
-183|İnsan Neyle Yaşar?|Lev Tolstoy|3.97|||||
-184|Evlenme – Kumarbazlar|Nikolay Gogol|3.87|||||
-185-1|İnsanca Pek İnsanca 1|Friedrich Nietzsche||||||
-185-2|İnsanca Pek İnsanca 2 – Karışık Kanılar ve Özdeyişler|Friedrich Nietzsche||||||
-185-3|İnsanca Pek İnsanca 2 – Gezgin ve Gölgesi|Friedrich Nietzsche||||||
-186|Ayı|Anton Çehov||||||
-187|Para Üzerine Bir İnceleme|John Maynard Keynes|3.54|||||
-188|Joseph Andrews|Henry Fielding||||||
-189|Profesör|Charlotte Brontë|3.54|||||
-190|Malavika ve Agnimitra|Kalidasa|3.66|||||
-191|Nasıl Hoşunuza Giderse|William Shakespeare|3.81|||||
-192|Zincire Vurulmuş Prometheus|Aiskhylos|3.94|||||
-193|Cyrano de Bergerac|Edmond Rostand||||||
-194|Yaşama Sevinci|Émile Zola|3.90|||||
-195|Kumarbaz|Fyodor Dostoyevski|3.91|||||
-196|Felsefe Parçaları ya da Bir Parça Felsefe|Søren Kierkegaard||||||
-197|Yükümlülükler Üzerine|Cicero|3.96|||||
-198|Rameau'nun Yeğeni|Denis Diderot|3.47|||||
-199|Kral V. Henry|William Shakespeare|3.84|||||
-200|Kreutzer Sonat|Lev Tolstoy|3.85|||||
-201|Baştan Çıkarıcının Günlüğü|Søren Kierkegaard||||||
-202|Masallar – Bütün Ezop Masalları|Aisopos|4.05|||||
-203|Cymbeline|William Shakespeare|3.61|||||
-204|Atinalıların Devleti|Aristoteles|3.81|||||
-205|Bir İdam Mahkûmunun Son Günü|Victor Hugo||||||
-206|Felsefe Konuşmaları|Denis Diderot||||||
-207|Veronalı İki Soylu Delikanlı|William Shakespeare|3.39|||||
-208|İnsandan Kaçan|Molière|3.76|||||
-209|Üç Ölüm|Lev Tolstoy|3.35|||||
-210|Kırmızı ve Siyah|Stendhal||||||
-211|İlahiname|Feridüddin Attar||||||
-212|Kaderci Jacques ve Efendisi|Denis Diderot||||||
-213|Notre Dame'ın Kamburu|Victor Hugo|4.03|||||
-214|Coriolanus'un Tragedyası|William Shakespeare|3.73|||||
-215|Medea|Euripides|3.96|||||
-216|Troilus ve Cressida|William Shakespeare|3.42|||||
-217|Gülme|Henri Bergson||||||
-218|Kış Masalı|William Shakespeare|3.71|||||
-219|İlyada|Homeros|3.94|||||
-220|Odysseia|Homeros|3.86|||||
-221|Kral IV. Henry – I|William Shakespeare|3.80|||||
-222|Kral IV. Henry – II|William Shakespeare|3.80|||||
-223|İvan İlyiç'in Ölümü|Lev Tolstoy|4.14|||||
-224|Aşkın Emeği Boşuna|William Shakespeare|3.52|||||
-225|Aşk ve Anlatı Şiirleri|William Shakespeare||||||
-226|Sevgililer|Carlo Goldoni|3.44|||||
-227|Beyaz Geceler|Fyodor Dostoyevski|4.05|||||
-228|Antigone|Sophokles|3.69|||||
-229|Titus Andronicus|William Shakespeare|3.67|||||
-230|Çocukluk|Lev Tolstoy|3.83|||||
-231|Hançer – Seçme Şiir ve Manzumeler|Mihail Lermontov||||||
-232|Trakhisli Kadınlar|Sophokles|3.85|||||
-233|II. Richard|William Shakespeare|3.78|||||
-234|Savaş Sanatı|Sun Tzu|3.94|||||
-235|Kral VI. Henry – I|William Shakespeare|3.62|||||
-236|Kral VI. Henry – II|William Shakespeare|3.62|||||
-237|Kral VI. Henry – III|William Shakespeare|3.62|||||
-238|Alman Göçmenlerin Sohbetleri|Johann Wolfgang von Goethe|3.31|||||
-239|Windsor'un Şen Kadınları|William Shakespeare|3.55|||||
-240|Gılgamış Destanı|Anonim||||||
-241|Özel Günceler – Apaçık Yüreğim|Charles Baudelaire|3.59|||||
-242|Fırtına|William Shakespeare|3.78|||||
-243|Şam Tarihine Zeyl|İbnü'l-Kalanisi||||||
-244|Kutadgu Bilig|Yusuf Has Hacib||||||
-245|İlkgençlik|Lev Tolstoy|3.84|||||
-246|Philoktetes|Sophokles|3.91|||||
-247|Seyir Defteri|Kristof Kolomb|3.46|||||
-248|Lokantacı Kadın|Carlo Goldoni||||||
-249|Theseus – Romulus|Plutarkhos||||||
-250|Sefiller (2 cilt)|Victor Hugo|4.22|||||
-251|İskender – Sezar|Plutarkhos||||||
-252|İran Mektupları|Montesquieu||||||
-253|Kötülük Çiçekleri|Charles Baudelaire||||||
-254|Ham Toprak|İvan Turgenyev||||||
-255|Gençlik|Lev Tolstoy|3.67|||||
-256|Anabasis – On Binler'in Dönüşü|Ksenophon|4.11|||||
-257|Lorenzaccio|Alfred de Musset|3.63|||||
-258|Nana|Émile Zola||||||
-259|Aias|Sophokles|3.91|||||
-260|Divan|Baki||||||
-261|David Strauss, İtirafçı ve Yazar – Zamana Aykırı Bakışlar 1|Friedrich Nietzsche||||||
-262|Tarihin Yaşam İçin Yararı ve Sakıncası – Zamana Aykırı Bakışlar 2|Friedrich Nietzsche|4.02|||||
-263|Eğitici Olarak Schopenhauer – Zamana Aykırı Bakışlar 3|Friedrich Nietzsche||||||
-264|Richard Wagner Bayreuth'ta – Zamana Aykırı Bakışlar 4|Friedrich Nietzsche|3.32|||||
-265|Şamdancı|Alfred de Musset|3.71|||||
-266|Cennetin Anahtarları – Seçme Şiirler|Michelangelo||||||
-267|Rahibe|Denis Diderot|3.76|||||
-268|Atebetü'l-Hakayık|Edib Ahmed Yükneki||||||
-269|Başkanın Ziyafeti – Parasızlık – Bekâr|İvan Turgenyev||||||
-270|Poetika – Şiir Sanatı Üstüne|Aristoteles|3.83|||||
-271|Aforizmalar|Hippokrates|3.30|||||
-272|Şarkılar|Giacomo Leopardi|4.38|||||
-273|Mimoslar|Herodas|3.23|||||
-274|Hastalık Hastası|Molière|3.63|||||
-275|Tao Te Ching|Laozi|4.28|||||
-276|Babil Yaratılış Destanı – Enuma Eliş|Anonim|3.82|||||
-277|Frankenstein ya da Modern Prometheus|Mary Shelley||||||
-278|Deliliğe Övgü|Erasmus||||||
-279|Sainte-Hermine Şövalyesi|Alexandre Dumas|3.65|||||
-280|Oidipus Kolonos'ta|Sophokles|3.75|||||
-281|Siyah Lale|Alexandre Dumas|3.86|||||
-282|Siyah İnci|Anna Sewell|4.01|||||
-283|Paris'te Katliam|Christopher Marlowe|3.08|||||
-284|İyinin ve Kötünün Ötesinde|Friedrich Nietzsche||||||
-285|Kartaca Kraliçesi Dido|Christopher Marlowe|3.45|||||
-286|Theogonia – İşler ve Günler|Hesiodos|3.75|||||
-287|Ars Poetica – Şiir Sanatı|Horatius||||||
-288|Çifte İhanet ya da Dertli Âşıklar|William Shakespeare|3.24|||||
-289|Kibarlık Budalası|Molière|3.71|||||
-290|Şiirler – Bütün Fragmanlar|Semonides ve Altı İambos Şairi|2.98|||||
-291|Veba Yılı Günlüğü|Daniel Defoe|3.55|||||
-292|Önemsiz Bir Kadın|Oscar Wilde|3.87|||||
-293|Efendi ile Uşağı|Lev Tolstoy|3.99|||||
-294|Vadideki Zambak|Honoré de Balzac|3.72|||||
-295|Maltalı Yahudi|Christopher Marlowe|3.58|||||
-296|Kâtip Bartleby|Herman Melville|3.93|||||
-297|Yasalar Üzerine|Cicero|3.43|||||
-298|Matmazel de Scudéry|E. T. A. Hoffmann|3.29|||||
-299|Sümer Kral Destanları – Enmerkar, Lugalbanda|Anonim|3.63|||||
-300|Savaş ve Barış (2 cilt)|Lev Tolstoy|4.17|||||
-301|Demosthenes – Cicero|Plutarkhos||||||
-302|İdeal Devlet|Farabi|3.52|||||
-303|II. Edward|Christopher Marlowe|3.67|||||
-304|Kanunların Ruhu Üzerine|Montesquieu|3.98|||||
-305|Yaşlı Cato veya Yaşlılık Üzerine|Cicero|3.95|||||
-306|Parma Manastırı|Stendhal|3.79|||||
-307|Değirmenimden Mektuplar|Alphonse Daudet||||||
-308|İphigenia Aulis'te|Euripides|4.02|||||
-309|İphigenia Tauris'te|Euripides|3.95|||||
-310|Düşünceler|Blaise Pascal||||||
-311|Almanya Üzerine|Madame de Staël|3.62|||||
-312|Bilgeliğin Sarsılmazlığı Üzerine – İnziva Üzerine|Seneca|3.90|||||
-313|İnsanın Anlama Yetisi Üzerine Bir Soruşturma|David Hume||||||
-314|Denemeler – Güvenilir Öğütler ya da Meselelerin Özü|Francis Bacon||||||
-315|Babil Hemeroloji Serisi – Uğurlu ve Uğursuz Günler Takvimi|Anonim||||||
-316|Otranto Şatosu|Horace Walpole|3.20|||||
-317|Avcının Notları|İvan Turgenyev||||||
-318|Sarrasine|Honoré de Balzac||||||
-319|Mutluluğun Kazanılması|Farabi||||||
-320|Doksan Beş Tez|Martin Luther||||||
-321|Pantagruel|Rabelais||||||
-322|Kritovulos Tarihi (1451-1467)|Kritovulos||||||
-323|Büyük Timurlenk I-II|Christopher Marlowe|3.62|||||
-324|İskendername|Ahmedi||||||
-325|Kendime Düşünceler|Marcus Aurelius|4.27|||||
-326|Dostluk Üzerine|Cicero||||||
-327|Dede Korkut Hikâyeleri|Anonim|3.91|||||
-328|Plutos (Servet)|Aristophanes|3.58|||||
-329|Hayvanlaşan İnsan|Émile Zola||||||
-330|Rigveda|Anonim||||||
-331|Yaşlı Denizcinin Ezgisi|Samuel Taylor Coleridge||||||
-332|Monte Kristo Kontu|Alexandre Dumas|4.54|||||
-333|Kazaklar|Lev Tolstoy||||||
-334|Dorian Gray'in Portresi|Oscar Wilde|4.13|||||
-335|Klara Miliç|İvan Turgenyev||||||
-336|Argonautika|Rodoslu Apollonios|3.82|||||
-337|Carmilla|Sheridan Le Fanu||||||
-338|Mutlu Yaşam Üzerine – Yaşamın Kısalığı Üzerine|Seneca||||||
-339|Ailenin, Devletin ve Özel Mülkiyetin Kökeni|Friedrich Engels||||||
-340|Karabasan Manastırı|Thomas Love Peacock||||||
-341|Amphitryon|Heinrich von Kleist|3.52|||||
-342|Eugénie Grandet|Honoré de Balzac||||||
-343|Çimen Yaprakları|Walt Whitman||||||
-344|Romalıların Yücelik ve Çöküşünün Nedenleri Üzerine Düşünceler|Montesquieu||||||
-345|Sevilla Berberi|Beaumarchais||||||
-346|Pragmatizm|William James||||||
-347|Andromakhe|Euripides|3.81|||||
-348|İlimlerin Sayımı|Farabi||||||
-349|Danton'un Ölümü|Georg Büchner||||||
-350|Gılgamış Hikâyeleri|Anonim|3.53|||||
-351|Kadın Mebuslar|Aristophanes||||||
-352|Pyrrhonculuğun Esasları|Sextus Empiricus||||||
-353|Goriot Baba|Honoré de Balzac|3.85|||||
-354|Düzyazı Fabllar|Gotthold Ephraim Lessing||||||
-355|Enkheiridion|Epiktetos||||||
-356|Dhammapada|Anonim|3.86|||||
-357|Sadık veya Kader|Voltaire|3.70|||||
-358|Phaidros|Platon||||||
-359|Figaro'nun Düğünü|Beaumarchais||||||
-360|Âşık Şeytan|Jacques Cazotte|3.39|||||
-361|Deniz İşçileri|Victor Hugo|4.05|||||
-362|Suttanipata|Anonim||||||
-363|Sağduyu|Thomas Paine||||||
-364|Paul ile Virginie|Bernardin de Saint-Pierre||||||
-365|Judith|Friedrich Hebbel||||||
-366|Atomcu Felsefe Fragmanları|Leukippos, Demokritos||||||
-367|Monadoloji|Gottfried Wilhelm Leibniz||||||
-368|David Copperfield|Charles Dickens|4.05|||||
-369|Retorik|Aristoteles||||||
-370|İki Kıyının Avaresi|Guillaume Apollinaire||||||
-371|Fragmanlar|Herakleitos||||||
-372|Tembellik Hakkı|Paul Lafargue||||||
-373|Papağanın Yetmiş Masalı – Sukasaptati|Anonim||||||
-374|İki Şehrin Hikâyesi|Charles Dickens||||||
-375|Yöntem Üzerine Konuşma|René Descartes||||||
-376|Kyklops|Euripides|3.57|||||
-377|Safdil|Voltaire||||||
-378|Şeytan – Peder Sergi|Lev Tolstoy||||||
-379|Ruhun Tutkuları|René Descartes||||||
-380|Suvarnabhasa Sutra – Altın Işık Sutrası|Anonim||||||
-381|El Cid|Pierre Corneille|3.59|||||
-382|Emma|Jane Austen||||||
-383|Kinik Felsefe Fragmanları|Diogenes, Antisthenes||||||
-384|Çimen Yaprakları – II|Walt Whitman||||||
-385|Wilhelm Tell|Friedrich Schiller|3.23|||||
-386|Aile Mutluluğu|Lev Tolstoy||||||
-387|İktisat Üzerine – Oikonomikos|Ksenophon||||||
-388|Zhuangzi Metinleri|Zhuangzi||||||
-389|Cahil Filozof|Voltaire||||||
-390|Bir Noel Şarkısı|Charles Dickens||||||
-391|En Kadim ve Modern Felsefenin İlkeleri|Anne Conway||||||
-392|Totem ve Tabu|Sigmund Freud||||||
-393|Küçük Hans|Sigmund Freud||||||
-394|Kader Üzerine|Cicero||||||
-395|Orestes|Euripides|3.93|||||
-396|Bodhiçaryavatara – Aydınlanma Yoluna Giriş|Şantideva||||||
-397|Kaptan Singleton|Daniel Defoe||||||
-398|Féder ya da Paragöz Koca|Stendhal||||||
-399|Konuşmalar|Konfüçyüs||||||
-400|Mektuplar|Tyanalı Apollonios||||||
-401|Köleler Adası|Pierre de Marivaux|3.17|||||
-402|Carmen|Prosper Mérimée||||||
-403|Vesîletü'n-Necât – Mevlid|Süleyman Çelebi||||||
-404|Büyük Umutlar|Charles Dickens||||||
-405|Tarasconlu Tartarin|Alphonse Daudet||||||
-406|Tipi – Seçme Öyküler ve Masallar|Lev Tolstoy||||||
-407|Herakles|Euripides|3.87|||||
-408|Bouvard ile Pécuchet|Gustave Flaubert||||||
-409|İrade Eğitimi|Jules Payot||||||
-410|Hakiki Hikâyeler|Loukianos||||||
-411|Katledilen Şair|Guillaume Apollinaire||||||
-412|Hakikatin Anlamı|William James||||||
-413|İkna Sanatı|Guiguzi||||||
-414|Otobiyografi|John Stuart Mill||||||
-415|Hayy bin Yakzan|İbn Tufeyl||||||
-416|Köyde Bir Ay|İvan Turgenyev|3.74|||||
-417|Filozof Yaşamlarının Satışı – Dirilen Ölüler veya Balıkçı|Loukianos||||||
-418|Moby Dick ya da Balina|Herman Melville||||||
-419|Fuenteovejuna|Lope de Vega|3.56|||||
-420|Heraklesoğulları|Euripides|3.26|||||
-421|Dora|Sigmund Freud||||||
-422|Faust – Asya|İvan Turgenyev||||||
-423|Brutus ile Mektuplaşmalar|Cicero||||||
-424|Nasıl Ölünür|Émile Zola||||||
-425|Nişanlıya Mektuplar 1820-1822|Victor Hugo||||||
-426|Protagoras|Platon||||||
-427|Thesmophoria Kutlayan Kadınlar|Aristophanes|3.70|||||
-428|Buddhaçarita – Buddha'nın Yaşamı|Aşvaghoşa||||||
-429|Scapin'in Dolapları|Molière|3.62|||||
-430|Bir Zamane Çocuğunun İtirafları|Alfred de Musset||||||
-431|Kırık Testi|Heinrich von Kleist|2.93|||||
-432|Lakhes – Lysis|Platon||||||
-433|Molière|George Sand|4.00|||||
-434|Troyalı Kadınlar|Euripides|3.89|||||
-435|İtiraf|Lev Tolstoy||||||
-436|Türlerin Kökeni|Charles Darwin||||||
-437|İnceldiği Yerden Kopar – Sığıntı|İvan Turgenyev|3.81|||||
-438|Albay Jack|Daniel Defoe||||||
-439|Girdapta|Aleksey Pisemski||||||
-440|Hayatım|Protopop Avvakum||||||
-441|Haydutlar|Friedrich Schiller|3.41|||||
-442|Beyazlı Kadın|Wilkie Collins||||||
-443|Çılgın Orlando – I|Ludovico Ariosto||||||
-444|Dört Oyun|İvan Turgenyev||||||
-445|Kurt Adam|Sigmund Freud||||||
-446|Çimen Yaprakları – III|Walt Whitman||||||
-447|Schroffenstein Ailesi|Heinrich von Kleist||||||
-448|Fragmanlar|Thales||||||
-449|Yönetim Sanatı|Wu Jing||||||
-450|Perili Ev|Charles Dickens ve diğerleri||||||
-451|Pançatantra – Beş Yöntem|Vişnuşarman||||||
-452|Thirukkural|Thiruvalluvar||||||
-453|Bilge Nathan|Gotthold Ephraim Lessing||||||
-454|Divan|Nef'i||||||
-455|Kinik Felsefe Fragmanları – 2|Krates ve Diğer Kinikler||||||
-456|Gürgen Kral|Johann Wolfgang von Goethe||||||
-457|Temsili Yönetim Üzerine Düşünceler|John Stuart Mill||||||
-458|Çimen Yaprakları – IV|Walt Whitman||||||
-459|Çılgın Orlando – II|Ludovico Ariosto||||||
-460|Modern Prens|Antonio Gramsci||||||
-461|Hürrem|Jean Desmares||||||
-462|Tan Kızıllığı|Friedrich Nietzsche||||||
-463|Faust|Johann Wolfgang von Goethe||||||
-464|Kızıl Köşkün Rüyası – I|Cao Xueqin, Gao E||||||
-465|Candide ya da İyimserlik|Voltaire||||||
-466|Sümer-Babil Tufan ve Yaratılış Destanları|Anonim||||||`},
+1|Gurur ve Önyargı|Jane Austen|4.30|||||424
+2|Geceye Övgüler|Novalis||||||84
+3|Mutlu Prens – Bütün Masallar, Bütün Öyküler|Oscar Wilde||||||72
+4|Seçme Masallar|Hans Christian Andersen|4.05|||||298
+5|Kerem ile Aslı|Anonim||||||297
+6|Yürek Burgusu|Henry James|3.37|||||165
+7|Duino Ağıtları|Rainer Maria Rilke|4.39|||||42
+8|Modeste Mignon|Honoré de Balzac|3.72|||||394
+9|Kanlı Düğün|Federico García Lorca|3.90|||||144
+10|Hüsn ü Aşk|Şeyh Galib||||||464
+11|Yarat Ey Sanatçı – Şiirler, Roma Ağıtları, Akhilleus|Johann Wolfgang von Goethe|3.82|||||105
+12|Gorgias|Platon|3.94|||||129
+13|Dedektif Auguste Dupin Öyküleri|Edgar Allan Poe||||||125
+14|Ermiş Antonius ve Şeytan|Gustave Flaubert||||||192
+15|Yerleşik Düşünceler Sözlüğü|Gustave Flaubert|3.74|||||88
+16|Paris Sıkıntısı|Charles Baudelaire|4.22|||||128
+17|Yergiler – Saturae|Iuvenalis|3.89|||||456
+18|Yunus Emre – Hayatı ve Bütün Şiirleri|Abdülbaki Gölpınarlı|4.37|||||568
+19|Seçme Şiirler|Emily Dickinson|4.18|||||88
+20|Kamelyalı Kadın|Alexandre Dumas Fils|4.05|||||234
+21|Dörtlükler|Ömer Hayyam|4.16|||||216
+22|Yaşam Bilgeliği Üzerine Aforizmalar|Arthur Schopenhauer|4.05|||||222
+23|Denemeler|Montaigne||||||314
+24|Devlet|Platon||||||372
+25|Gargantua|Rabelais||||||254
+26|Oblomov|İvan Gonçarov|4.15|||||640
+27|Utopia|Thomas More|3.55|||||217
+28|Tarih|Herodotos|4.01|||||832
+29|Kaygı Kavramı|Søren Kierkegaard||||||184
+30|Şölen – Dostluk|Platon|4.11|||||120
+31|Yüzbaşının Kızı|Aleksandr Puşkin|4.22|||||545
+32|Seviyordum Sizi|Aleksandr Puşkin|4.05|||||126
+33|Madame Bovary|Gustave Flaubert|3.72|||||396
+34|Babalar ve Oğullar|İvan Turgenyev|4.01|||||264
+35|Köpeğiyle Dolaşan Kadın|Anton Çehov||||||682
+36|Büyük Oyunlar – İvanov, Orman Cini, Vanya Dayı, Martı, Üç Kızkardeş, Vişne Bahçesi|Anton Çehov|4.28|||||461
+37|Cimri|Molière|3.56|||||104
+38|Macbeth|William Shakespeare|3.89|||||154
+39|Antonius ve Kleopatra|William Shakespeare|3.71|||||208
+40|Dikanka Yakınlarında Bir Çiftlikte Akşam Toplantıları|Nikolay Gogol||||||267
+41|Hitopadeşa – Yararlı Eğitim|Narayana||||||174
+42|Mantık al-Tayr|Feridüddin Attar||||||407
+43|Hagakure: Saklı Yapraklar|Tsunetomo Yamamoto||||||183
+44|Eşekarıları, Kadınlar Savaşı ve Diğer Oyunlar|Aristophanes|4.17|||||370
+45|Suç ve Ceza|Fyodor Dostoyevski|4.29|||||704
+46|Sis|Miguel de Unamuno|4.06|||||240
+47|İki Oyun – Brand, Peer Gynt|Henrik İbsen||||||384
+48|Bir Delinin Anı Defteri, Palto, Burun – Petersburg Öyküleri ve Fayton|Nikolay Gogol|4.06|||||232
+49|Toplum Sözleşmesi|Jean-Jacques Rousseau||||||136
+50|Milletlerin Zenginliği|Adam Smith||||||1120
+51|Masallar|La Fontaine|4.02|||||568
+52|Guliver'in Gezileri|Jonathan Swift|3.59|||||344
+53|Ursule Mirouët|Honoré de Balzac|3.68|||||280
+54|Rubailer|Mevlana|3.61|||||110
+55|Medea|Seneca|4.04|||||152
+56|Julius Caesar|William Shakespeare|3.72|||||168
+57|Bilimler ve Sanatlar Üzerine Söylev|Jean-Jacques Rousseau|3.54|||||80
+58|Kadın Haklarının Gerekçelendirilmesi|Mary Wollstonecraft||||||288
+59|Kısa Romanlar, Uzun Öyküler|Henry James||||||280
+60|Hophopname (Seçmeler)|Mirze Elekber Sabir||||||200
+61|Karamazov Kardeşler|Fyodor Dostoyevski|4.40|||||1008
+62|Toprak Arabacık (Mriççhakatika)|Şudraka|3.49|||||272
+63|Dillerin Kökeni Üstüne Deneme|Jean-Jacques Rousseau||||||104
+64|Aktörlük Üzerine Aykırı Düşünceler|Denis Diderot||||||96
+65|Yaşamının Son Yıllarında Goethe ile Konuşmalar|Johann Peter Eckermann|4.26|||||800
+66|Phaedra|Seneca|3.76|||||168
+67|Abel Sanchez – Tula Teyze|Miguel de Unamuno|3.68|||||276
+68|Pericles|William Shakespeare|3.47|||||120
+69|Sanat Nedir|Lev Tolstoy|3.74|||||377
+70|III. Richard|William Shakespeare|3.90|||||175
+71|Divan-ı Kebir|Mevlana||||||4952
+72|Bir İngiliz Afyon Tiryakisinin İtirafları|Thomas De Quincey||||||148
+73|Atinalı Timon|William Shakespeare|3.46|||||152
+74|Akıl ve Tutku|Jane Austen|4.09|||||392
+75|Illuminations|Arthur Rimbaud||||||128
+76|Yüce Sultan|Miguel de Cervantes|3.06|||||140
+77|Siyasal İktisadın ve Vergilendirmenin İlkeleri|David Ricardo|3.81|||||412
+78|Hamlet|William Shakespeare|4.03|||||188
+79|Ezilenler|Fyodor Dostoyevski|4.25|||||394
+80|Binbir Hayalet|Alexandre Dumas||||||208
+81|Evde Kalmış Kız|Honoré de Balzac|3.32|||||154
+82|Kum Adam – Seçme Masallar|E. T. A. Hoffmann||||||344
+83|Hükümdar|Niccolò Machiavelli|3.84|||||112
+84|Seçme Öyküler|Mark Twain|4.07|||||272
+85|Hacı Murat|Lev Tolstoy|3.85|||||165
+86|İki Büyük Dünya Sistemi Hakkında Diyalog|Galileo Galilei||||||640
+87|Ölüler Evinden Anılar|Fyodor Dostoyevski|4.05|||||376
+88|Seçme Aforizmalar|Francis Bacon|3.52|||||168
+89|Masumiyet ve Tecrübe Şarkıları|William Blake||||||168
+90|Yeraltından Notlar|Fyodor Dostoyevski|4.16|||||140
+91|Bizans'ın Gizli Tarihi|Prokopios|3.83|||||160
+92|Othello|William Shakespeare|3.89|||||160
+93|IV. Haçlı Seferi Kronikleri|Villehardouin ve Valenciennes||||||313
+94|Upanişadlar|Anonim|4.26|||||354
+95|Galib Divanı|Mirza Esedullah Han Galib||||||360
+96|Alçakgönüllü Bir Öneri|Jonathan Swift||||||130
+97|Fragmanlar|Sappho||||||100
+98|Kuru Gürültü|William Shakespeare|4.06|||||154
+99|Mahşerin Dört Atlısı|Vicente Blasco Ibáñez||||||445
+100|Güvercinin Kanatları|Henry James||||||616
+101|Gezgin Satıcı|Guy de Maupassant||||||164
+102|Troialı Kadınlar|Seneca|3.98|||||160
+103|Bir Havva Kızı|Honoré de Balzac|3.58|||||145
+104|Kral Lear|William Shakespeare|3.91|||||190
+105|Murasaki Shikibu'nun Günlüğü|Murasaki Shikibu||||||96
+106|Emile|Jean-Jacques Rousseau||||||768
+107|Üç Silahşör|Alexandre Dumas|4.10|||||755
+108|Rudin – İlk Aşk – İlkbahar Selleri|İvan Turgenyev|3.92|||||441
+109|Sivastopol|Lev Tolstoy|3.85|||||184
+110|Yaşamımdan Şiir ve Hakikat|Johann Wolfgang von Goethe|3.82|||||840
+111|Diriliş|Lev Tolstoy|4.17|||||637
+112|Suyu Bulandıran Kız|Honoré de Balzac|4.00|||||361
+113|Pazartesi Hikâyeleri|Alphonse Daudet|3.51|||||265
+114|Soneler|William Shakespeare|4.25|||||158
+115|Katıksız Mutluluk – Bütün Öyküler|Katherine Mansfield||||||873
+116|Bütün Fragmanlar|Ephesoslu Hipponaks||||||92
+117|Ecce Homo|Friedrich Nietzsche||||||120
+118|Müfettiş|Nikolay Gogol|3.95|||||129
+119|Siyasetname|Nizamülmülk|3.92|||||365
+120|Tılsımlı Deri|Honoré de Balzac|3.67|||||267
+121|Stepançikovo Köyü|Fyodor Dostoyevski|3.83|||||290
+122|Thérèse ve Laurent|George Sand|3.58|||||218
+123|Romeo ve Juliet|William Shakespeare|3.74|||||133
+124|Tragedyanın Doğuşu|Friedrich Nietzsche|3.98|||||152
+125|Aşk Sanatı|Ovidius||||||240
+126|Mülkiyet Nedir?|Pierre-Joseph Proudhon||||||282
+127|Pierrette|Honoré de Balzac|3.80|||||159
+128|Kafkas Tutsağı|Lev Tolstoy|3.64|||||170
+129|Göksel Kürelerin Devinimleri Üzerine|Nicolaus Copernicus|4.09|||||529
+130|Taras Bulba ve Mirgorod Öyküleri|Nikolay Gogol|4.12|||||286
+131|On İkinci Gece|William Shakespeare|3.96|||||120
+132|Sapho|Alphonse Daudet|3.57|||||200
+133|Öteki|Fyodor Dostoyevski|3.67|||||188
+134|Putların Alacakaranlığı|Friedrich Nietzsche|3.95|||||112
+135|Germinal|Émile Zola|4.21|||||556
+136|Kitlelerin Ayaklanması|José Ortega y Gasset|4.03|||||296
+137|Bakkhalar|Euripides|3.95|||||74
+138|Yeter ki Sonu İyi Bitsin|William Shakespeare|3.59|||||133
+139|Ölü Canlar|Nikolay Gogol|3.97|||||484
+140|Lykurgos'un Hayatı|Plutarkhos||||||70
+141|Yanlışlıklar Komedyası|William Shakespeare|3.72|||||104
+142|Düello – Bütün Öyküler|Heinrich von Kleist||||||240
+143|Olmedo Şövalyesi|Lope de Vega||||||124
+144|Ev Sahibesi|Fyodor Dostoyevski|3.28|||||168
+145|Kral John'un Yaşamı ve Ölümü|William Shakespeare|3.36|||||120
+146|Louis Lambert|Honoré de Balzac|3.41|||||129
+147|Gülşen-i Râz|Mahmud-ı Şebüsteri|4.18|||||208
+148|Kadınlar Mektebi|Molière|3.62|||||89
+149|Bütün Şiirleri – Veronalı Catullus'un Kitabı|Catullus||||||206
+150|Masal Irmaklarının Okyanusu|Somadeva|4.00|||||1258
+151|Hafız Divanı|Hafız-ı Şirazi|4.65|||||854
+152|Yakarıcılar|Euripides|3.54|||||63
+153|Cardenio|William Shakespeare, John Fletcher|3.47|||||116
+154|George Dandin|Molière|3.20|||||78
+155|Genç Werther'in Acıları|Johann Wolfgang von Goethe|3.70|||||126
+156|Böyle Söyledi Zerdüşt|Friedrich Nietzsche||||||335
+157|Kısasa Kısas|William Shakespeare|3.68|||||126
+158|Sistem Olarak Tarih|José Ortega y Gasset|4.09|||||93
+159|Hayat Bir Rüyadır|Calderón de la Barca||||||104
+160|Dionysos Dithyrambosları|Friedrich Nietzsche||||||110
+161|Anna Karenina|Lev Tolstoy|4.11|||||1062
+162|Güzel Dost|Guy de Maupassant||||||388
+163|Resos|Euripides|3.27|||||52
+164|Kral Oidipus|Sophokles||||||56
+165|Budala|Fyodor Dostoyevski|4.21|||||784
+166|Kral VIII. Henry|William Shakespeare|3.49|||||137
+167|Körler Üzerine Mektup – Sağır ve Dilsizler Üzerine Mektup|Denis Diderot||||||132
+168|Akıl Çağı|Thomas Paine||||||175
+169|Venedik Taciri|William Shakespeare|3.77|||||115
+170|Silas Marner|George Eliot|3.70|||||240
+171|Mutlak Peşinde|Honoré de Balzac|3.79|||||210
+172|Bir Yaz Gecesi Rüyası|William Shakespeare|3.94|||||112
+173|Marianne'ın Kalbi|Alfred de Musset|3.41|||||64
+174|Ecinniler|Fyodor Dostoyevski|4.31|||||897
+175|Boris Godunov|Aleksandr Puşkin||||||97
+176|Hırçın Kız|William Shakespeare|3.73|||||125
+177|Duman|İvan Turgenyev||||||212
+178|Elektra|Sophokles|3.83|||||57
+179|Northanger Manastırı|Jane Austen|3.85|||||252
+180|Robinson Crusoe|Daniel Defoe|3.68|||||336
+181|İki Soylu Akraba|William Shakespeare|3.43|||||172
+182|Sokrates'in Savunması|Platon|4.19|||||200
+183|İnsan Neyle Yaşar?|Lev Tolstoy|3.97|||||96
+184|Evlenme – Kumarbazlar|Nikolay Gogol|3.87|||||144
+185-1|İnsanca Pek İnsanca 1|Friedrich Nietzsche||||||355
+185-2|İnsanca Pek İnsanca 2 – Karışık Kanılar ve Özdeyişler|Friedrich Nietzsche||||||180
+185-3|İnsanca Pek İnsanca 2 – Gezgin ve Gölgesi|Friedrich Nietzsche||||||180
+186|Ayı|Anton Çehov||||||220
+187|Para Üzerine Bir İnceleme|John Maynard Keynes|3.54|||||376
+188|Joseph Andrews|Henry Fielding||||||397
+189|Profesör|Charlotte Brontë|3.54|||||329
+190|Malavika ve Agnimitra|Kalidasa|3.66|||||101
+191|Nasıl Hoşunuza Giderse|William Shakespeare|3.81|||||131
+192|Zincire Vurulmuş Prometheus|Aiskhylos|3.94|||||78
+193|Cyrano de Bergerac|Edmond Rostand||||||250
+194|Yaşama Sevinci|Émile Zola|3.90|||||392
+195|Kumarbaz|Fyodor Dostoyevski|3.91|||||192
+196|Felsefe Parçaları ya da Bir Parça Felsefe|Søren Kierkegaard||||||152
+197|Yükümlülükler Üzerine|Cicero|3.96|||||196
+198|Rameau'nun Yeğeni|Denis Diderot|3.47|||||112
+199|Kral V. Henry|William Shakespeare|3.84|||||162
+200|Kreutzer Sonat|Lev Tolstoy|3.85|||||144
+201|Baştan Çıkarıcının Günlüğü|Søren Kierkegaard||||||168
+202|Masallar – Bütün Ezop Masalları|Aisopos|4.05|||||184
+203|Cymbeline|William Shakespeare|3.61|||||180
+204|Atinalıların Devleti|Aristoteles|3.81|||||108
+205|Bir İdam Mahkûmunun Son Günü|Victor Hugo||||||88
+206|Felsefe Konuşmaları|Denis Diderot||||||172
+207|Veronalı İki Soylu Delikanlı|William Shakespeare|3.39|||||148
+208|İnsandan Kaçan|Molière|3.76|||||96
+209|Üç Ölüm|Lev Tolstoy|3.35|||||116
+210|Kırmızı ve Siyah|Stendhal||||||652
+211|İlahiname|Feridüddin Attar||||||504
+212|Kaderci Jacques ve Efendisi|Denis Diderot||||||296
+213|Notre Dame'ın Kamburu|Victor Hugo|4.03|||||572
+214|Coriolanus'un Tragedyası|William Shakespeare|3.73|||||196
+215|Medea|Euripides|3.96|||||79
+216|Troilus ve Cressida|William Shakespeare|3.42|||||167
+217|Gülme|Henri Bergson||||||152
+218|Kış Masalı|William Shakespeare|3.71|||||196
+219|İlyada|Homeros|3.94|||||621
+220|Odysseia|Homeros|3.86|||||456
+221|Kral IV. Henry – I|William Shakespeare|3.80|||||156
+222|Kral IV. Henry – II|William Shakespeare|3.80|||||162
+223|İvan İlyiç'in Ölümü|Lev Tolstoy|4.14|||||100
+224|Aşkın Emeği Boşuna|William Shakespeare|3.52|||||182
+225|Aşk ve Anlatı Şiirleri|William Shakespeare||||||195
+226|Sevgililer|Carlo Goldoni|3.44|||||122
+227|Beyaz Geceler|Fyodor Dostoyevski|4.05|||||218
+228|Antigone|Sophokles|3.69|||||96
+229|Titus Andronicus|William Shakespeare|3.67|||||132
+230|Çocukluk|Lev Tolstoy|3.83|||||172
+231|Hançer – Seçme Şiir ve Manzumeler|Mihail Lermontov||||||154
+232|Trakhisli Kadınlar|Sophokles|3.85|||||96
+233|II. Richard|William Shakespeare|3.78|||||175
+234|Savaş Sanatı|Sun Tzu|3.94|||||43
+235|Kral VI. Henry – I|William Shakespeare|3.62|||||160
+236|Kral VI. Henry – II|William Shakespeare|3.62|||||152
+237|Kral VI. Henry – III|William Shakespeare|3.62|||||152
+238|Alman Göçmenlerin Sohbetleri|Johann Wolfgang von Goethe|3.31|||||128
+239|Windsor'un Şen Kadınları|William Shakespeare|3.55|||||148
+240|Gılgamış Destanı|Anonim||||||176
+241|Özel Günceler – Apaçık Yüreğim|Charles Baudelaire|3.59|||||192
+242|Fırtına|William Shakespeare|3.78|||||136
+243|Şam Tarihine Zeyl|İbnü'l-Kalanisi||||||248
+244|Kutadgu Bilig|Yusuf Has Hacib||||||520
+245|İlkgençlik|Lev Tolstoy|3.84|||||144
+246|Philoktetes|Sophokles|3.91|||||104
+247|Seyir Defteri|Kristof Kolomb|3.46|||||272
+248|Lokantacı Kadın|Carlo Goldoni||||||176
+249|Theseus – Romulus|Plutarkhos||||||128
+250|Sefiller (2 cilt)|Victor Hugo|4.22|||||1724
+251|İskender – Sezar|Plutarkhos||||||184
+252|İran Mektupları|Montesquieu||||||304
+253|Kötülük Çiçekleri|Charles Baudelaire||||||208
+254|Ham Toprak|İvan Turgenyev||||||336
+255|Gençlik|Lev Tolstoy|3.67|||||256
+256|Anabasis – On Binler'in Dönüşü|Ksenophon|4.11|||||272
+257|Lorenzaccio|Alfred de Musset|3.63|||||200
+258|Nana|Émile Zola||||||512
+259|Aias|Sophokles|3.91|||||104
+260|Divan|Baki||||||640
+261|David Strauss, İtirafçı ve Yazar – Zamana Aykırı Bakışlar 1|Friedrich Nietzsche||||||112
+262|Tarihin Yaşam İçin Yararı ve Sakıncası – Zamana Aykırı Bakışlar 2|Friedrich Nietzsche|4.02|||||120
+263|Eğitici Olarak Schopenhauer – Zamana Aykırı Bakışlar 3|Friedrich Nietzsche||||||120
+264|Richard Wagner Bayreuth'ta – Zamana Aykırı Bakışlar 4|Friedrich Nietzsche|3.32|||||104
+265|Şamdancı|Alfred de Musset|3.71|||||96
+266|Cennetin Anahtarları – Seçme Şiirler|Michelangelo||||||200
+267|Rahibe|Denis Diderot|3.76|||||208
+268|Atebetü'l-Hakayık|Edib Ahmed Yükneki||||||88
+269|Başkanın Ziyafeti – Parasızlık – Bekâr|İvan Turgenyev||||||256
+270|Poetika – Şiir Sanatı Üstüne|Aristoteles|3.83|||||132
+271|Aforizmalar|Hippokrates|3.30|||||104
+272|Şarkılar|Giacomo Leopardi|4.38|||||224
+273|Mimoslar|Herodas|3.23|||||124
+274|Hastalık Hastası|Molière|3.63|||||152
+275|Tao Te Ching|Laozi|4.28|||||120
+276|Babil Yaratılış Destanı – Enuma Eliş|Anonim|3.82|||||104
+277|Frankenstein ya da Modern Prometheus|Mary Shelley||||||272
+278|Deliliğe Övgü|Erasmus||||||152
+279|Sainte-Hermine Şövalyesi|Alexandre Dumas|3.65|||||1102
+280|Oidipus Kolonos'ta|Sophokles|3.75|||||112
+281|Siyah Lale|Alexandre Dumas|3.86|||||256
+282|Siyah İnci|Anna Sewell|4.01|||||248
+283|Paris'te Katliam|Christopher Marlowe|3.08|||||112
+284|İyinin ve Kötünün Ötesinde|Friedrich Nietzsche||||||256
+285|Kartaca Kraliçesi Dido|Christopher Marlowe|3.45|||||112
+286|Theogonia – İşler ve Günler|Hesiodos|3.75|||||312
+287|Ars Poetica – Şiir Sanatı|Horatius||||||104
+288|Çifte İhanet ya da Dertli Âşıklar|William Shakespeare|3.24|||||136
+289|Kibarlık Budalası|Molière|3.71|||||136
+290|Şiirler – Bütün Fragmanlar|Semonides ve Altı İambos Şairi|2.98|||||88
+291|Veba Yılı Günlüğü|Daniel Defoe|3.55|||||264
+292|Önemsiz Bir Kadın|Oscar Wilde|3.87|||||128
+293|Efendi ile Uşağı|Lev Tolstoy|3.99|||||144
+294|Vadideki Zambak|Honoré de Balzac|3.72|||||328
+295|Maltalı Yahudi|Christopher Marlowe|3.58|||||160
+296|Kâtip Bartleby|Herman Melville|3.93|||||72
+297|Yasalar Üzerine|Cicero|3.43|||||152
+298|Matmazel de Scudéry|E. T. A. Hoffmann|3.29|||||104
+299|Sümer Kral Destanları – Enmerkar, Lugalbanda|Anonim|3.63|||||120
+300|Savaş ve Barış (2 cilt)|Lev Tolstoy|4.17|||||1808
+301|Demosthenes – Cicero|Plutarkhos||||||128
+302|İdeal Devlet|Farabi|3.52|||||192
+303|II. Edward|Christopher Marlowe|3.67|||||168
+304|Kanunların Ruhu Üzerine|Montesquieu|3.98|||||988
+305|Yaşlı Cato veya Yaşlılık Üzerine|Cicero|3.95|||||80
+306|Parma Manastırı|Stendhal|3.79|||||576
+307|Değirmenimden Mektuplar|Alphonse Daudet||||||167
+308|İphigenia Aulis'te|Euripides|4.02|||||120
+309|İphigenia Tauris'te|Euripides|3.95|||||112
+310|Düşünceler|Blaise Pascal||||||536
+311|Almanya Üzerine|Madame de Staël|3.62|||||664
+312|Bilgeliğin Sarsılmazlığı Üzerine – İnziva Üzerine|Seneca|3.90|||||96
+313|İnsanın Anlama Yetisi Üzerine Bir Soruşturma|David Hume||||||192
+314|Denemeler – Güvenilir Öğütler ya da Meselelerin Özü|Francis Bacon||||||320
+315|Babil Hemeroloji Serisi – Uğurlu ve Uğursuz Günler Takvimi|Anonim||||||440
+316|Otranto Şatosu|Horace Walpole|3.20|||||152
+317|Avcının Notları|İvan Turgenyev||||||456
+318|Sarrasine|Honoré de Balzac||||||72
+319|Mutluluğun Kazanılması|Farabi||||||88
+320|Doksan Beş Tez|Martin Luther||||||84
+321|Pantagruel|Rabelais||||||244
+322|Kritovulos Tarihi (1451-1467)|Kritovulos||||||288
+323|Büyük Timurlenk I-II|Christopher Marlowe|3.62|||||232
+324|İskendername|Ahmedi||||||848
+325|Kendime Düşünceler|Marcus Aurelius|4.27|||||156
+326|Dostluk Üzerine|Cicero||||||120
+327|Dede Korkut Hikâyeleri|Anonim|3.91|||||248
+328|Plutos (Servet)|Aristophanes|3.58|||||168
+329|Hayvanlaşan İnsan|Émile Zola||||||420
+330|Rigveda|Anonim||||||1008
+331|Yaşlı Denizcinin Ezgisi|Samuel Taylor Coleridge||||||164
+332|Monte Kristo Kontu|Alexandre Dumas|4.54|||||1552
+333|Kazaklar|Lev Tolstoy||||||275
+334|Dorian Gray'in Portresi|Oscar Wilde|4.13|||||272
+335|Klara Miliç|İvan Turgenyev||||||100
+336|Argonautika|Rodoslu Apollonios|3.82|||||208
+337|Carmilla|Sheridan Le Fanu||||||128
+338|Mutlu Yaşam Üzerine – Yaşamın Kısalığı Üzerine|Seneca||||||104
+339|Ailenin, Devletin ve Özel Mülkiyetin Kökeni|Friedrich Engels||||||236
+340|Karabasan Manastırı|Thomas Love Peacock||||||144
+341|Amphitryon|Heinrich von Kleist|3.52|||||128
+342|Eugénie Grandet|Honoré de Balzac||||||208
+343|Çimen Yaprakları|Walt Whitman||||||224
+344|Romalıların Yücelik ve Çöküşünün Nedenleri Üzerine Düşünceler|Montesquieu||||||200
+345|Sevilla Berberi|Beaumarchais||||||128
+346|Pragmatizm|William James||||||192
+347|Andromakhe|Euripides|3.81|||||88
+348|İlimlerin Sayımı|Farabi||||||112
+349|Danton'un Ölümü|Georg Büchner||||||120
+350|Gılgamış Hikâyeleri|Anonim|3.53|||||160
+351|Kadın Mebuslar|Aristophanes||||||184
+352|Pyrrhonculuğun Esasları|Sextus Empiricus||||||328
+353|Goriot Baba|Honoré de Balzac|3.85|||||288
+354|Düzyazı Fabllar|Gotthold Ephraim Lessing||||||96
+355|Enkheiridion|Epiktetos||||||120
+356|Dhammapada|Anonim|3.86|||||184
+357|Sadık veya Kader|Voltaire|3.70|||||104
+358|Phaidros|Platon||||||112
+359|Figaro'nun Düğünü|Beaumarchais||||||224
+360|Âşık Şeytan|Jacques Cazotte|3.39|||||96
+361|Deniz İşçileri|Victor Hugo|4.05|||||464
+362|Suttanipata|Anonim||||||200
+363|Sağduyu|Thomas Paine||||||96
+364|Paul ile Virginie|Bernardin de Saint-Pierre||||||128
+365|Judith|Friedrich Hebbel||||||116
+366|Atomcu Felsefe Fragmanları|Leukippos, Demokritos||||||216
+367|Monadoloji|Gottfried Wilhelm Leibniz||||||168
+368|David Copperfield|Charles Dickens|4.05|||||1128
+369|Retorik|Aristoteles||||||256
+370|İki Kıyının Avaresi|Guillaume Apollinaire||||||120
+371|Fragmanlar|Herakleitos||||||136
+372|Tembellik Hakkı|Paul Lafargue||||||64
+373|Papağanın Yetmiş Masalı – Sukasaptati|Anonim||||||154
+374|İki Şehrin Hikâyesi|Charles Dickens||||||508
+375|Yöntem Üzerine Konuşma|René Descartes||||||104
+376|Kyklops|Euripides|3.57|||||72
+377|Safdil|Voltaire||||||116
+378|Şeytan – Peder Sergi|Lev Tolstoy||||||136
+379|Ruhun Tutkuları|René Descartes||||||160
+380|Suvarnabhasa Sutra – Altın Işık Sutrası|Anonim||||||176
+381|El Cid|Pierre Corneille|3.59|||||96
+382|Emma|Jane Austen||||||516
+383|Kinik Felsefe Fragmanları|Diogenes, Antisthenes||||||224
+384|Çimen Yaprakları – II|Walt Whitman||||||224
+385|Wilhelm Tell|Friedrich Schiller|3.23|||||176
+386|Aile Mutluluğu|Lev Tolstoy||||||120
+387|İktisat Üzerine – Oikonomikos|Ksenophon||||||112
+388|Zhuangzi Metinleri|Zhuangzi||||||352
+389|Cahil Filozof|Voltaire||||||88
+390|Bir Noel Şarkısı|Charles Dickens||||||104
+391|En Kadim ve Modern Felsefenin İlkeleri|Anne Conway||||||128
+392|Totem ve Tabu|Sigmund Freud||||||224
+393|Küçük Hans|Sigmund Freud||||||160
+394|Kader Üzerine|Cicero||||||120
+395|Orestes|Euripides|3.93|||||104
+396|Bodhiçaryavatara – Aydınlanma Yoluna Giriş|Şantideva||||||136
+397|Kaptan Singleton|Daniel Defoe||||||312
+398|Féder ya da Paragöz Koca|Stendhal||||||112
+399|Konuşmalar|Konfüçyüs||||||180
+400|Mektuplar|Tyanalı Apollonios||||||136
+401|Köleler Adası|Pierre de Marivaux|3.17|||||64
+402|Carmen|Prosper Mérimée||||||92
+403|Vesîletü'n-Necât – Mevlid|Süleyman Çelebi||||||180
+404|Büyük Umutlar|Charles Dickens||||||712
+405|Tarasconlu Tartarin|Alphonse Daudet||||||120
+406|Tipi – Seçme Öyküler ve Masallar|Lev Tolstoy||||||126
+407|Herakles|Euripides|3.87|||||96
+408|Bouvard ile Pécuchet|Gustave Flaubert||||||344
+409|İrade Eğitimi|Jules Payot||||||260
+410|Hakiki Hikâyeler|Loukianos||||||280
+411|Katledilen Şair|Guillaume Apollinaire||||||200
+412|Hakikatin Anlamı|William James||||||224
+413|İkna Sanatı|Guiguzi||||||80
+414|Otobiyografi|John Stuart Mill||||||280
+415|Hayy bin Yakzan|İbn Tufeyl||||||162
+416|Köyde Bir Ay|İvan Turgenyev|3.74|||||208
+417|Filozof Yaşamlarının Satışı – Dirilen Ölüler veya Balıkçı|Loukianos||||||104
+418|Moby Dick ya da Balina|Herman Melville||||||888
+419|Fuenteovejuna|Lope de Vega|3.56|||||136
+420|Heraklesoğulları|Euripides|3.26|||||88
+421|Dora|Sigmund Freud||||||160
+422|Faust – Asya|İvan Turgenyev||||||136
+423|Brutus ile Mektuplaşmalar|Cicero||||||128
+424|Nasıl Ölünür|Émile Zola||||||38
+425|Nişanlıya Mektuplar 1820-1822|Victor Hugo||||||272
+426|Protagoras|Platon||||||120
+427|Thesmophoria Kutlayan Kadınlar|Aristophanes|3.70|||||296
+428|Buddhaçarita – Buddha'nın Yaşamı|Aşvaghoşa||||||288
+429|Scapin'in Dolapları|Molière|3.62|||||88
+430|Bir Zamane Çocuğunun İtirafları|Alfred de Musset||||||312
+431|Kırık Testi|Heinrich von Kleist|2.93|||||120
+432|Lakhes – Lysis|Platon||||||112
+433|Molière|George Sand|4.00|||||176
+434|Troyalı Kadınlar|Euripides|3.89|||||80
+435|İtiraf|Lev Tolstoy||||||104
+436|Türlerin Kökeni|Charles Darwin||||||720
+437|İnceldiği Yerden Kopar – Sığıntı|İvan Turgenyev|3.81|||||176
+438|Albay Jack|Daniel Defoe||||||336
+439|Girdapta|Aleksey Pisemski||||||496
+440|Hayatım|Protopop Avvakum||||||96
+441|Haydutlar|Friedrich Schiller|3.41|||||192
+442|Beyazlı Kadın|Wilkie Collins||||||808
+443|Çılgın Orlando – I|Ludovico Ariosto||||||624
+444|Dört Oyun|İvan Turgenyev||||||204
+445|Kurt Adam|Sigmund Freud||||||136
+446|Çimen Yaprakları – III|Walt Whitman||||||224
+447|Schroffenstein Ailesi|Heinrich von Kleist||||||160
+448|Fragmanlar|Thales||||||136
+449|Yönetim Sanatı|Wu Jing||||||384
+450|Perili Ev|Charles Dickens ve diğerleri||||||176
+451|Pançatantra – Beş Yöntem|Vişnuşarman||||||296
+452|Thirukkural|Thiruvalluvar||||||144
+453|Bilge Nathan|Gotthold Ephraim Lessing||||||184
+454|Divan|Nef'i||||||480
+455|Kinik Felsefe Fragmanları – 2|Krates ve Diğer Kinikler||||||88
+456|Gürgen Kral|Johann Wolfgang von Goethe||||||136
+457|Temsili Yönetim Üzerine Düşünceler|John Stuart Mill||||||344
+458|Çimen Yaprakları – IV|Walt Whitman||||||224
+459|Çılgın Orlando – II|Ludovico Ariosto||||||624
+460|Modern Prens|Antonio Gramsci||||||224
+461|Hürrem|Jean Desmares||||||88
+462|Tan Kızıllığı|Friedrich Nietzsche||||||312
+463|Faust|Johann Wolfgang von Goethe||||||488
+464|Kızıl Köşkün Rüyası – I|Cao Xueqin, Gao E||||||472
+465|Candide ya da İyimserlik|Voltaire||||||136
+466|Sümer-Babil Tufan ve Yaratılış Destanları|Anonim||||||272`},
 {id:'mk',name:'İş Bankası · Modern Klasikler',sh:'Modern Klasikler',c:'#1d8fb8',by:'İş Bankası Kültür Yayınları · dizi sırasıyla',pub:'İş Bankası Kültür Yayınları',d:`
-1|Sineklerin Tanrısı|William Golding|3.71|||||
-2|Bilinmeyen Bir Adanın Öyküsü|José Saramago|3.92|||||
-3|Otomatik Portakal|Anthony Burgess|4.00|||||
-4|Casus|Joseph Conrad||||||
-5|Korku Vadisi|Arthur Conan Doyle|3.95|||||
-6|Vahşetin Çağrısı|Jack London|3.92|||||
-7|Aforizmalar|Franz Kafka|3.65|||||
-8|Kopyalanmış Adam|José Saramago||||||
-9|Dört Oyun|Bernard Shaw|3.97|||||
-10|Beyaz Diş|Jack London|4.04|||||
-11|Üç Örnek Öykü ve Bir Önsöz|Miguel de Unamuno||||||
-12|Dörtlerin Yemini|Arthur Conan Doyle|3.88|||||
-13|A.B.D. 42. Enlem|John Dos Passos||||||
-14|Üç Büyük Usta – Balzac, Dickens, Dostoyevski|Stefan Zweig|4.10|||||
-15|Kendileriyle Savaşanlar – Hölderlin, Kleist, Nietzsche|Stefan Zweig||||||
-16|Oda Müziği – Bütün Şiirleri|James Joyce||||||
-17|Küskün Kahvenin Türküsü|Carson McCullers|3.77|||||
-18|Kendi Hayatının Şiirini Yazanlar – Casanova, Stendhal, Tolstoy|Stefan Zweig||||||
-19|Bahçede Eğlence|Katherine Mansfield||||||
-20|A.B.D. 1919|John Dos Passos||||||
-21|Satranç|Stefan Zweig|4.26|||||
-22|Bilinmeyen Bir Kadının Mektubu|Stefan Zweig|4.07|||||
-23|Demir Ökçe|Jack London|3.78|||||
-24|Mozart ve Deyyuslar|Anthony Burgess||||||
-25|Çocuksu Bir Şey|Katherine Mansfield||||||
-26|Dönüşüm|Franz Kafka|3.92|||||
-27|Kule|William Golding||||||
-28|Ermiş|Halil Cibran|4.23|||||
-29|Altın Gözde Yansımalar|Carson McCullers|3.83|||||
-30|Bir Yazarın Günlüğü|Virginia Woolf||||||
-31|Deniz Kurdu|Jack London|4.07|||||
-32|Kum ve Köpük|Halil Cibran|4.02|||||
-33|Huckleberry Finn'in Maceraları|Mark Twain|3.83|||||
-34|Martı|Anton Çehov|3.91|||||
-35|Vanya Dayı|Anton Çehov|3.87|||||
-36|Bir Hanımefendinin Portresi|Henry James||||||
-37|Çocukluğum|Maksim Gorki|4.10|||||
-38|Martin Eden|Jack London|4.48|||||
-39|Ayaktakımı Arasında|Maksim Gorki||||||
-40|Bütün Şiirlerinden Seçmeler|Rainer Maria Rilke||||||
-41|Bir Elin Sesi Var|Anthony Burgess|3.82|||||
-42|Yirmi Aşk Şiiri ve Umutsuz Bir Şarkı|Pablo Neruda|4.19|||||
-43|Şato|Franz Kafka|3.90|||||
-44|Yıldız Gezgini|Jack London|4.17|||||
-45|Meczup|Halil Cibran||||||
-46|Küçük Burjuvalar|Maksim Gorki||||||
-47|Genç Bir Doktorun Anıları|Mihail Bulgakov|4.29|||||
-48|Gitanjali – İlahiler|Rabindranath Tagore|4.29|||||
-49|Dava|Franz Kafka|3.93|||||
-50|Ben, Claudius|Robert Graves|4.24|||||
-51|Ellerin Zamanla Dolu|Paul Celan|4.32|||||
-52|Bir Kadının Yaşamından Yirmi Dört Saat|Stefan Zweig|3.89|||||
-53|Deniz Feneri|Virginia Woolf|3.81|||||
-54|Piramit|William Golding||||||
-55|Karmaşık Duygular|Stefan Zweig|4.04|||||
-56|Gog|Giovanni Papini|4.16|||||
-57|Korku|Stefan Zweig|4.11|||||
-58|Ölümcül Yumurtalar|Mihail Bulgakov|3.74|||||
-59|Çatal Dil|William Golding||||||
-60|Ekmeğimi Kazanırken|Maksim Gorki|4.09|||||
-61|Yakıcı Sır|Stefan Zweig|3.88|||||
-62|Dr. Jekyll ile Bay Hyde|Robert Louis Stevenson|3.83|||||
-63|Muhteşem Gatsby|F. Scott Fitzgerald|3.92|||||
-64|Köpek Kalbi|Mihail Bulgakov|4.07|||||
-65|Gömülü Şamdan|Stefan Zweig|3.62|||||
-66|Olağanüstü Bir Gece|Stefan Zweig|3.88|||||
-67|Gezgin|Halil Cibran|3.68|||||
-68|Benim Üniversitelerim|Maksim Gorki|3.86|||||
-69|Mürebbiye|Stefan Zweig|3.66|||||
-70|Tanrı Claudius|Robert Graves||||||
-71|Üç Kız Kardeş|Anton Çehov||||||
-72|Ay'a Yolculuk|Jules Verne|3.75|||||
-73|Doktor Hastalandı|Anthony Burgess||||||
-74|Tom Sawyer'ın Maceraları|Mark Twain|3.92|||||
-75|Felice'ye Mektuplar|Franz Kafka||||||
-76|Vişne Bahçesi|Anton Çehov|3.69|||||
-77|Boyalı Peçe|W. Somerset Maugham|3.98|||||
-78|Feniçka|Lou Andreas-Salomé|3.73|||||
-79|Serbest Düşüş|William Golding||||||
-80|Ceza Kolonisinde ve Diğer Öyküler|Franz Kafka|3.92|||||
-81|Amerika|Franz Kafka||||||
-82|Babaya Mektup|Franz Kafka|4.03|||||
-83|Arayışlar|Lou Andreas-Salomé|3.90|||||
-84|Dalgalar|Virginia Woolf|4.14|||||
-85|Kısa Öykünün Büyük Ustaları|Derleme (Celâl Üster)|3.69|||||
-86|Ermişin Bahçesi|Halil Cibran|3.75|||||
-87|Amok Koşucusu|Stefan Zweig|3.96|||||
-88|Clarissa|Stefan Zweig|3.88|||||
-89|Define Adası|Robert Louis Stevenson|3.85|||||
-90|Bir Çöküşün Öyküsü|Stefan Zweig|3.88|||||
-91|Anne Frank'in Hatıra Defteri|Anne Frank|4.21|||||
-92|Doktor Ox'un Deneyi|Jules Verne|3.49|||||
-93|Yalnız Bir Avcıdır Yürek|Carson McCullers|3.99|||||
-94|Seksen Günde Dünya Gezisi|Jules Verne|3.95|||||
-95|İnsanın Esareti|W. Somerset Maugham|4.16|||||
-96|Mutlu Prens|Oscar Wilde|4.19|||||
-97|Alice Harikalar Diyarında|Lewis Carroll|3.99|||||
-98|Ay Işığı Sokağı|Stefan Zweig|3.66|||||
-99|Pinokyo|Carlo Collodi|3.84|||||
-100|Doktor Moreau'nun Adası|H. G. Wells|3.73|||||
-101|Duvarcı Ustası Don Gesualdo|Giovanni Verga|3.48|||||
-102|Altıncı Koğuş|Anton Çehov|4.21|||||
-103|Lord Jim|Joseph Conrad|3.62|||||
-104|Mecburiyet|Stefan Zweig|4.12|||||
-105|Artamonovlar|Maksim Gorki|3.75|||||
-106|Görünür Karanlık|William Golding|3.49|||||
-107|Zaman Makinesi|H. G. Wells|3.89|||||
-108|Ottla'ya ve Aileye Mektuplar|Franz Kafka|3.68|||||
-109|Ruth|Lou Andreas-Salomé|3.44|||||
-110|Zacharius Usta|Jules Verne|3.46|||||
-111|Bir Kuzey Macerası|Jack London|3.51|||||
-112|Geçmişe Yolculuk|Stefan Zweig|3.80|||||
-113|Leonardo'nun Yahuda'sı|Leo Perutz|3.92|||||
-114|Usta ve Margarita|Mihail Bulgakov|4.27|||||
-115|Üç Yıl|Anton Çehov|3.50|||||
-116|Kızıl|Stefan Zweig|3.72|||||
-117|Bir Safdilin Hatıra Defteri|Arkadi Averçenko|3.63|||||
-118|Kırık Kanatlar|Halil Cibran|3.96|||||
-119|Lyon'da Düğün|Stefan Zweig|3.75|||||
-120|Rahel Tanrı'yla Hesaplaşıyor|Stefan Zweig|3.98|||||
-121|Şeytan'ın Günlüğü|Leonid Andreyev|3.67|||||
-122|Patlayan Kuyrukluyıldızlar – Ekspresyonist Öyküler|Derleme|3.25|||||
-123|Ceberut Martin|William Golding|3.55|||||
-124|Şeytan Tozu|Leo Perutz|3.92|||||
-125|Bozkır – Bir Yolculuk Hikâyesi|Anton Çehov|3.75|||||
-126|Oz Büyücüsü|L. Frank Baum|4.00|||||
-127|Âdem'den Önce|Jack London|3.93|||||
-128|İstanbul Treni|Graham Greene|3.44|||||
-129|Ateş Yakmak|Jack London|3.99|||||
-130|Yahuda İskariot|Leonid Andreyev|4.14|||||
-131|Homeros'un Kızı|Robert Graves|3.78|||||
-132|Meselenin Özü|Graham Greene|3.96|||||
-133|Kadransız Saat|Carson McCullers|3.89|||||
-134|Hayatım – Bir Taşralının Hikâyesi|Anton Çehov|3.92|||||
-135|Kızıl Kahkaha|Leonid Andreyev|4.18|||||
-136|Dünyalar Savaşı|H. G. Wells|3.83|||||
-137|Peter Pan|J. M. Barrie|4.03|||||
-138|Uyanış|Kate Chopin|3.69|||||
-139|Canavar|Stephen Crane|3.36|||||
-140|İnsanlığın Yıldızının Parladığı Anlar|Stefan Zweig|4.23|||||
-141|Denizler Altında Yirmi Bin Fersah|Jules Verne|3.88|||||
-142|Küçük Kadınlar|Louisa May Alcott|4.05|||||
-143|Kassandra|Christa Wolf|3.87|||||
-144|Hayatın Mucizeleri|Stefan Zweig|3.51|||||
-145|Buzullar Arasında Bir Kış|Jules Verne|3.59|||||
-146|Olalla|Robert Louis Stevenson|3.16|||||
-147|Benjamin Button'ın Tuhaf Hikâyesi|F. Scott Fitzgerald|3.57|||||
-148|Gizli Bahçe|Frances Hodgson Burnett|4.17|||||
-149|Baragan'ın Dikenleri|Panait Istrati|3.93|||||
-150|Karanlığın Yüreği|Joseph Conrad|3.43|||||
-151|Dokuzla Dokuz Arasında|Leo Perutz|3.98|||||
-152|Kızıl Veba|Jack London|3.75|||||
-153|Aşkın Sonu|Graham Greene|3.89|||||
-154|Ay ve Altı Peni|W. Somerset Maugham|4.12|||||
-155|Kara Keşiş|Anton Çehov|3.89|||||
-156|Sarı Odanın Esrarı|Gaston Leroux|3.64|||||
-157|Küçük Prens|Antoine de Saint-Exupéry|4.34|||||
-158|Geriye Bakış – 2000'den 1887'ye|Edward Bellamy|3.31|||||
-159|Bir Zanaatla Beklenmedik Karşılaşma|Stefan Zweig|3.80|||||
-160|Sokak Kızı Maggie|Stephen Crane|3.30|||||
-161|Aelita|Aleksey Tolstoy|3.56|||||
-162|Kira Kiralina|Panait Istrati|4.11|||||
-163|1984|George Orwell|4.21|||||
-164|Hayvan Çiftliği|George Orwell|4.03|||||
-165|Hiçbir Yerde|Christa Wolf|3.60|||||
-166|Brezilya – Geleceğin Ülkesi|Stefan Zweig|3.80|||||
-167|Üç Hayat|Gertrude Stein|3.06|||||
-168|George'un Annesi|Stephen Crane|3.12|||||
-169|Aziyade|Pierre Loti|3.68|||||
-170|Bir Dilim Biftek|Jack London|4.14|||||
-171|Sahaf Mendel|Stefan Zweig|4.04|||||
-172|Medea. Sesler|Christa Wolf|3.92|||||
-173|Dünya'nın Ucundaki Fener|Jules Verne|3.64|||||
-174|Balonla Beş Hafta|Jules Verne|3.75|||||
-175|Büyülü Nisan|Elizabeth von Arnim|3.86|||||
-176|Tanrısız Gençlik|Ödön von Horváth|3.86|||||
-177|Volga|Lou Andreas-Salomé|3.18|||||
-178|Kont Belisarios|Robert Graves|4.03|||||
-179|Otuz Dokuz Basamak|John Buchan|3.59|||||
-180|Geçiş Ayinleri – Deniz Üçlemesi 1|William Golding|3.57|||||
-181|Yan Yana – Deniz Üçlemesi 2|William Golding|3.80|||||
-182|Aşağıdaki Yangın – Deniz Üçlemesi 3|William Golding|3.96|||||
-183|Sessiz Amerikalı|Graham Greene|3.98|||||
-184|Sürgün Günlükleri|Yannis Ritsos|4.17|||||
-185|Ay'da İlk İnsanlar|H. G. Wells|3.65|||||
-186|Aynanın İçinden|Lewis Carroll|4.00|||||
-187|Biz|Yevgeni Zamyatin|3.87|||||
-188|Düşkün Derviş|Aleksandros Papadiamantis|3.72|||||
-189|Pastoral Senfoni|André Gide|3.92|||||
-190|Kadınlar Ülkesi|Charlotte Perkins Gilman|3.47|||||
-191|On İki Sandalye|İlya İlf, Yevgeni Petrov|4.39|||||
-192|Çukurda|Anton Çehov|3.46|||||
-193|Küçük Otel|Christina Stead|3.10|||||
-194|Wilhelm Storitz'in Sırrı|Jules Verne|3.61|||||
-195|Gradiva – Bir Pompei Düşü|Wilhelm Jensen|3.71|||||
-196|Muhteşem Oz Diyarı|L. Frank Baum|3.79|||||
-197|Mihail|Panait Istrati|3.97|||||
-198|Jacob'ın Odası|Virginia Woolf|3.52|||||
-199|İyi Köpekler Kötü Köpekler ve Kuzey Toprakları|Jack London|4.02|||||
-200|Babbitt|Sinclair Lewis|3.70|||||
-201|İyi Eşler|Louisa May Alcott|3.98|||||
-202|Kedi Gezegeni|Lao She|3.61|||||
-203|John Barleycorn|Jack London|3.99|||||
-204|Aziz Ayyaş Efsanesi|Joseph Roth|3.74|||||
-205|Düello|Anton Çehov|4.24|||||
-206|Nişanlı|Anton Çehov|3.44|||||
-207|Bir Gözyaşı, Bir Gülümseme|Halil Cibran|3.94|||||
-208|Oyun|Jack London|3.73|||||
-209|Türkü Söylüyor Otlar|Doris Lessing|3.84|||||
-210|Maud Martha|Gwendolyn Brooks|4.09|||||
-211|Kardeşler|Brigitte Reimann|3.50|||||
-212|Nereye Yuvarlanıyorsun, Küçük Elma|Leo Perutz|3.80|||||
-213|Deliliğin Dağlarında|H. P. Lovecraft|3.77|||||
-214|Cam İnciler|Emeric Pressburger|4.00|||||
-215|Dar Kapı|André Gide|3.57|||||
-216|Aforizmalar|Oscar Wilde|3.59|||||
-217|Drakula|Bram Stoker|4.03|||||
-218|Mara ile Dann|Doris Lessing||||||
-219|Yersiz Yurtsuz Bir Çocuk|Irmgard Keun||||||
-220|Aforizmalar|Bernard Shaw||||||
-221|Bay Pond'un Paradoksları|G. K. Chesterton||||||
-222|Dublinliler|James Joyce||||||
-223|Yanılgı|Irène Némirovsky||||||
-224|Kâğıt Adamlar|William Golding||||||
-225|R.U.R. – Rossum'un Evrensel Robotları|Karel Çapek||||||
-226|Baron Bagge|Alexander Lernet-Holenia||||||
-227|Suhodol Köyü|İvan Bunin||||||
-228|Mirasçılar|William Golding||||||
-229|Soğuk Ter|Boileau-Narcejac||||||
-230|Şeytani|Boileau-Narcejac||||||
-231|Yol|Jack London||||||
-232|Herhangi Bir Jude|Thomas Hardy||||||
-233|Mona Lisa|Alexander Lernet-Holenia||||||
-234|Âdem ve Havva'nın Günlükleri|Mark Twain||||||
-235|Pollyanna|Eleanor H. Porter||||||
-236|Asi Ruhlar – Müzik – Yeryüzü Tanrıları|Halil Cibran||||||
-237|Havana'daki Adamımız|Graham Greene||||||
-238|Görünmez Adam|H. G. Wells||||||
-239|Boş Gardıroplar|Maria Judite de Carvalho||||||
-240|Leviathan – Kara Aynalar|Arno Schmidt||||||
-241|Ah Q'nun Gerçek Hikâyesi – Bir Delinin Günlüğü|Lu Xun||||||
-242|Akrep Kral|William Golding||||||
-243|Gençlik – Yolun Sonu|Joseph Conrad||||||
-244|Gene Aşk|Doris Lessing||||||
-245|Pal Sokağı Çocukları|Ferenc Molnár||||||
-246|Isabelle|André Gide||||||
-247|Komedyenler|Graham Greene||||||
-248|Latin Amerika'dan Tekinsiz Öyküler|Derleme||||||
-249|Damokles'in Karanlık Odası|Willem Frederik Hermans||||||
-250|Karanlık Yollar|İvan Bunin||||||
-251|Güç ve İhtişam|Graham Greene||||||
-252|Melekler Şehri ya da Dr. Freud'un Paltosu|Christa Wolf||||||
-253|Washington Meydanı|Henry James||||||
-254|Ben Miyim|Peter Flamm||||||
-255|Balo – Düşman|Irène Némirovsky||||||
-256|Masum Azizler|Miguel Delibes||||||
-257|Çocukların Gecesi|Maurice Maeterlinck||||||
-258|Garip Meslekler Kulübü|G. K. Chesterton||||||
-259|Eksik Tohum|Anthony Burgess||||||
-260|Cehennem Canavarı|Jack London||||||
-261|Duvargeçen|Marcel Aymé||||||
-262|Orlando|Virginia Woolf||||||
-263|Geçiş|Nella Larsen||||||
-264|Bir Av Trajedisi|Anton Çehov||||||
-265|Bakire ile Çingene|D. H. Lawrence||||||
-266|Kendine Ait Bir Oda|Virginia Woolf||||||
-267|Karpatlar Şatosu|Jules Verne||||||
-268|Milena'ya Mektuplar|Franz Kafka||||||
-269|Eski Eş|Ursula Parrott||||||
-270|Hayata Dair Şeyler|Paul Guimard||||||
-271|Çayhane|Lao She|4.06|||||
-272|Lancelot|Walker Percy||||||
-273|Ben Jack Mortimer'dım|Alexander Lernet-Holenia||||||
-274|Sonbahar Ateşleri|Irène Némirovsky||||||
-275|Kanepenin Üzerinde|Marghanita Laski||||||
-276|Dazzler'ın Maceralı Seyri|Jack London||||||
-277|Uykunun Ötesinde|Willem Frederik Hermans||||||`}
+1|Sineklerin Tanrısı|William Golding|3.71|||||261
+2|Bilinmeyen Bir Adanın Öyküsü|José Saramago|3.92|||||60
+3|Otomatik Portakal|Anthony Burgess|4.00|||||171
+4|Casus|Joseph Conrad||||||309
+5|Korku Vadisi|Arthur Conan Doyle|3.95|||||193
+6|Vahşetin Çağrısı|Jack London|3.92|||||112
+7|Aforizmalar|Franz Kafka|3.65|||||109
+8|Kopyalanmış Adam|José Saramago||||||308
+9|Dört Oyun|Bernard Shaw|3.97|||||433
+10|Beyaz Diş|Jack London|4.04|||||258
+11|Üç Örnek Öykü ve Bir Önsöz|Miguel de Unamuno||||||124
+12|Dörtlerin Yemini|Arthur Conan Doyle|3.88|||||158
+13|A.B.D. 42. Enlem|John Dos Passos||||||508
+14|Üç Büyük Usta – Balzac, Dickens, Dostoyevski|Stefan Zweig|4.10|||||228
+15|Kendileriyle Savaşanlar – Hölderlin, Kleist, Nietzsche|Stefan Zweig||||||352
+16|Oda Müziği – Bütün Şiirleri|James Joyce||||||65
+17|Küskün Kahvenin Türküsü|Carson McCullers|3.77|||||164
+18|Kendi Hayatının Şiirini Yazanlar – Casanova, Stendhal, Tolstoy|Stefan Zweig||||||407
+19|Bahçede Eğlence|Katherine Mansfield||||||228
+20|A.B.D. 1919|John Dos Passos||||||592
+21|Satranç|Stefan Zweig|4.26|||||64
+22|Bilinmeyen Bir Kadının Mektubu|Stefan Zweig|4.07|||||56
+23|Demir Ökçe|Jack London|3.78|||||320
+24|Mozart ve Deyyuslar|Anthony Burgess||||||176
+25|Çocuksu Bir Şey|Katherine Mansfield||||||216
+26|Dönüşüm|Franz Kafka|3.92|||||74
+27|Kule|William Golding||||||242
+28|Ermiş|Halil Cibran|4.23|||||56
+29|Altın Gözde Yansımalar|Carson McCullers|3.83|||||104
+30|Bir Yazarın Günlüğü|Virginia Woolf||||||464
+31|Deniz Kurdu|Jack London|4.07|||||376
+32|Kum ve Köpük|Halil Cibran|4.02|||||83
+33|Huckleberry Finn'in Maceraları|Mark Twain|3.83|||||367
+34|Martı|Anton Çehov|3.91|||||94
+35|Vanya Dayı|Anton Çehov|3.87|||||90
+36|Bir Hanımefendinin Portresi|Henry James||||||765
+37|Çocukluğum|Maksim Gorki|4.10|||||282
+38|Martin Eden|Jack London|4.48|||||520
+39|Ayaktakımı Arasında|Maksim Gorki||||||126
+40|Bütün Şiirlerinden Seçmeler|Rainer Maria Rilke||||||128
+41|Bir Elin Sesi Var|Anthony Burgess|3.82|||||200
+42|Yirmi Aşk Şiiri ve Umutsuz Bir Şarkı|Pablo Neruda|4.19|||||112
+43|Şato|Franz Kafka|3.90|||||360
+44|Yıldız Gezgini|Jack London|4.17|||||344
+45|Meczup|Halil Cibran||||||64
+46|Küçük Burjuvalar|Maksim Gorki||||||168
+47|Genç Bir Doktorun Anıları|Mihail Bulgakov|4.29|||||168
+48|Gitanjali – İlahiler|Rabindranath Tagore|4.29|||||56
+49|Dava|Franz Kafka|3.93|||||224
+50|Ben, Claudius|Robert Graves|4.24|||||528
+51|Ellerin Zamanla Dolu|Paul Celan|4.32|||||176
+52|Bir Kadının Yaşamından Yirmi Dört Saat|Stefan Zweig|3.89|||||80
+53|Deniz Feneri|Virginia Woolf|3.81|||||224
+54|Piramit|William Golding||||||232
+55|Karmaşık Duygular|Stefan Zweig|4.04|||||264
+56|Gog|Giovanni Papini|4.16|||||244
+57|Korku|Stefan Zweig|4.11|||||80
+58|Ölümcül Yumurtalar|Mihail Bulgakov|3.74|||||136
+59|Çatal Dil|William Golding||||||184
+60|Ekmeğimi Kazanırken|Maksim Gorki|4.09|||||440
+61|Yakıcı Sır|Stefan Zweig|3.88|||||96
+62|Dr. Jekyll ile Bay Hyde|Robert Louis Stevenson|3.83|||||104
+63|Muhteşem Gatsby|F. Scott Fitzgerald|3.92|||||184
+64|Köpek Kalbi|Mihail Bulgakov|4.07|||||136
+65|Gömülü Şamdan|Stefan Zweig|3.62|||||120
+66|Olağanüstü Bir Gece|Stefan Zweig|3.88|||||80
+67|Gezgin|Halil Cibran|3.68|||||72
+68|Benim Üniversitelerim|Maksim Gorki|3.86|||||176
+69|Mürebbiye|Stefan Zweig|3.66|||||96
+70|Tanrı Claudius|Robert Graves||||||584
+71|Üç Kız Kardeş|Anton Çehov||||||128
+72|Ay'a Yolculuk|Jules Verne|3.75|||||224
+73|Doktor Hastalandı|Anthony Burgess||||||264
+74|Tom Sawyer'ın Maceraları|Mark Twain|3.92|||||256
+75|Felice'ye Mektuplar|Franz Kafka||||||720
+76|Vişne Bahçesi|Anton Çehov|3.69|||||104
+77|Boyalı Peçe|W. Somerset Maugham|3.98|||||240
+78|Feniçka|Lou Andreas-Salomé|3.73|||||80
+79|Serbest Düşüş|William Golding||||||280
+80|Ceza Kolonisinde ve Diğer Öyküler|Franz Kafka|3.92|||||200
+81|Amerika|Franz Kafka||||||292
+82|Babaya Mektup|Franz Kafka|4.03|||||72
+83|Arayışlar|Lou Andreas-Salomé|3.90|||||80
+84|Dalgalar|Virginia Woolf|4.14|||||256
+85|Kısa Öykünün Büyük Ustaları|Derleme (Celâl Üster)|3.69|||||192
+86|Ermişin Bahçesi|Halil Cibran|3.75|||||56
+87|Amok Koşucusu|Stefan Zweig|3.96|||||64
+88|Clarissa|Stefan Zweig|3.88|||||184
+89|Define Adası|Robert Louis Stevenson|3.85|||||264
+90|Bir Çöküşün Öyküsü|Stefan Zweig|3.88|||||56
+91|Anne Frank'in Hatıra Defteri|Anne Frank|4.21|||||284
+92|Doktor Ox'un Deneyi|Jules Verne|3.49|||||96
+93|Yalnız Bir Avcıdır Yürek|Carson McCullers|3.99|||||392
+94|Seksen Günde Dünya Gezisi|Jules Verne|3.95|||||232
+95|İnsanın Esareti|W. Somerset Maugham|4.16|||||800
+96|Mutlu Prens|Oscar Wilde|4.19|||||72
+97|Alice Harikalar Diyarında|Lewis Carroll|3.99|||||120
+98|Ay Işığı Sokağı|Stefan Zweig|3.66|||||80
+99|Pinokyo|Carlo Collodi|3.84|||||158
+100|Doktor Moreau'nun Adası|H. G. Wells|3.73|||||176
+101|Duvarcı Ustası Don Gesualdo|Giovanni Verga|3.48|||||416
+102|Altıncı Koğuş|Anton Çehov|4.21|||||68
+103|Lord Jim|Joseph Conrad|3.62|||||408
+104|Mecburiyet|Stefan Zweig|4.12|||||50
+105|Artamonovlar|Maksim Gorki|3.75|||||352
+106|Görünür Karanlık|William Golding|3.49|||||336
+107|Zaman Makinesi|H. G. Wells|3.89|||||120
+108|Ottla'ya ve Aileye Mektuplar|Franz Kafka|3.68|||||168
+109|Ruth|Lou Andreas-Salomé|3.44|||||252
+110|Zacharius Usta|Jules Verne|3.46|||||56
+111|Bir Kuzey Macerası|Jack London|3.51|||||56
+112|Geçmişe Yolculuk|Stefan Zweig|3.80|||||56
+113|Leonardo'nun Yahuda'sı|Leo Perutz|3.92|||||176
+114|Usta ve Margarita|Mihail Bulgakov|4.27|||||505
+115|Üç Yıl|Anton Çehov|3.50|||||120
+116|Kızıl|Stefan Zweig|3.72|||||72
+117|Bir Safdilin Hatıra Defteri|Arkadi Averçenko|3.63|||||152
+118|Kırık Kanatlar|Halil Cibran|3.96|||||88
+119|Lyon'da Düğün|Stefan Zweig|3.75|||||56
+120|Rahel Tanrı'yla Hesaplaşıyor|Stefan Zweig|3.98|||||80
+121|Şeytan'ın Günlüğü|Leonid Andreyev|3.67|||||224
+122|Patlayan Kuyrukluyıldızlar – Ekspresyonist Öyküler|Derleme|3.25|||||96
+123|Ceberut Martin|William Golding|3.55|||||192
+124|Şeytan Tozu|Leo Perutz|3.92|||||176
+125|Bozkır – Bir Yolculuk Hikâyesi|Anton Çehov|3.75|||||120
+126|Oz Büyücüsü|L. Frank Baum|4.00|||||136
+127|Âdem'den Önce|Jack London|3.93|||||160
+128|İstanbul Treni|Graham Greene|3.44|||||244
+129|Ateş Yakmak|Jack London|3.99|||||64
+130|Yahuda İskariot|Leonid Andreyev|4.14|||||88
+131|Homeros'un Kızı|Robert Graves|3.78|||||248
+132|Meselenin Özü|Graham Greene|3.96|||||352
+133|Kadransız Saat|Carson McCullers|3.89|||||256
+134|Hayatım – Bir Taşralının Hikâyesi|Anton Çehov|3.92|||||120
+135|Kızıl Kahkaha|Leonid Andreyev|4.18|||||80
+136|Dünyalar Savaşı|H. G. Wells|3.83|||||264
+137|Peter Pan|J. M. Barrie|4.03|||||184
+138|Uyanış|Kate Chopin|3.69|||||200
+139|Canavar|Stephen Crane|3.36|||||80
+140|İnsanlığın Yıldızının Parladığı Anlar|Stefan Zweig|4.23|||||288
+141|Denizler Altında Yirmi Bin Fersah|Jules Verne|3.88|||||532
+142|Küçük Kadınlar|Louisa May Alcott|4.05|||||328
+143|Kassandra|Christa Wolf|3.87|||||152
+144|Hayatın Mucizeleri|Stefan Zweig|3.51|||||80
+145|Buzullar Arasında Bir Kış|Jules Verne|3.59|||||96
+146|Olalla|Robert Louis Stevenson|3.16|||||64
+147|Benjamin Button'ın Tuhaf Hikâyesi|F. Scott Fitzgerald|3.57|||||56
+148|Gizli Bahçe|Frances Hodgson Burnett|4.17|||||280
+149|Baragan'ın Dikenleri|Panait Istrati|3.93|||||120
+150|Karanlığın Yüreği|Joseph Conrad|3.43|||||136
+151|Dokuzla Dokuz Arasında|Leo Perutz|3.98|||||200
+152|Kızıl Veba|Jack London|3.75|||||72
+153|Aşkın Sonu|Graham Greene|3.89|||||216
+154|Ay ve Altı Peni|W. Somerset Maugham|4.12|||||240
+155|Kara Keşiş|Anton Çehov|3.89|||||48
+156|Sarı Odanın Esrarı|Gaston Leroux|3.64|||||288
+157|Küçük Prens|Antoine de Saint-Exupéry|4.34|||||96
+158|Geriye Bakış – 2000'den 1887'ye|Edward Bellamy|3.31|||||272
+159|Bir Zanaatla Beklenmedik Karşılaşma|Stefan Zweig|3.80|||||64
+160|Sokak Kızı Maggie|Stephen Crane|3.30|||||112
+161|Aelita|Aleksey Tolstoy|3.56|||||240
+162|Kira Kiralina|Panait Istrati|4.11|||||136
+163|1984|George Orwell|4.21|||||352
+164|Hayvan Çiftliği|George Orwell|4.03|||||104
+165|Hiçbir Yerde|Christa Wolf|3.60|||||96
+166|Brezilya – Geleceğin Ülkesi|Stefan Zweig|3.80|||||272
+167|Üç Hayat|Gertrude Stein|3.06|||||264
+168|George'un Annesi|Stephen Crane|3.12|||||96
+169|Aziyade|Pierre Loti|3.68|||||192
+170|Bir Dilim Biftek|Jack London|4.14|||||80
+171|Sahaf Mendel|Stefan Zweig|4.04|||||72
+172|Medea. Sesler|Christa Wolf|3.92|||||192
+173|Dünya'nın Ucundaki Fener|Jules Verne|3.64|||||192
+174|Balonla Beş Hafta|Jules Verne|3.75|||||320
+175|Büyülü Nisan|Elizabeth von Arnim|3.86|||||280
+176|Tanrısız Gençlik|Ödön von Horváth|3.86|||||136
+177|Volga|Lou Andreas-Salomé|3.18|||||72
+178|Kont Belisarios|Robert Graves|4.03|||||528
+179|Otuz Dokuz Basamak|John Buchan|3.59|||||152
+180|Geçiş Ayinleri – Deniz Üçlemesi 1|William Golding|3.57|||||264
+181|Yan Yana – Deniz Üçlemesi 2|William Golding|3.80|||||272
+182|Aşağıdaki Yangın – Deniz Üçlemesi 3|William Golding|3.96|||||312
+183|Sessiz Amerikalı|Graham Greene|3.98|||||224
+184|Sürgün Günlükleri|Yannis Ritsos|4.17|||||114
+185|Ay'da İlk İnsanlar|H. G. Wells|3.65|||||256
+186|Aynanın İçinden|Lewis Carroll|4.00|||||128
+187|Biz|Yevgeni Zamyatin|3.87|||||232
+188|Düşkün Derviş|Aleksandros Papadiamantis|3.72|||||120
+189|Pastoral Senfoni|André Gide|3.92|||||88
+190|Kadınlar Ülkesi|Charlotte Perkins Gilman|3.47|||||200
+191|On İki Sandalye|İlya İlf, Yevgeni Petrov|4.39|||||536
+192|Çukurda|Anton Çehov|3.46|||||56
+193|Küçük Otel|Christina Stead|3.10|||||200
+194|Wilhelm Storitz'in Sırrı|Jules Verne|3.61|||||192
+195|Gradiva – Bir Pompei Düşü|Wilhelm Jensen|3.71|||||88
+196|Muhteşem Oz Diyarı|L. Frank Baum|3.79|||||168
+197|Mihail|Panait Istrati|3.97|||||152
+198|Jacob'ın Odası|Virginia Woolf|3.52|||||208
+199|İyi Köpekler Kötü Köpekler ve Kuzey Toprakları|Jack London|4.02|||||72
+200|Babbitt|Sinclair Lewis|3.70|||||424
+201|İyi Eşler|Louisa May Alcott|3.98|||||360
+202|Kedi Gezegeni|Lao She|3.61|||||216
+203|John Barleycorn|Jack London|3.99|||||288
+204|Aziz Ayyaş Efsanesi|Joseph Roth|3.74|||||56
+205|Düello|Anton Çehov|4.24|||||128
+206|Nişanlı|Anton Çehov|3.44|||||64
+207|Bir Gözyaşı, Bir Gülümseme|Halil Cibran|3.94|||||168
+208|Oyun|Jack London|3.73|||||80
+209|Türkü Söylüyor Otlar|Doris Lessing|3.84|||||248
+210|Maud Martha|Gwendolyn Brooks|4.09|||||128
+211|Kardeşler|Brigitte Reimann|3.50|||||160
+212|Nereye Yuvarlanıyorsun, Küçük Elma|Leo Perutz|3.80|||||224
+213|Deliliğin Dağlarında|H. P. Lovecraft|3.77|||||144
+214|Cam İnciler|Emeric Pressburger|4.00|||||240
+215|Dar Kapı|André Gide|3.57|||||136
+216|Aforizmalar|Oscar Wilde|3.59|||||88
+217|Drakula|Bram Stoker|4.03|||||496
+218|Mara ile Dann|Doris Lessing||||||600
+219|Yersiz Yurtsuz Bir Çocuk|Irmgard Keun||||||152
+220|Aforizmalar|Bernard Shaw||||||104
+221|Bay Pond'un Paradoksları|G. K. Chesterton||||||168
+222|Dublinliler|James Joyce||||||232
+223|Yanılgı|Irène Némirovsky||||||144
+224|Kâğıt Adamlar|William Golding||||||232
+225|R.U.R. – Rossum'un Evrensel Robotları|Karel Çapek||||||104
+226|Baron Bagge|Alexander Lernet-Holenia||||||112
+227|Suhodol Köyü|İvan Bunin||||||80
+228|Mirasçılar|William Golding||||||216
+229|Soğuk Ter|Boileau-Narcejac||||||176
+230|Şeytani|Boileau-Narcejac||||||152
+231|Yol|Jack London||||||184
+232|Herhangi Bir Jude|Thomas Hardy||||||480
+233|Mona Lisa|Alexander Lernet-Holenia||||||56
+234|Âdem ve Havva'nın Günlükleri|Mark Twain||||||96
+235|Pollyanna|Eleanor H. Porter||||||232
+236|Asi Ruhlar – Müzik – Yeryüzü Tanrıları|Halil Cibran||||||144
+237|Havana'daki Adamımız|Graham Greene||||||272
+238|Görünmez Adam|H. G. Wells||||||192
+239|Boş Gardıroplar|Maria Judite de Carvalho||||||120
+240|Leviathan – Kara Aynalar|Arno Schmidt||||||120
+241|Ah Q'nun Gerçek Hikâyesi – Bir Delinin Günlüğü|Lu Xun||||||104
+242|Akrep Kral|William Golding||||||184
+243|Gençlik – Yolun Sonu|Joseph Conrad||||||208
+244|Gene Aşk|Doris Lessing||||||344
+245|Pal Sokağı Çocukları|Ferenc Molnár||||||176
+246|Isabelle|André Gide||||||96
+247|Komedyenler|Graham Greene||||||360
+248|Latin Amerika'dan Tekinsiz Öyküler|Derleme||||||208
+249|Damokles'in Karanlık Odası|Willem Frederik Hermans||||||392
+250|Karanlık Yollar|İvan Bunin||||||320
+251|Güç ve İhtişam|Graham Greene||||||264
+252|Melekler Şehri ya da Dr. Freud'un Paltosu|Christa Wolf||||||392
+253|Washington Meydanı|Henry James||||||216
+254|Ben Miyim|Peter Flamm||||||104
+255|Balo – Düşman|Irène Némirovsky||||||192
+256|Masum Azizler|Miguel Delibes||||||104
+257|Çocukların Gecesi|Maurice Maeterlinck||||||112
+258|Garip Meslekler Kulübü|G. K. Chesterton||||||152
+259|Eksik Tohum|Anthony Burgess||||||264
+260|Cehennem Canavarı|Jack London||||||104
+261|Duvargeçen|Marcel Aymé||||||192
+262|Orlando|Virginia Woolf||||||232
+263|Geçiş|Nella Larsen||||||136
+264|Bir Av Trajedisi|Anton Çehov||||||208
+265|Bakire ile Çingene|D. H. Lawrence||||||112
+266|Kendine Ait Bir Oda|Virginia Woolf||||||120
+267|Karpatlar Şatosu|Jules Verne||||||168
+268|Milena'ya Mektuplar|Franz Kafka||||||272
+269|Eski Eş|Ursula Parrott||||||232
+270|Hayata Dair Şeyler|Paul Guimard||||||72
+271|Çayhane|Lao She|4.06|||||128
+272|Lancelot|Walker Percy||||||248
+273|Ben Jack Mortimer'dım|Alexander Lernet-Holenia||||||152
+274|Sonbahar Ateşleri|Irène Némirovsky||||||216
+275|Kanepenin Üzerinde|Marghanita Laski||||||96
+276|Dazzler'ın Maceralı Seyri|Jack London||||||160
+277|Uykunun Ötesinde|Willem Frederik Hermans||||||312`}
 ];
 
 /* ekran uyarlamaları: yıl|tür|ad|not|vizyon tarihi (yalnızca henüz çıkmamışsa) */
@@ -1747,7 +1756,7 @@ const MOV={
 'sk-70':['2022|film|Mr. Harrigan\'s Phone|kitaptaki öyküden','2025|film|The Life of Chuck|kitaptaki öyküden'],
 };
 
-const TH={bk:{h1:'#060d2b',h2:'#173590',ha:'#8fb6ff'},kk:{h1:'#0b0304',h2:'#3d0a0f',ha:'#ff5a4e'},vakif:{h1:'#021a1c',h2:'#0a5052',ha:'#6ff0e6'},robot:{h1:'#1a0c03',h2:'#7a3510',ha:'#ffae6b'},gi:{h1:'#0d0522',h2:'#472091',ha:'#cdb0ff'},zc:{h1:'#1c1104',h2:'#6e4a12',ha:'#ffd27a'},tk:{h1:'#07130b',h2:'#2e5228',ha:'#ecd27c'},sm:{h1:'#06050f',h2:'#2b2352',ha:'#d9def5'},sk:{h1:'#07090d',h2:'#2a3444',ha:'#f2c94c'},hay:{h1:'#14060b',h2:'#5c1630',ha:'#f0cf8a'},mk:{h1:'#06141c',h2:'#14506b',ha:'#f5c35b'}};
+const TH={bk:{h1:'#060d2b',h2:'#173590',ha:'#8fb6ff'},kk:{h1:'#0b0304',h2:'#3d0a0f',ha:'#ff5a4e'},vakif:{h1:'#021a1c',h2:'#0a5052',ha:'#6ff0e6'},robot:{h1:'#1a0c03',h2:'#7a3510',ha:'#ffae6b'},gi:{h1:'#0d0522',h2:'#472091',ha:'#cdb0ff'},zc:{h1:'#1c1104',h2:'#6e4a12',ha:'#ffd27a'},tk:{h1:'#07130b',h2:'#2e5228',ha:'#ecd27c'},sm:{h1:'#06050f',h2:'#2b2352',ha:'#d9def5'},sk:{h1:'#07090d',h2:'#2a3444',ha:'#f2c94c'},hay:{h1:'#14060b',h2:'#5c1630',ha:'#f0cf8a'},mk:{h1:'#06141c',h2:'#14506b',ha:'#f5c35b'},dune:{h1:'#1a0b05',h2:'#8a4317',ha:'#f6b866'}};
 const PAL=['#2457e6','#c0262d','#0f8a8c','#cf5f1a','#7b45e0','#a8741a','#d1347f','#3f6212'];
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
@@ -1885,6 +1894,19 @@ return `<defs><radialGradient id="${p}s"><stop offset="0" stop-color="#f5c35b" s
 <g fill="none" stroke="#f5c35b" stroke-opacity=".35" stroke-width="1"><path d="M290 132H306M294 104L298 52L302 104M236 176H260M342 152H366M346 132H362"/><path d="M290 114Q298 92 306 114"/></g>
 <g>${w}</g>
 <path d="M0 300V268H400V300Z" fill="#050d12"/><rect x="190" y="270" width="210" height="2" fill="#f5c35b" opacity=".12"/>`},
+dune:p=>{const r=rng(57);let sp='';for(let i=0;i<26;i++){const x=180+r()*220,y=150+r()*120;sp+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${(r()*1.3+.4).toFixed(2)}" fill="#ffc46b" opacity="${(r()*.5+.25).toFixed(2)}"/>`}
+return `<defs><radialGradient id="${p}h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb35c" stop-opacity=".55"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient><radialGradient id="${p}m" cx=".38" cy=".36" r=".7"><stop offset="0" stop-color="#fff3dc"/><stop offset="1" stop-color="#e0b98a"/></radialGradient><linearGradient id="${p}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a057"/><stop offset="1" stop-color="#a8561f"/></linearGradient><linearGradient id="${p}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9773a"/><stop offset="1" stop-color="#7a3a14"/></linearGradient><linearGradient id="${p}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f4718"/><stop offset="1" stop-color="#3a1808"/></linearGradient><linearGradient id="${p}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b3a1c"/><stop offset=".5" stop-color="#b9824f"/><stop offset="1" stop-color="#5a2e14"/></linearGradient></defs>${stars(40,61,1,140)}
+<circle${A(' class="glw"')} cx="300" cy="200" r="150" fill="url(#${p}h)"/>
+<circle cx="336" cy="50" r="25" fill="url(#${p}m)"/><g fill="#c49a6c" opacity=".45"><circle cx="328" cy="43" r="5"/><circle cx="343" cy="58" r="3.4"/><circle cx="346" cy="41" r="2"/></g>
+<circle cx="380" cy="22" r="8" fill="#f2dcc0" opacity=".85"/><circle cx="377" cy="20" r="2" fill="#c49a6c" opacity=".5"/>
+<g${A(' style="animation:bob 7s ease-in-out infinite"')}><g transform="translate(222 92)" fill="#2a1408" opacity=".8"><ellipse cx="0" cy="0" rx="10" ry="3.2"/><path d="M-2-2l-14-9 1-1 15 7zM2-2l14-9-1-1-15 7z"/><path d="M-9 1h-6M9 1h6" stroke="#2a1408" stroke-width="1.2"/></g></g>
+<path d="M150 300V214Q214 184 270 200T400 186V300Z" fill="url(#${p}a)" opacity=".75"/>
+<g${A(' class="float" style="animation-duration:6s"')}><path d="M252 262C248 228 258 196 282 172" fill="none" stroke="url(#${p}w)" stroke-width="22" stroke-linecap="round"/><path d="M252 262C248 228 258 196 282 172" fill="none" stroke="#3a1e0c" stroke-opacity=".45" stroke-width="22" stroke-dasharray="2 7"/><circle cx="284" cy="170" r="13" fill="#2a1206"/><circle cx="284" cy="170" r="13" fill="none" stroke="#c99566" stroke-width="2.5"/><g stroke="#f1dcc2" stroke-width="1.3" stroke-linecap="round">${Array.from({length:12},(_,i)=>{const a=i/12*6.283;return `<line x1="${f1(284+Math.cos(a)*11)}" y1="${f1(170+Math.sin(a)*11)}" x2="${f1(284+Math.cos(a)*6.5)}" y2="${f1(170+Math.sin(a)*6.5)}"/>`}).join('')}</g></g>
+<path d="M120 300V240Q190 214 250 236T340 228T400 222V300Z" fill="url(#${p}b)"/>
+<g fill="none" stroke="#ffd59a" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"><path${A(' class="pls"')} d="M190 248Q240 236 290 246"/><path${A(' class="pls" style="animation-delay:-1.4s"')} d="M300 240Q350 230 396 236"/><path${A(' class="pls" style="animation-delay:-2.3s"')} d="M230 270Q290 258 350 266"/></g>
+<path d="M150 300V272Q230 252 300 266T400 258V300Z" fill="url(#${p}c)"/>
+<g transform="translate(352 230)" fill="#1e0d05"><circle cx="0" cy="-15" r="2.6"/><path d="M-3-12h6l2 12h-10z"/><path d="M5-10l6 10" stroke="#1e0d05" stroke-width="1"/></g>
+<g${A(' class="drift"')}>${sp}</g>`},
 x:p=>`${stars(40,31,1)}<g transform="translate(250 120)">${[[0,150,120,26,'#e9e4da'],[10,124,104,24,'#c8b8a2'],[-6,100,116,24,'#f2efe8'],[6,76,96,24,'#d6cbbb']].map(([x,y,w,h,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x+8}" y="${y+5}" width="${w-16}" height="3" fill="#000" opacity=".15"/>`).join('')}</g>`
 };
 const th=s=>ART[s.id]?s.id:'x';
@@ -1948,6 +1970,7 @@ const MOT={
  sk:[24,'<path d="M6 2L3 10M15 8l-3 8M23 4l-3 8M10 18l-2 6" stroke="#fff" stroke-width="1" stroke-linecap="round"/>'],
  hay:[24,'<rect x="7" y="4" width="10" height="2"/><rect x="7" y="18" width="10" height="2"/><path d="M9 6v12M12 6v12M15 6v12" stroke="#fff" stroke-width="1"/>'],
  mk:[26,'<path d="M3 22a10 10 0 0 1 20 0" fill="none" stroke="#fff" stroke-width="1"/><path d="M13 22V14M13 22L7.5 16.5M13 22l5.5-5.5" stroke="#fff" stroke-width=".7"/>'],
+ dune:[26,'<path d="M0 18q6.5-7 13 0t13 0" fill="none" stroke="#fff" stroke-width="1"/><path d="M0 24q6.5-5 13 0t13 0" fill="none" stroke="#fff" stroke-width=".6"/><circle cx="19" cy="7" r="2.6"/><circle cx="7" cy="5" r="1"/>'],
  x:[20,'<circle cx="5" cy="5" r="1.3"/><circle cx="15" cy="15" r="1.3"/>']
 };
 {const st0=document.createElement('style');st0.textContent=Object.entries(MOT).map(([k,[n,sv]])=>`[data-h=${k}]{--mt:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}" fill="#fff">${sv}</svg>`)}");--ms:${n}px}`).join('\n');document.head.appendChild(st0)}
@@ -1966,7 +1989,7 @@ function row(b,s,tag){
  const mi=ms?`<span class="mv${ms.all?' on':ms.soon?' soon':''}" role="img" aria-label="${ms.all?'uyarlamasını izledin':'film ya da dizi uyarlaması var'}">${clap}</span>`:'';
  return `<li class="bk${r?' r':''}" data-k="${esc(b.key)}" data-s="${esc(s.id)}" data-h="${th(s)}"${tag?' data-tag="1"':''} style="${bvars(b,s)}"><button class="cv" data-ck="${esc(b.key)}" data-cs="${esc(s.id)}" aria-pressed="${r}" aria-label="${b.n}. ${esc(b.t)}: okundu"><span class="ft">${b.n}</span><span class="bd">${tick}</span></button><button class="info" data-open="${esc(b.key)}" data-os="${esc(s.id)}">${tag?`<span class="tag">${esc(s.sh)}</span>`:''}<span class="t">${esc(b.t)}${mi}</span><span class="a">${esc(al)}${ex}</span></button><button class="sc" data-open="${esc(b.key)}" data-os="${esc(s.id)}" aria-label="Puanlar"><span${g!=null&&g>=4.25?' class="hi"':''}><small>GR</small>${fg(g)}</span><span${k!=null&&k>=9.2?' class="hi"':''}><small>1K</small>${fk(k)}</span></button></li>`;
 }
-const spines=s=>`<span class="spines${s.list.length>150?' dense':''}" style="--sc:${s.ha||s.c}">${s.list.map((b,i)=>`<i data-sk="${esc(b.key)}" class="${isR(b)?'r':''}" style="height:${60+((i*37+b.n*11+7)%40)}%;--i:${i}${PG(b)?`;flex-basis:${Math.round(5+Math.min(PG(b),1400)/48)}px`:''}"></i>`).join('')}</span>`;
+const spines=s=>{const dn=s.list.length>150;return `<span class="spines${dn?' dense':''}" style="--sc:${s.ha||s.c}">${s.list.map((b,i)=>{const w=PG(b)?Math.round(5+Math.min(PG(b),1400)/48):0;return `<i data-sk="${esc(b.key)}" class="${isR(b)?'r':''}" style="height:${60+((i*37+b.n*11+7)%40)}%;--i:${i}${w?(dn?`;flex:${w} 1 0`:`;flex-basis:${w}px`):''}"></i>`}).join('')}</span>`};
 const cnt=s=>{let r=0,pr=0,pn=0;for(const b of s.list){const p=PG(b)||0;pn+=p;if(isR(b)){r++;pr+=p}}const n=s.list.length;return{r,n,pr,pn,p:n?Math.round(r*100/n):0,nx:s.list.find(b=>!isR(b))}};
 const pgl=c=>c.pn?`${fp(c.pr)} / ${fp(c.pn)} sayfa`:'';
 
